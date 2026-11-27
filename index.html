@@ -903,16 +903,16 @@
           {
             name: "Lacerate",
             description:
-              "Vorath dematerializes and dashes forward, slicing through enemies. Enemies hit have a 25% chance to receive Hemorrhage. Marked enemies panic for 5–10 seconds, glow, and remain visible through obstacles. Killing a marked enemy heals Vorath for a percentage of his max Health and grants a speed and parkour-velocity boost.",
+              "Vorath dematerializes and dashes forward, slicing through enemies. enemies hit by the slash will have a 25% chance to have hemorrhage applied. Any enemy with a hemorrhage mark will panic for 5-10 seconds, and will glow and be visible through all obstacles. killing a marked enemy will heal Vorath for a percentage of his max health, and grant a speed/parkour velocity boost.",
             progression: [
               "Stage 2: Damage is doubled and width is increased.",
-              "Stage 3: Applies a forced Slash proc to each target hit.",
+              "Stage 3: Applies a forced slash proc to each target hit.",
             ],
           },
           {
             name: "Asphyxiate",
             description:
-              "Vorath dissolves into a cloud of smoke, pulling in enemies and dealing continuous Slash damage to enemies in range. Bullets and melee attacks pass through him; splash damage, such as grenades or Toxin Eximus attacks, can still damage him.",
+              "Vorath dissolves himself into a cloud of smoke, pulling in enemies and dealing continuous slash damage to enemies in range. bullets and melee attacks will pass through Vorath (splash damage like a grenade or toxin eximus will still deal damage).",
             progression: [
               "Stage 2: Cloud radius is increased.",
               "Stage 3: Pull speed is increased.",
@@ -921,18 +921,18 @@
           {
             name: "Transfusion",
             description:
-              "Vorath siphons enemy Health in a cone in front of him, dealing True damage and applying 3 forced Slash procs while making enemies panic. Heals Vorath every second during the cast; for 6 seconds after it ends, he heals over time based on the amount of Health siphoned.",
+              "Varoth siphons enemy health in a cone in front of him, dealing true damage and applying 3 forced slash procs as he sends them into a panic (uses the same panic mechanism from hemorrhaged enemies).",
             progression: [
-              "Stage 2: Cone range and width increase.",
+              "Stage 2: Cone range and width increases.",
               "Stage 3: The cone becomes a 360° radial siphon around Vorath.",
             ],
           },
           {
             name: "Pestilence",
             description:
-              "Vorath dissolves into a smoke vortex and releases a swarm of bats. They target nearby enemies, dealing Slash damage, slowing them, and having a 25% chance to apply or refresh Hemorrhage.",
+              "Vorath dissolves into a smoke vortex, spitting out a swarm of bats from the center of the cloud. Bats will target enemies around Vorath, dealing slash damage and slowing them down, with a 25% chance to apply or refresh hemorrhage.",
             progression: [
-              "Stage 2: Radius increases and each bat hit applies a forced Slash proc.",
+              "Stage 2: Radius increases and each bat hit applies a forced slash proc.",
               "Stage 3: Bats strike one additional enemy.",
             ],
           },
@@ -962,31 +962,31 @@
         passive: {
           name: "Acupuncture",
           description:
-            "Enemies with 5 Puncture procs trigger Acupuncture, paralyzing them in place for 4 seconds. Paralyzed enemies take more critical damage.",
+            "Enemies with 5 puncture procs trigger Acupuncture, paralyzing them in place for 4 seconds. Paralyzed enemies take more critical damage.",
         },
         abilities: [
           {
             name: "Suture",
             description:
-              "Sutara lashes her whip through the air, launching a wave of needles in front of her. Each needle deals Puncture damage. Further details are available in the original forum post.",
+              "Sutara lashes her whip through the air, launching a wave of needles in front of her. Each needle deals puncture damage with a guaranteed puncture proc. A paralyzed enemy hit with a needle will cause the needle to split off and ricochet to 3 enemies within 10m.",
             progression: [],
           },
           {
             name: "Spindle",
             description:
-              "Sutara throws down a metallic spindle that lasts for 18 seconds. It tethers and pulls up to 10 enemies within 16m. Further effects are described in the original forum post.",
+              "Sutara throws down a metallic spindle, lasting for 18 seconds. The spindle tethers and pulls up to 10 enemies within 16m,. Tethered enemies will take 1 puncture proc each second. Killing a tethered enemy will trigger the spindle to pull in a new enemy.",
             progression: [],
           },
           {
-            name: "Third Ability · Working title TBD",
+            name: "Third Ability · TBD",
             description:
-              "Sutara raises her hand, snapping her thread from each enemy within 22m affected by Acupuncture. The source excerpt available here ends at that point.",
+              "Sutara raises her hand, snapping her thread from each enemy within 22m effected by Acupuncture, restoring her shields (overflows into overguard) and granting up to 90% damage reduction. Enemies will get pulled to the ground and lose their puncture procs upon cast.",
             progression: [],
           },
           {
-            name: "Fourth Ability · Working title TBD",
+            name: "Fourth Ability · TBD",
             description:
-              "The author marked this ability “unsure, suggestions needed.” Sutara pulls her needles down from the sky, raining them around her and embedding them into the ground. See the linked post for the remaining description.",
+              "Sutara pulls her needles down from the sky, raining down around her, embedding into the ground leaving behind a silver thread. enemies that get hit by the needle or walk into the threads will take continuous damage and have one puncture proc be applied each second they are touching a thread.",
             progression: [],
           },
         ],
@@ -1011,31 +1011,31 @@
         },
         passive: {
           name: "Temporal Drag",
-          description: "All enemies within Affinity Range are slowed by 10%.",
+          description: "All enemies within affinity range are slowed by 10%.",
         },
         abilities: [
           {
             name: "Chronal Decoy",
             description:
-              "Aevum rewinds 5m, leaving an aberration of himself for 5 seconds. The aberration draws enemy fire, absorbs attacks, then explodes and deals 200% of the absorbed damage.",
+              "Aevum rewinds backwards 5m, leaving behind an aberration of himself for 5 seconds. the aberration is targeted instead of Aevum, absorbing enemy attacks for those 5 seconds then exploding, dealing 200% of the absorbed damage.",
             progression: [],
           },
           {
             name: "Stasis Field",
             description:
-              "Aevum distorts time around him, slowing enemies, bullets, and projectiles inside the field. The slow scales with current Energy, freezing everything near max Energy and gradually letting it speed back up as Energy drains. The post compares it to Gloom, with more potency and less range; it is channeled.",
+              "Aevum distorts time around him, slowing down enemies, bullets, and projectiles inside of the field. slow percentage scales with aevums current energy, freezing everything in place when near max, slowly speeding back up as energy drains.",
             progression: [],
           },
           {
             name: "Temporal Copies · Ability name TBD",
             description:
-              "Aevum fractures himself through time, splitting into temporal copies that dash through enemies and deal Blast damage with a guaranteed Blast proc on hit.",
+              "Aevum fractures himself throughout time, splitting into temporal copies that dash through enemies, slashing through them dealing blast damage with a guaranteed blast proc on hit.",
             progression: [],
           },
           {
             name: "Breached Core",
             description:
-              "Aevum’s core unleashes an energy wave that freezes nearby enemies. For 20 seconds, he gains universal speed buffs (fire rate, reload speed, attack speed, casting speed, movement speed, and parkour velocity), damage reduction, and ability efficiency. His roll becomes a quick teleport in his movement direction.",
+              "Aevum's core unleashes a wave of energy, freezing all enemies in place around him. on cast for 20 seconds, Aevum gains a universal speed buff (fite rate, reload speed, attack speed, casting speed, movement sleep, parkour velocity), damage reduction, and ability efficiency.",
             progression: [],
           },
         ],
@@ -1067,25 +1067,25 @@
           {
             name: "Inoculate",
             description:
-              "Mycel fires a barrage of spore-barbs that burrow into enemies, applying Gas status procs and marking them as Inoculated hosts. If an Inoculated enemy is killed, a spore blossom spawns in its place. Enemies hit lose 40% of their Armor; this scales with Strength.",
+              "Mycel fires a barrage of spore-barbs that burrow into enemies applying gas status procs and marks the enemy as an Inoculated host. If an enemy is killed while Inoculated, a spore blossom will spawn in its place. Enemies hit by the spore-barbs are stripped of 40% of their armor (scales with strength).",
             progression: [],
           },
           {
             name: "Rhizome Web",
             description:
-              "Mycelium spreads and links to all spore blossoms within 20m. Status procs are shared between enemies touching the fungal network, while Mycel and allies gain Health regeneration and damage reduction.",
+              "Casting rhizome web will spread mycelium, linking to all spore blossoms within 20m of Mycel, sharing status procs between all enemies touching the fungal network while granting Mycel and allies health regen & damage reduction.",
             progression: [],
           },
           {
             name: "Spore Rupture",
             description:
-              "Mycel triggers all spore blossoms within 30m to explode, releasing a large Gas cloud that deals continuous damage and applies Gas procs. Enemies hit by the explosions become Inoculated.",
+              "Mycel triggers all spore blossoms within 30m to explode, releasing a large gas cloud dealing continuous damage and applying gas procs. Enemies hit by the spore blossoms explosion will become inoculated.",
             progression: [],
           },
           {
             name: "Parasitic Shift",
             description:
-              "Mycel leaves his current host and takes control of an Inoculated enemy. The host gains damage reduction that scales with Ability Strength, bonus Gas damage that scales with enemy level, and a 50% chance to apply a Gas proc. This is channeled: hold cast to cancel and return to normal form; tap again to transfer to another Inoculated enemy. If the host dies, a spore blossom appears and Mycel automatically reverts.",
+              "Mycel will leave its current host, taking over control of an inoculated enemy. The enemy host will gain damage reduction scaled off ability strength, with bonus gas damage scaling with enemy level  and a 50% to apply a gas proc.",
             progression: [],
           },
         ],
@@ -1093,10 +1093,8 @@
 
       const warframes = [vorathFrame, sutaraFrame, aevumFrame, mycelFrame];
 
-      // Small helper for finding an element by its unique id.
       const byId = (id) => document.getElementById(id);
 
-      // Turn user-authored text into safe page text before placing it in HTML.
       const escapeHtml = (value = "") =>
         String(value).replace(
           /[&<>"']/g,
@@ -1110,7 +1108,6 @@
             }[character])
         );
 
-      // Role names connect to the small decorative icons next to them.
       const roleIcons = {
         Damage:
           "https://www-static.warframe.com/images/icons/material/role-damage.svg",
@@ -1227,7 +1224,6 @@
               5 - frame.complexity
             )}`
           : "—";
-        // This reads the tip from the selected frame's own named data block.
         byId("frame-tip").textContent = frame.tip;
 
         ["health", "shield", "armor", "energy"].forEach((key) =>
@@ -1249,9 +1245,7 @@
               "",
               `?frame=${encodeURIComponent(frame.id)}`
             );
-          } catch {
-            // Local file URLs can restrict address-bar updates; the page still works.
-          }
+          } catch {}
         }
       }
 
@@ -1271,12 +1265,9 @@
         byId("masthead-index").hidden = true;
         try {
           history.replaceState({}, "", `${location.pathname}${location.hash}`);
-        } catch {
-          // The home screen still works when local file URLs restrict address changes.
-        }
+        } catch {}
       }
 
-      // One tile template is shared by the home screen and the details-page directory.
       function frameTileMarkup(frame, index) {
         return `<button class="frame-tile" type="button" data-frame-id="${escapeHtml(
           frame.id
@@ -1307,7 +1298,6 @@
         });
       }
 
-      // Add a filter choice automatically if a future concept uses a new role.
       function addMissingRoleOptions() {
         const filter = byId("role-filter");
         const existing = new Set(
