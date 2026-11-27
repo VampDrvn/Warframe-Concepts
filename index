@@ -1,300 +1,1359 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Warframe Concept Showcase</title>
-  <style>
-    /* --- BASE THEME & COLORS --- */
-    :root {
-      --bg-dark: #090a0f;
-      --bg-panel: #12151f;
-      --accent-gold: #d4af37;
-      --accent-cyan: #00e5ff;
-      --text-main: #e6e8f0;
-      --text-muted: #8b92a8;
-      --border-subtle: rgba(212, 175, 55, 0.25);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 2rem 1rem;
-    }
-
-    .container {
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    /* --- HERO SECTION --- */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2rem;
-      background: linear-gradient(135deg, #12151f 0%, #090a0f 100%);
-      border: 1px solid var(--border-subtle);
-      padding: 2.5rem;
-      margin-bottom: 2rem;
-      align-items: center;
-    }
-
-    .subtitle {
-      color: var(--accent-gold);
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 0.85rem;
-      font-weight: bold;
-    }
-
-    h1 {
-      font-size: 3rem;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-      margin: 0.25rem 0 1rem 0;
-      color: #ffffff;
-    }
-
-    .lore-text {
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-    }
-
-    .art-placeholder {
-      height: 300px;
-      border: 1px dashed var(--accent-gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.02);
-      text-align: center;
-      padding: 1rem;
-    }
-
-    /* --- STATS BAR --- */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .stat-box {
-      background: var(--bg-panel);
-      border-top: 2px solid var(--accent-gold);
-      padding: 1rem;
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--text-muted);
-    }
-
-    .stat-value {
-      font-size: 1.4rem;
-      font-weight: bold;
-      color: #ffffff;
-      margin-top: 0.25rem;
-    }
-
-    /* --- INTERACTIVE ABILITIES --- */
-    .abilities-section {
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      padding: 2rem;
-    }
-
-    .section-title {
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--accent-gold);
-      margin-bottom: 1.5rem;
-      font-size: 1.1rem;
-    }
-
-    .ability-tabs {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .tab-btn {
-      background: #090a0f;
-      border: 1px solid var(--text-muted);
-      color: var(--text-main);
-      padding: 0.75rem 1.25rem;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      font-weight: bold;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn:hover {
-      border-color: var(--accent-cyan);
-    }
-
-    .tab-btn.active {
-      border-color: var(--accent-gold);
-      background: rgba(212, 175, 55, 0.15);
-      color: var(--accent-gold);
-    }
-
-    .ability-display {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      padding-top: 1.5rem;
-    }
-
-    .ability-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-    }
-
-    .ability-name {
-      font-size: 1.5rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-    }
-
-    .ability-cost {
-      color: var(--accent-cyan);
-      font-weight: bold;
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 768px) {
-      .hero { grid-template-columns: 1fr; }
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <!-- HERO SECTION -->
-    <section class="hero">
-      <div>
-        <div class="subtitle">Concept Showcase // Vanguard Class</div>
-        <h1>VORATH</h1>
-        <p class="lore-text">
-          Forged in the outer void and tempered by celestial gravity. Vorath manipulates spatial mass to crush armored battalions and shield allies behind impenetrable event horizons.
-        </p>
-      </div>
-      <div class="art-placeholder">
-        [ Replace this box with an &lt;img src="your-art.png"&gt; tag ]
-      </div>
-    </section>
-
-    <!-- BASE STATS -->
-    <section class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-label">Health</div>
-        <div class="stat-value">370</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Shield</div>
-        <div class="stat-value">270</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Armor</div>
-        <div class="stat-value">450</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Energy</div>
-        <div class="stat-value">175</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-label">Sprint</div>
-        <div class="stat-value">1.05</div>
-      </div>
-    </section>
-
-    <!-- ABILITIES SHOWCASE -->
-    <section class="abilities-section">
-      <div class="section-title">Abilities</div>
-      
-      <div class="ability-tabs">
-        <button class="tab-btn active" onclick="showAbility(0)">Passive</button>
-        <button class="tab-btn" onclick="showAbility(1)">1 // Singularity</button>
-        <button class="tab-btn" onclick="showAbility(2)">2 // Mass Shift</button>
-        <button class="tab-btn" onclick="showAbility(3)">3 // Orbit Guard</button>
-        <button class="tab-btn" onclick="showAbility(4)">4 // Collapse</button>
-      </div>
-
-      <div class="ability-display">
-        <div class="ability-header">
-          <h2 class="ability-name" id="ab-name">Event Horizon</h2>
-          <span class="ability-cost" id="ab-cost">PASSIVE</span>
-        </div>
-        <p id="ab-desc">
-          Enemies killed within 15 meters grant a stacking gravitational charge, increasing Vorath's armor and ability range up to 50%.
-        </p>
-      </div>
-    </section>
-  </div>
-
-  <!-- JAVASCRIPT FOR TAB SWITCHING -->
-  <script>
-    const abilities = [
-      {
-        name: "Event Horizon",
-        cost: "PASSIVE",
-        desc: "Enemies killed within 15 meters grant a stacking gravitational charge, increasing Vorath's armor and ability range up to 50%."
-      },
-      {
-        name: "Singularity Lance",
-        cost: "25 ENERGY",
-        desc: "Fires a condensed orb of dark matter that pierces targets and pulls nearby enemies into its wake."
-      },
-      {
-        name: "Mass Shift",
-        cost: "50 ENERGY",
-        desc: "Alters local gravity in a wide radius, suspending enemies mid-air and making them vulnerable to critical hits."
-      },
-      {
-        name: "Orbit Guard",
-        cost: "75 ENERGY",
-        desc: "Surrounds Vorath with orbiting debris that intercepts incoming projectiles and launches them back at attackers."
-      },
-      {
-        name: "Total Collapse",
-        cost: "100 ENERGY",
-        desc: "Unleashes a massive implosion at the target location, stripping enemy defenses and dealing heavy Impact and Radiation damage."
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050608" />
+    <meta
+      name="description"
+      content="A directory of warframe concepts made by VampDrvn."
+    />
+    <title>Warframe Concept Directory</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap");
+      :root {
+        color-scheme: dark;
+        --ink: #050608;
+        --panel: #101011;
+        --panel-raised: #222;
+        --white: #f5f5f2;
+        --muted: #a7a8ab;
+        --accent: #d3c48d;
+        --line: rgba(230, 225, 208, 0.2);
+        font-family: Inter, Arial, sans-serif;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
       }
-    ];
-
-    function showAbility(index) {
-      // Update text content
-      document.getElementById("ab-name").textContent = abilities[index].name;
-      document.getElementById("ab-cost").textContent = abilities[index].cost;
-      document.getElementById("ab-desc").textContent = abilities[index].desc;
-
-      // Update active button styling
-      const buttons = document.querySelectorAll(".tab-btn");
-      buttons.forEach((btn, i) => {
-        if (i === index) {
-          btn.classList.add("active");
-        } else {
-          btn.classList.remove("active");
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--ink);
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--ink);
+        color: var(--white);
+        font-size: 14px;
+      }
+      .warframe-page {
+        min-height: 100vh;
+        overflow: hidden;
+      }
+      .masthead {
+        height: 504px;
+        position: relative;
+        background: #0b0d12;
+      }
+      .masthead__content {
+        width: min(1280px, 88%);
+        height: 100%;
+        margin: auto;
+        position: relative;
+        padding-top: 170px;
+      }
+      .identity-card {
+        width: min(370px, 100%);
+        min-height: 164px;
+        padding: 23px 25px 20px;
+        background: var(--panel-raised);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 15px 38px rgba(0, 0, 0, 0.16);
+      }
+      .eyebrow,
+      .ability-kicker {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+      }
+      .identity-card h1,
+      .section-heading h2,
+      .directory h2,
+      .frame-note > span {
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-weight: 700;
+        letter-spacing: 0.015em;
+      }
+      .identity-card h1 {
+        margin: 0 0 10px;
+        font-size: 30px;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+      .identity-card__description {
+        margin: 0 0 12px;
+        color: #e0e1e3;
+        font-size: 12px;
+        line-height: 1.65;
+        max-width: 310px;
+      }
+      .masthead__index {
+        position: absolute;
+        right: 6%;
+        top: 25px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        color: rgba(255, 255, 255, 0.62);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+      .masthead__index i {
+        display: block;
+        width: 88px;
+        height: 1px;
+        background: var(--accent);
+        opacity: 0.7;
+      }
+      .details {
+        position: relative;
+        width: min(1280px, 88%);
+        margin: -46px auto 0;
+      }
+      #home-screen[hidden],
+      #details-view[hidden],
+      .masthead__index[hidden] {
+        display: none !important;
+      }
+      .home-screen {
+        position: relative;
+        z-index: 1;
+        width: min(1280px, 88%);
+        min-height: 330px;
+        margin: -46px auto 0;
+        padding: 46px 36px 52px;
+        background: #202123;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .home-screen__heading {
+        margin: 0 auto 28px;
+        text-align: center;
+      }
+      .home-screen__heading h2 {
+        margin: 0;
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: 34px;
+        letter-spacing: 0.02em;
+      }
+      .home-screen__heading p {
+        margin: 9px 0 0;
+        color: #b9b9bb;
+        font-size: 12px;
+      }
+      .home-return {
+        margin: 0 0 20px;
+        padding: 9px 12px;
+        border: 1px solid rgba(240, 240, 240, 0.23);
+        background: #141517;
+        color: var(--accent);
+        font: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        cursor: pointer;
+      }
+      .home-return:hover,
+      .home-return:focus-visible {
+        border-color: var(--accent);
+        outline: none;
+      }
+      @media (max-width: 560px) {
+        .home-screen {
+          width: calc(100% - 24px);
+          padding: 36px 14px;
         }
-      });
-    }
-  </script>
+        .home-screen__heading h2 {
+          font-size: 29px;
+        }
+      }
+      .overview-panel {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr 1.15fr;
+        min-height: 164px;
+        padding: 28px 40px;
+        background: #101011;
+        border: 1px solid rgba(230, 225, 208, 0.32);
+        box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+      }
+      .stats-block,
+      .playstyle-block {
+        border-right: 1px solid var(--line);
+      }
+      .stats-block {
+        padding-right: 34px;
+      }
+      .playstyle-block {
+        padding: 3px 32px;
+      }
+      .tip-block {
+        padding: 3px 0 0 34px;
+      }
+      .panel-label {
+        margin: 0 0 8px;
+        color: var(--accent);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+      .panel-label--muted {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: #aeb0b2;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+      }
+      .rank-values {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 1.8em minmax(0, 1fr);
+        align-items: center;
+        flex: 0 0 112px;
+        width: 112px;
+      }
+      .rank-values span {
+        text-align: center;
+      }
+      .rank-values span:first-child {
+        grid-column: 1;
+      }
+      .rank-values span:last-child {
+        grid-column: 3;
+      }
+      .stat-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 6px 0;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .stat-line strong {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 1.8em minmax(0, 1fr);
+        align-items: center;
+        flex: 0 0 112px;
+        width: 112px;
+        font-size: 12px;
+        letter-spacing: 0.035em;
+      }
+      .stat-line strong .rank-zero {
+        padding-right: 5px;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .stat-line strong > span:last-child {
+        padding-left: 5px;
+        text-align: left;
+        white-space: nowrap;
+      }
+      .stat-line strong b {
+        color: var(--accent);
+        font-weight: 400;
+        text-align: center;
+      }
+      .rank-zero {
+        color: #888;
+      }
+      .playstyle-block p,
+      .tip-block p {
+        margin: 0 0 7px;
+        color: #e3e3e4;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .role-list {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .role-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+      }
+      .role-tag img {
+        width: 15px;
+        height: 15px;
+        object-fit: contain;
+        filter: invert(1);
+      }
+      .complexity {
+        letter-spacing: 0.1em;
+        color: var(--accent);
+      }
+      .tip-block p {
+        max-width: 320px;
+      }
+      .section-card {
+        background: var(--panel-raised);
+      }
+      .abilities {
+        padding: 60px 36px 56px;
+        min-height: 360px;
+      }
+      .section-heading {
+        text-align: center;
+        margin: 0 auto 32px;
+      }
+      .section-heading .eyebrow {
+        margin-bottom: 6px;
+      }
+      .section-heading h2,
+      .directory h2 {
+        margin: 0;
+        font-size: 32px;
+        line-height: 1.05;
+      }
+      .passive-card {
+        max-width: 100%;
+        margin: 0 auto 14px;
+      }
+      .passive-card__content {
+        padding: 17px 20px;
+        background: #171819;
+        border-left: 2px solid var(--accent);
+      }
+      .passive-card h3,
+      .ability-card h3 {
+        margin: 4px 0 7px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 21px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .passive-card p,
+      .ability-card p {
+        margin: 0;
+        color: #c5c6c8;
+        font-size: 11px;
+        line-height: 1.65;
+      }
+      .ability-kicker {
+        display: block;
+        margin: 0;
+        font-size: 9px;
+      }
+      .abilities-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .ability-card {
+        padding: 20px;
+        background: #1b1c1e;
+        min-width: 0;
+      }
+      .ability-card__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+      .ability-card__number {
+        color: var(--accent);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.16em;
+      }
+      .ability-card ul {
+        padding-left: 14px;
+        margin: 11px 0 0;
+        color: #b9b9bb;
+        font-size: 10px;
+        line-height: 1.55;
+      }
+      .ability-card li + li {
+        margin-top: 4px;
+      }
+      .frame-notes {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1px;
+        margin-top: 14px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .frame-note {
+        padding: 15px 18px;
+        background: #161719;
+      }
+      .frame-note > span {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--accent);
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      .frame-note p {
+        margin: 0;
+        color: #c2c2c4;
+        font-size: 10px;
+        line-height: 1.55;
+      }
+      .directory {
+        margin-top: 0;
+        padding: 52px 36px;
+        background: #202123;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .directory__heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin-bottom: 14px;
+      }
+      .directory h2 {
+        font-size: 30px;
+      }
+      .directory__filters {
+        display: flex;
+        gap: 10px;
+      }
+      .directory select {
+        min-width: 165px;
+        padding: 11px 34px 11px 12px;
+        border: 1px solid rgba(240, 240, 240, 0.23);
+        border-radius: 0;
+        background: #141517;
+        color: #f0f0ee;
+        font: inherit;
+        font-size: 11px;
+      }
+      .frame-list {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .frame-tile {
+        padding: 0;
+        text-align: left;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        background: #141517;
+        color: var(--white);
+        cursor: pointer;
+        transition: border-color 0.2s, transform 0.2s;
+      }
+      .frame-tile:hover,
+      .frame-tile[aria-pressed="true"] {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .frame-tile__art {
+        height: 102px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(130deg, #642b2d, #191b23 76%);
+      }
+      .frame-tile__art:before,
+      .frame-tile__art:after {
+        content: "";
+        position: absolute;
+        width: 110px;
+        height: 110px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        transform: rotate(45deg);
+      }
+      .frame-tile__art:after {
+        width: 72px;
+        height: 72px;
+        border-color: rgba(211, 196, 141, 0.34);
+      }
+      .frame-tile__art > span {
+        z-index: 1;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 45px;
+        font-weight: 700;
+        color: rgba(245, 245, 242, 0.78);
+      }
+      .frame-tile__art small {
+        position: absolute;
+        right: 10px;
+        bottom: 8px;
+        z-index: 1;
+        color: rgba(255, 255, 255, 0.65);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+      }
+      .frame-tile__art--sutara {
+        background: linear-gradient(130deg, #747782, #1d2029 76%);
+      }
+      .frame-tile__art--aevum {
+        background: linear-gradient(130deg, #31516a, #171c27 76%);
+      }
+      .frame-tile__art--mycel {
+        background: linear-gradient(130deg, #4c684a, #171e1b 76%);
+      }
+      .frame-tile__body {
+        display: block;
+        padding: 12px 13px 14px;
+      }
+      .frame-tile__body strong,
+      .frame-tile__body small {
+        display: block;
+      }
+      .frame-tile__body strong {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .frame-tile__body small {
+        margin-top: 2px;
+        color: #c3c3c3;
+        font-size: 10px;
+      }
+      .frame-tile__roles {
+        display: block;
+        margin-top: 10px;
+        color: var(--accent);
+        font-size: 9px;
+        letter-spacing: 0.06em;
+      }
+      .frame-tile[hidden] {
+        display: none;
+      }
+      .page-footer {
+        width: min(1280px, 88%);
+        margin: 0 auto;
+        padding: 24px 0 32px;
+        display: flex;
+        justify-content: space-between;
+        color: #77797d;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+      }
+      .page-footer span + span {
+        color: #aaa17e;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      @media (max-width: 900px) {
+        .overview-panel {
+          grid-template-columns: 1fr 1fr;
+          padding: 24px;
+          gap: 22px;
+        }
+        .stats-block {
+          padding-right: 20px;
+        }
+        .playstyle-block {
+          padding: 2px 0 0 22px;
+          border-right: 0;
+        }
+        .tip-block {
+          grid-column: 1/-1;
+          padding: 18px 0 0;
+          border-top: 1px solid var(--line);
+        }
+        .tip-block p {
+          max-width: none;
+        }
+        .abilities-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .frame-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .frame-notes {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 560px) {
+        .masthead {
+          height: 455px;
+        }
+        .masthead__content {
+          width: calc(100% - 32px);
+          padding-top: 165px;
+        }
+        .identity-card {
+          padding: 20px;
+          width: 100%;
+          min-height: 0;
+        }
+        .identity-card h1 {
+          font-size: 27px;
+        }
+        .masthead__index {
+          right: 20px;
+          top: 22px;
+        }
+        .masthead__index i {
+          width: 52px;
+        }
+        .details,
+        .page-footer {
+          width: calc(100% - 24px);
+        }
+        .details {
+          margin-top: -36px;
+        }
+        .overview-panel {
+          padding: 18px 16px;
+          gap: 17px;
+          grid-template-columns: 1fr 1fr;
+        }
+        .stats-block {
+          padding-right: 11px;
+        }
+        .playstyle-block {
+          padding-left: 12px;
+        }
+        .stat-line {
+          font-size: 11px;
+        }
+        .stat-line strong,
+        .rank-values {
+          flex-basis: 92px;
+          width: 92px;
+        }
+        .stat-line strong {
+          font-size: 10px;
+        }
+        .playstyle-block p,
+        .tip-block p {
+          font-size: 10px;
+        }
+        .role-tag {
+          gap: 2px;
+        }
+        .role-tag img {
+          width: 12px;
+          height: 12px;
+        }
+        .abilities {
+          padding: 42px 14px 34px;
+        }
+        .section-heading h2 {
+          font-size: 28px;
+        }
+        .abilities-grid {
+          grid-template-columns: 1fr;
+        }
+        .ability-card {
+          padding: 17px;
+        }
+        .frame-notes {
+          grid-template-columns: 1fr;
+        }
+        .directory {
+          padding: 36px 14px;
+        }
+        .directory__heading {
+          display: block;
+        }
+        .directory__filters {
+          margin-top: 15px;
+        }
+        .directory select {
+          min-width: 0;
+          flex: 1;
+          width: 50%;
+          font-size: 10px;
+        }
+        .frame-list {
+          gap: 8px;
+        }
+        .frame-tile__art {
+          height: 75px;
+        }
+        .frame-tile__body {
+          padding: 10px;
+        }
+        .frame-tile__body strong {
+          font-size: 17px;
+        }
+        .frame-tile__roles {
+          font-size: 8px;
+        }
+        .page-footer {
+          font-size: 8px;
+          letter-spacing: 0.08em;
+        }
+      }
 
-</body>
+      @media (min-width: 901px) {
+        .frame-notes {
+          grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="warframe-page" class="warframe-page">
+      <section class="masthead" aria-label="Warframe concept hero">
+        <div class="masthead__content">
+          <div class="identity-card">
+            <p class="eyebrow" id="frame-kicker">WARFRAME CONCEPTS</p>
+            <h1 id="frame-name">FRAME DIRECTORY</h1>
+            <p id="frame-description" class="identity-card__description">
+              Select a Warframe concept below to view its abilities, stats, and
+              design notes.
+            </p>
+          </div>
+        </div>
+        <div
+          id="masthead-index"
+          class="masthead__index"
+          aria-hidden="true"
+          hidden
+        >
+          <span id="frame-index">01</span><i></i
+          ><span id="frame-count">04</span>
+        </div>
+      </section>
+      <section
+        id="home-screen"
+        class="home-screen"
+        aria-labelledby="home-title"
+      >
+        <div class="home-screen__heading">
+          <span class="eyebrow">WARFRAME CONCEPTS</span>
+          <h2 id="home-title">SELECT A WARFRAME</h2>
+          <p>Select a concept to explore its abilities, stats, and notes.</p>
+        </div>
+        <div
+          id="home-frame-list"
+          class="frame-list"
+          aria-label="Warframe concepts"
+        ></div>
+      </section>
+      <section
+        id="details-view"
+        class="details"
+        aria-label="Selected Warframe concept details"
+        hidden
+      >
+        <button id="home-button" class="home-return" type="button">
+          ← ALL WARFRAMES
+        </button>
+        <div class="overview-panel">
+          <div class="stats-block">
+            <div class="panel-label panel-label--muted">
+              <span>RANK</span>
+              <span class="rank-values"><span>0</span><span>30</span></span>
+            </div>
+            <div class="stat-line">
+              <span>Health</span
+              ><strong id="stat-health"
+                ><span class="rank-zero">800</span><b aria-hidden="true">→</b
+                ><span>900</span></strong
+              >
+            </div>
+            <div class="stat-line">
+              <span>Shield</span
+              ><strong id="stat-shield"
+                ><span class="rank-zero">0</span><b aria-hidden="true">→</b
+                ><span>0</span></strong
+              >
+            </div>
+            <div class="stat-line">
+              <span>Armor</span
+              ><strong id="stat-armor"
+                ><span class="rank-zero">550</span><b aria-hidden="true">→</b
+                ><span>550</span></strong
+              >
+            </div>
+            <div class="stat-line">
+              <span>Energy</span
+              ><strong id="stat-energy"
+                ><span class="rank-zero">0</span><b aria-hidden="true">→</b
+                ><span>0</span></strong
+              >
+            </div>
+          </div>
+          <div class="playstyle-block">
+            <h2 class="panel-label">PLAY STYLE</h2>
+            <p>
+              Role:
+              <span id="frame-roles" class="role-list"></span>
+            </p>
+            <p>
+              Complexity:
+              <span id="frame-complexity" class="complexity">—</span>
+            </p>
+          </div>
+          <div class="tip-block">
+            <h2 class="panel-label" id="tip-label">TIP</h2>
+            <p id="frame-tip">No gameplay tip at this moment.</p>
+          </div>
+        </div>
+
+        <section
+          class="abilities section-card"
+          aria-labelledby="abilities-title"
+        >
+          <div class="section-heading">
+            <span class="eyebrow">WARFRAME</span>
+            <h2 id="abilities-title">ABILITIES</h2>
+          </div>
+          <div id="passive-card" class="passive-card"></div>
+
+          <div
+            id="abilities-grid"
+            class="abilities-grid"
+            aria-live="polite"
+          ></div>
+          <div id="frame-notes" class="frame-notes"></div>
+        </section>
+
+        <section
+          class="directory section-card"
+          aria-labelledby="directory-title"
+        >
+          <div class="directory__heading">
+            <div>
+              <span class="eyebrow">WARFRAME CONCEPTS</span>
+              <h2 id="directory-title">WARFRAMES</h2>
+            </div>
+            <div class="directory__filters">
+              <label class="visually-hidden" for="role-filter"
+                >Filter by role</label
+              >
+              <select id="role-filter">
+                <option value="all">All Roles</option>
+                <option>Damage</option>
+                <option>Survival</option>
+                <option>Support</option>
+                <option>Crowd Control</option>
+                <option>Stealth</option>
+              </select>
+              <label class="visually-hidden" for="type-filter"
+                >Frame type</label
+              >
+              <select id="type-filter">
+                <option value="concept">Warframe Concepts</option>
+              </select>
+            </div>
+          </div>
+          <div id="frame-list" class="frame-list" aria-live="polite"></div>
+        </section>
+      </section>
+      <footer class="page-footer"><span></span><span></span></footer>
+    </main>
+    <script>
+      // Rank 0 stats are supplied for all four concepts; complexity and gameplay tips remain unfilled unless stated.
+      // ============================================================
+      // FRAME CONCEPTS
+      // To add a frame, copy one complete frame block below, change its
+      // unique lowercase id, and fill in its details. Remove a whole block
+      // to remove that concept. Keep each frame's abilities inside its block.
+      // ============================================================
+      // Each frame has its own named block. Edit that block's `tip` line to
+      // give that specific frame a custom tip. The list below controls display order.
+      // ------------------------------ VORATH ------------------------------
+      const vorathFrame = {
+        id: "vorath",
+        name: "Vorath",
+        epithet: "Relentless Blood-Hunter",
+        description:
+          "A health-fueled hunter whose hemorrhage marks and Vitae meter evolve his kit through the mission.",
+        roles: ["Damage", "Survival"],
+        complexity: null,
+        tip: "N/A",
+        rank0Stats: { health: 800, shield: 0, armor: 550, energy: 0 },
+        stats: {
+          health: 900,
+          shield: 0,
+          armor: 550,
+          energy: 0,
+        },
+        passive: {
+          name: "Vitae Thirst",
+          description:
+            "Vorath has no energy; instead, his abilities cost a percentage of his max health. Overhealing from hemorrhaged enemies or Transfusion builds Vorath’s Vitae meter, evolving his kit through the mission.",
+        },
+        progression: [
+          { name: "Stage 1 · 0% Vitae", text: "Base abilities." },
+          {
+            name: "Stage 2 · 50% Vitae",
+            text: "Hemorrhaged enemies take +50% Slash damage from all sources.",
+          },
+          {
+            name: "Stage 3 · 85% Vitae",
+            text: "Hemorrhaged enemies detonate on death, dealing Slash damage to nearby enemies that scales with their max health. They also receive 3 forced Slash procs, with a 25% chance to spread the Hemorrhage mark to a nearby enemy.",
+          },
+        ],
+        abilities: [
+          {
+            name: "Lacerate",
+            description:
+              "Vorath dematerializes and dashes forward, slicing through enemies. Enemies hit have a 25% chance to receive Hemorrhage. Marked enemies panic for 5–10 seconds, glow, and remain visible through obstacles. Killing a marked enemy heals Vorath for a percentage of his max Health and grants a speed and parkour-velocity boost.",
+            progression: [
+              "Stage 2: Damage is doubled and width is increased.",
+              "Stage 3: Applies a forced Slash proc to each target hit.",
+            ],
+          },
+          {
+            name: "Asphyxiate",
+            description:
+              "Vorath dissolves into a cloud of smoke, pulling in enemies and dealing continuous Slash damage to enemies in range. Bullets and melee attacks pass through him; splash damage, such as grenades or Toxin Eximus attacks, can still damage him.",
+            progression: [
+              "Stage 2: Cloud radius is increased.",
+              "Stage 3: Pull speed is increased.",
+            ],
+          },
+          {
+            name: "Transfusion",
+            description:
+              "Vorath siphons enemy Health in a cone in front of him, dealing True damage and applying 3 forced Slash procs while making enemies panic. Heals Vorath every second during the cast; for 6 seconds after it ends, he heals over time based on the amount of Health siphoned.",
+            progression: [
+              "Stage 2: Cone range and width increase.",
+              "Stage 3: The cone becomes a 360° radial siphon around Vorath.",
+            ],
+          },
+          {
+            name: "Pestilence",
+            description:
+              "Vorath dissolves into a smoke vortex and releases a swarm of bats. They target nearby enemies, dealing Slash damage, slowing them, and having a 25% chance to apply or refresh Hemorrhage.",
+            progression: [
+              "Stage 2: Radius increases and each bat hit applies a forced Slash proc.",
+              "Stage 3: Bats strike one additional enemy.",
+            ],
+          },
+        ],
+        notes: [
+          { label: "Stage 3 bonus", text: "+35% max Health and +30% Armor." },
+        ],
+      };
+
+      // ------------------------------ SUTARA ------------------------------
+      const sutaraFrame = {
+        id: "sutara",
+        name: "Sutara",
+        epithet: "The Silver Seamstress",
+        description:
+          "A silver seamstress concept themed around puncture, threads, and pinning enemies in place.",
+        roles: ["Crowd Control", "Survival"],
+        complexity: null,
+        tip: "N/A",
+        rank0Stats: { health: 270, shield: 450, armor: 185, energy: 175 },
+        stats: {
+          health: 370,
+          shield: 550,
+          armor: 185,
+          energy: 225,
+        },
+        passive: {
+          name: "Acupuncture",
+          description:
+            "Enemies with 5 Puncture procs trigger Acupuncture, paralyzing them in place for 4 seconds. Paralyzed enemies take more critical damage.",
+        },
+        abilities: [
+          {
+            name: "Suture",
+            description:
+              "Sutara lashes her whip through the air, launching a wave of needles in front of her. Each needle deals Puncture damage. Further details are available in the original forum post.",
+            progression: [],
+          },
+          {
+            name: "Spindle",
+            description:
+              "Sutara throws down a metallic spindle that lasts for 18 seconds. It tethers and pulls up to 10 enemies within 16m. Further effects are described in the original forum post.",
+            progression: [],
+          },
+          {
+            name: "Third Ability · Working title TBD",
+            description:
+              "Sutara raises her hand, snapping her thread from each enemy within 22m affected by Acupuncture. The source excerpt available here ends at that point.",
+            progression: [],
+          },
+          {
+            name: "Fourth Ability · Working title TBD",
+            description:
+              "The author marked this ability “unsure, suggestions needed.” Sutara pulls her needles down from the sky, raining them around her and embedding them into the ground. See the linked post for the remaining description.",
+            progression: [],
+          },
+        ],
+      };
+
+      // ------------------------------ AEVUM ------------------------------
+      const aevumFrame = {
+        id: "aevum",
+        name: "Aevum",
+        epithet: "Temporal Tinkerer",
+        description:
+          "A time-bending crowd controller who slows enemies and projectiles, then accelerates through a temporal breach.",
+        roles: ["Crowd Control"],
+        complexity: null,
+        tip: "N/A",
+        rank0Stats: { health: 270, shield: 270, armor: 420, energy: 250 },
+        stats: {
+          health: 370,
+          shield: 370,
+          armor: 420,
+          energy: 300,
+        },
+        passive: {
+          name: "Temporal Drag",
+          description: "All enemies within Affinity Range are slowed by 10%.",
+        },
+        abilities: [
+          {
+            name: "Chronal Decoy",
+            description:
+              "Aevum rewinds 5m, leaving an aberration of himself for 5 seconds. The aberration draws enemy fire, absorbs attacks, then explodes and deals 200% of the absorbed damage.",
+            progression: [],
+          },
+          {
+            name: "Stasis Field",
+            description:
+              "Aevum distorts time around him, slowing enemies, bullets, and projectiles inside the field. The slow scales with current Energy, freezing everything near max Energy and gradually letting it speed back up as Energy drains. The post compares it to Gloom, with more potency and less range; it is channeled.",
+            progression: [],
+          },
+          {
+            name: "Temporal Copies · Ability name TBD",
+            description:
+              "Aevum fractures himself through time, splitting into temporal copies that dash through enemies and deal Blast damage with a guaranteed Blast proc on hit.",
+            progression: [],
+          },
+          {
+            name: "Breached Core",
+            description:
+              "Aevum’s core unleashes an energy wave that freezes nearby enemies. For 20 seconds, he gains universal speed buffs (fire rate, reload speed, attack speed, casting speed, movement speed, and parkour velocity), damage reduction, and ability efficiency. His roll becomes a quick teleport in his movement direction.",
+            progression: [],
+          },
+        ],
+      };
+
+      // ------------------------------ MYCEL ------------------------------
+      const mycelFrame = {
+        id: "mycel",
+        name: "Mycel",
+        epithet: "Spore-Weaver",
+        description:
+          "A fungal-network controller who seeds spore blossoms, spreads status effects, and can possess inoculated hosts.",
+        roles: ["Crowd Control", "Damage"],
+        complexity: null,
+        tip: "N/A",
+        rank0Stats: { health: 900, shield: 0, armor: 350, energy: 350 },
+        stats: {
+          health: 1000,
+          shield: 0,
+          armor: 350,
+          energy: 400,
+        },
+        passive: {
+          name: "Mycotoxin",
+          description:
+            "Mycel gains +50% status damage and +50% status duration on Gas procs.",
+        },
+        abilities: [
+          {
+            name: "Inoculate",
+            description:
+              "Mycel fires a barrage of spore-barbs that burrow into enemies, applying Gas status procs and marking them as Inoculated hosts. If an Inoculated enemy is killed, a spore blossom spawns in its place. Enemies hit lose 40% of their Armor; this scales with Strength.",
+            progression: [],
+          },
+          {
+            name: "Rhizome Web",
+            description:
+              "Mycelium spreads and links to all spore blossoms within 20m. Status procs are shared between enemies touching the fungal network, while Mycel and allies gain Health regeneration and damage reduction.",
+            progression: [],
+          },
+          {
+            name: "Spore Rupture",
+            description:
+              "Mycel triggers all spore blossoms within 30m to explode, releasing a large Gas cloud that deals continuous damage and applies Gas procs. Enemies hit by the explosions become Inoculated.",
+            progression: [],
+          },
+          {
+            name: "Parasitic Shift",
+            description:
+              "Mycel leaves his current host and takes control of an Inoculated enemy. The host gains damage reduction that scales with Ability Strength, bonus Gas damage that scales with enemy level, and a 50% chance to apply a Gas proc. This is channeled: hold cast to cancel and return to normal form; tap again to transfer to another Inoculated enemy. If the host dies, a spore blossom appears and Mycel automatically reverts.",
+            progression: [],
+          },
+        ],
+      };
+
+      const warframes = [vorathFrame, sutaraFrame, aevumFrame, mycelFrame];
+
+      // Small helper for finding an element by its unique id.
+      const byId = (id) => document.getElementById(id);
+
+      // Turn user-authored text into safe page text before placing it in HTML.
+      const escapeHtml = (value = "") =>
+        String(value).replace(
+          /[&<>"']/g,
+          (character) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            }[character])
+        );
+
+      // Role names connect to the small decorative icons next to them.
+      const roleIcons = {
+        Damage:
+          "https://www-static.warframe.com/images/icons/material/role-damage.svg",
+        Survival:
+          "https://www-static.warframe.com/images/icons/material/role-survival.svg",
+        Support:
+          "https://www-static.warframe.com/images/icons/material/role-support.svg",
+        "Crowd Control":
+          "https://www-static.warframe.com/images/icons/material/role-crowdcontrol.svg",
+        Stealth:
+          "https://www-static.warframe.com/images/icons/material/role-stealth.svg",
+      };
+
+      function setStat(key, rank0Value, rank30Value) {
+        const element = byId(`stat-${key}`);
+        if (!element) return;
+        const show = (value) =>
+          value === undefined || value === null ? "—" : escapeHtml(value);
+        element.innerHTML = `<span class="rank-zero">${show(
+          rank0Value
+        )}</span><b aria-hidden="true">→</b><span>${show(rank30Value)}</span>`;
+      }
+
+      function renderRoles(roles = []) {
+        if (!roles.length) return "—";
+        return roles
+          .map((role) => {
+            const icon = roleIcons[role];
+            return `<span class="role-tag">${
+              icon ? `<img src="${icon}" alt="">` : ""
+            }${escapeHtml(role)}</span>`;
+          })
+          .join(" ");
+      }
+
+      function abilityOrdinal(number) {
+        const words = ["FIRST", "SECOND", "THIRD", "FOURTH"];
+        if (words[number - 1]) return words[number - 1];
+        const lastTwo = number % 100;
+        const suffix =
+          lastTwo >= 11 && lastTwo <= 13
+            ? "TH"
+            : { 1: "ST", 2: "ND", 3: "RD" }[number % 10] || "TH";
+        return `${number}${suffix}`;
+      }
+
+      function renderAbilities(frame) {
+        const passiveMarkup = frame.passive
+          ? `<article class="passive-card__content"><span class="ability-kicker">PASSIVE</span><h3>${escapeHtml(
+              frame.passive.name
+            )}</h3><p>${escapeHtml(frame.passive.description)}</p></article>`
+          : "";
+        byId("passive-card").innerHTML = passiveMarkup;
+
+        byId("abilities-grid").innerHTML = (frame.abilities || [])
+          .map((ability, index) => {
+            const number = index + 1;
+            const progression = (ability.progression || []).length
+              ? `<ul>${ability.progression
+                  .map((item) => `<li>${escapeHtml(item)}</li>`)
+                  .join("")}</ul>`
+              : "";
+            return `<article class="ability-card">
+            <div class="ability-card__top"><span class="ability-card__number">${String(
+              number
+            ).padStart(
+              2,
+              "0"
+            )}</span><span class="ability-kicker">${abilityOrdinal(
+              number
+            )} ABILITY</span></div>
+            <h3>${escapeHtml(ability.name)}</h3>
+            <p>${escapeHtml(ability.description)}</p>
+            ${progression}
+          </article>`;
+          })
+          .join("");
+
+        const notes = [
+          ...(frame.progression || []).map(({ name, text }) => ({
+            label: name,
+            text,
+          })),
+          ...(frame.notes || []),
+        ];
+        byId("frame-notes").innerHTML = notes
+          .map(
+            (item) =>
+              `<div class="frame-note"><span>${escapeHtml(
+                item.label
+              )}</span><p>${escapeHtml(item.text)}</p></div>`
+          )
+          .join("");
+      }
+
+      function selectFrame(id, updateUrl = true) {
+        const frame = warframes.find((item) => item.id === id) || warframes[0];
+        if (!frame) return;
+
+        document.title = `Warframe: ${frame.name} — Warframe Concept`;
+        byId("frame-name").textContent = frame.name.toUpperCase();
+        byId("frame-description").textContent = frame.description;
+        byId("masthead-index").hidden = false;
+        byId("frame-index").textContent = String(
+          warframes.indexOf(frame) + 1
+        ).padStart(2, "0");
+        byId("frame-count").textContent = String(warframes.length).padStart(
+          2,
+          "0"
+        );
+        byId("frame-roles").innerHTML = renderRoles(frame.roles);
+        byId("frame-complexity").textContent = frame.complexity
+          ? `${"● ".repeat(frame.complexity)}${"○ ".repeat(
+              5 - frame.complexity
+            )}`
+          : "—";
+        // This reads the tip from the selected frame's own named data block.
+        byId("frame-tip").textContent = frame.tip;
+
+        ["health", "shield", "armor", "energy"].forEach((key) =>
+          setStat(key, frame.rank0Stats?.[key], frame.stats?.[key])
+        );
+        renderAbilities(frame);
+
+        document.querySelectorAll("[data-frame-id]").forEach((button) => {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.frameId === frame.id)
+          );
+        });
+
+        if (updateUrl) {
+          try {
+            history.replaceState(
+              {},
+              "",
+              `?frame=${encodeURIComponent(frame.id)}`
+            );
+          } catch {
+            // Local file URLs can restrict address-bar updates; the page still works.
+          }
+        }
+      }
+
+      function showDetailsView() {
+        byId("home-screen").hidden = true;
+        byId("details-view").hidden = false;
+      }
+
+      function showHomeView() {
+        document.title = "Warframe Concept Directory";
+        byId("details-view").hidden = true;
+        byId("home-screen").hidden = false;
+        byId("frame-kicker").textContent = "WARFRAME CONCEPTS";
+        byId("frame-name").textContent = "ALL WARFRAMES";
+        byId("frame-description").textContent =
+          "Select a frame concept below to view its abilities, stats, and design notes.";
+        byId("masthead-index").hidden = true;
+        try {
+          history.replaceState({}, "", `${location.pathname}${location.hash}`);
+        } catch {
+          // The home screen still works when local file URLs restrict address changes.
+        }
+      }
+
+      // One tile template is shared by the home screen and the details-page directory.
+      function frameTileMarkup(frame, index) {
+        return `<button class="frame-tile" type="button" data-frame-id="${escapeHtml(
+          frame.id
+        )}" aria-pressed="false" data-roles="${escapeHtml(
+          frame.roles.join("|")
+        )}">
+          <span class="frame-tile__art frame-tile__art--${escapeHtml(
+            frame.id
+          )}" aria-hidden="true"><span>${escapeHtml(
+          frame.name.slice(0, 1)
+        )}</span><small>${String(index + 1).padStart(2, "0")}</small></span>
+          <span class="frame-tile__body"><strong>${escapeHtml(
+            frame.name
+          )}</strong><small>${escapeHtml(
+          frame.epithet
+        )}</small><span class="frame-tile__roles">${escapeHtml(
+          frame.roles.join(" · ")
+        )}</span></span>
+        </button>`;
+      }
+
+      function renderFrameList(elementId, onSelect) {
+        const list = byId(elementId);
+        list.innerHTML = warframes.map(frameTileMarkup).join("");
+        list.addEventListener("click", (event) => {
+          const tile = event.target.closest("[data-frame-id]");
+          if (tile) onSelect(tile.dataset.frameId);
+        });
+      }
+
+      // Add a filter choice automatically if a future concept uses a new role.
+      function addMissingRoleOptions() {
+        const filter = byId("role-filter");
+        const existing = new Set(
+          Array.from(filter.options, (option) => option.value)
+        );
+        const roles = new Set(warframes.flatMap((frame) => frame.roles));
+        roles.forEach((role) => {
+          if (!existing.has(role)) {
+            filter.add(new Option(role, role));
+          }
+        });
+      }
+
+      renderFrameList("home-frame-list", (id) => {
+        selectFrame(id);
+        showDetailsView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      renderFrameList("frame-list", (id) => {
+        selectFrame(id);
+        byId("warframe-page").scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+
+      byId("home-button").addEventListener("click", showHomeView);
+      byId("role-filter").addEventListener("change", (event) => {
+        const role = event.target.value;
+        byId("frame-list")
+          .querySelectorAll(".frame-tile")
+          .forEach((tile) => {
+            tile.hidden =
+              role !== "all" && !tile.dataset.roles.split("|").includes(role);
+          });
+      });
+
+      addMissingRoleOptions();
+      const requestedFrame = new URLSearchParams(location.search).get("frame");
+      if (warframes.some((frame) => frame.id === requestedFrame)) {
+        selectFrame(requestedFrame, false);
+        showDetailsView();
+      } else {
+        showHomeView();
+      }
+    </script>
+  </body>
 </html>
