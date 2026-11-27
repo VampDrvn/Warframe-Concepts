@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warframe Concept Showcase</title>
+  <style>
+    /* --- BASE THEME & COLORS --- */
+    :root {
+      --bg-dark: #090a0f;
+      --bg-panel: #12151f;
+      --accent-gold: #d4af37;
+      --accent-cyan: #00e5ff;
+      --text-main: #e6e8f0;
+      --text-muted: #8b92a8;
+      --border-subtle: rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      background: linear-gradient(135deg, #12151f 0%, #090a0f 100%);
+      border: 1px solid var(--border-subtle);
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      align-items: center;
+    }
+
+    .subtitle {
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin: 0.25rem 0 1rem 0;
+      color: #ffffff;
+    }
+
+    .lore-text {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .art-placeholder {
+      height: 300px;
+      border: 1px dashed var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.02);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    /* --- STATS BAR --- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-box {
+      background: var(--bg-panel);
+      border-top: 2px solid var(--accent-gold);
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #ffffff;
+      margin-top: 0.25rem;
+    }
+
+    /* --- INTERACTIVE ABILITIES --- */
+    .abilities-section {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      padding: 2rem;
+    }
+
+    .section-title {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent-gold);
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .ability-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: #090a0f;
+      border: 1px solid var(--text-muted);
+      color: var(--text-main);
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-cyan);
+    }
+
+    .tab-btn.active {
+      border-color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--accent-gold);
+    }
+
+    .ability-display {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 1.5rem;
+    }
+
+    .ability-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .ability-name {
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .ability-cost {
+      color: var(--accent-cyan);
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div>
+        <div class="subtitle">Concept Showcase // Vanguard Class</div>
+        <h1>VORATH</h1>
+        <p class="lore-text">
+          Forged in the outer void and tempered by celestial gravity. Vorath manipulates spatial mass to crush armored battalions and shield allies behind impenetrable event horizons.
+        </p>
+      </div>
+      <div class="art-placeholder">
+        [ Replace this box with an &lt;img src="your-art.png"&gt; tag ]
+      </div>
+    </section>
+
+    <!-- BASE STATS -->
+    <section class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Health</div>
+        <div class="stat-value">370</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Shield</div>
+        <div class="stat-value">270</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Armor</div>
+        <div class="stat-value">450</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Energy</div>
+        <div class="stat-value">175</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Sprint</div>
+        <div class="stat-value">1.05</div>
+      </div>
+    </section>
+
+    <!-- ABILITIES SHOWCASE -->
+    <section class="abilities-section">
+      <div class="section-title">Abilities</div>
+      
+      <div class="ability-tabs">
+        <button class="tab-btn active" onclick="showAbility(0)">Passive</button>
+        <button class="tab-btn" onclick="showAbility(1)">1 // Singularity</button>
+        <button class="tab-btn" onclick="showAbility(2)">2 // Mass Shift</button>
+        <button class="tab-btn" onclick="showAbility(3)">3 // Orbit Guard</button>
+        <button class="tab-btn" onclick="showAbility(4)">4 // Collapse</button>
+      </div>
+
+      <div class="ability-display">
+        <div class="ability-header">
+          <h2 class="ability-name" id="ab-name">Event Horizon</h2>
+          <span class="ability-cost" id="ab-cost">PASSIVE</span>
+        </div>
+        <p id="ab-desc">
+          Enemies killed within 15 meters grant a stacking gravitational charge, increasing Vorath's armor and ability range up to 50%.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <!-- JAVASCRIPT FOR TAB SWITCHING -->
+  <script>
+    const abilities = [
+      {
+        name: "Event Horizon",
+        cost: "PASSIVE",
+        desc: "Enemies killed within 15 meters grant a stacking gravitational charge, increasing Vorath's armor and ability range up to 50%."
+      },
+      {
+        name: "Singularity Lance",
+        cost: "25 ENERGY",
+        desc: "Fires a condensed orb of dark matter that pierces targets and pulls nearby enemies into its wake."
+      },
+      {
+        name: "Mass Shift",
+        cost: "50 ENERGY",
+        desc: "Alters local gravity in a wide radius, suspending enemies mid-air and making them vulnerable to critical hits."
+      },
+      {
+        name: "Orbit Guard",
+        cost: "75 ENERGY",
+        desc: "Surrounds Vorath with orbiting debris that intercepts incoming projectiles and launches them back at attackers."
+      },
+      {
+        name: "Total Collapse",
+        cost: "100 ENERGY",
+        desc: "Unleashes a massive implosion at the target location, stripping enemy defenses and dealing heavy Impact and Radiation damage."
+      }
+    ];
+
+    function showAbility(index) {
+      // Update text content
+      document.getElementById("ab-name").textContent = abilities[index].name;
+      document.getElementById("ab-cost").textContent = abilities[index].cost;
+      document.getElementById("ab-desc").textContent = abilities[index].desc;
+
+      // Update active button styling
+      const buttons = document.querySelectorAll(".tab-btn");
+      buttons.forEach((btn, i) => {
+        if (i === index) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
