@@ -114,17 +114,26 @@
         width: min(1280px, 88%);
         margin: -46px auto 0;
       }
+      #home-screen-wrap[hidden],
       #home-screen[hidden],
       #details-view[hidden],
+      #builder-screen-wrap[hidden],
+      #builder-screen[hidden],
       .masthead__index[hidden] {
         display: none !important;
+      }
+      .home-screen-wrap {
+        position: relative;
+        z-index: 1;
+        width: min(1280px, 88%);
+        margin: -46px auto 0;
       }
       .home-screen {
         position: relative;
         z-index: 1;
-        width: min(1280px, 88%);
+        width: 100%;
         min-height: 330px;
-        margin: -46px auto 0;
+        margin: 0 auto;
         padding: 46px 36px 52px;
         background: #202123;
         border: 1px solid rgba(255, 255, 255, 0.08);
@@ -162,8 +171,11 @@
         outline: none;
       }
       @media (max-width: 560px) {
-        .home-screen {
+        .home-screen-wrap {
           width: calc(100% - 24px);
+        }
+        .home-screen {
+          width: 100%;
           padding: 36px 14px;
         }
         .home-screen__heading h2 {
@@ -489,15 +501,6 @@
         font-size: 10px;
         letter-spacing: 0.16em;
       }
-      .frame-tile__art--sutara {
-        background: linear-gradient(130deg, #747782, #1d2029 76%);
-      }
-      .frame-tile__art--aevum {
-        background: linear-gradient(130deg, #31516a, #171c27 76%);
-      }
-      .frame-tile__art--mycel {
-        background: linear-gradient(130deg, #4c684a, #171e1b 76%);
-      }
       .frame-tile__body {
         display: block;
         padding: 12px 13px 14px;
@@ -697,6 +700,78 @@
         }
       }
 
+
+      .home-screen__actions { display: flex; justify-content: flex-start; margin: 0 0 20px; }
+      .builder-screen-wrap {
+        position: relative; z-index: 1; width: min(1280px, 88%); margin: -46px auto 0;
+      }
+      .builder-screen {
+        position: relative; z-index: 1; width: 100%; min-height: 330px;
+        margin: 0 auto; padding: 38px 36px 52px; background: #202123;
+        border: 1px solid rgba(255,255,255,.08);
+      }
+      .builder-heading { text-align: center; margin: 0 auto 28px; }
+      .builder-heading h2 { margin: 0; font: 700 34px/1.05 "Barlow Condensed", Impact, sans-serif; letter-spacing: .02em; }
+      .builder-heading p { margin: 9px 0 0; color: #b9b9bb; font-size: 12px; }
+      .builder-section {
+        margin: 0 0 16px; padding: 22px; background: #151618;
+        border: 1px solid rgba(230,225,208,.16);
+      }
+      .builder-section__heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+      .builder-section h3 { margin:0; color:var(--accent); font:700 20px "Barlow Condensed",Impact,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+      .builder-section__hint, .builder-help { color:#aeb0b2; font-size:11px; line-height:1.6; }
+      .builder-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+      .builder-field { display:flex; flex-direction:column; gap:6px; min-width:0; }
+      .builder-field--wide { grid-column:1/-1; }
+      .builder-field label, .builder-label { color:#d7d7d5; font-size:11px; font-weight:700; letter-spacing:.04em; }
+      .builder-field input, .builder-field textarea, .builder-field select, .builder-output {
+        width:100%; padding:11px 12px; border:1px solid rgba(240,240,240,.2); border-radius:0;
+        background:#0d0e10; color:var(--white); font:12px/1.55 Inter,Arial,sans-serif;
+      }
+      .builder-field textarea { min-height:92px; resize:vertical; }
+      .builder-field input:focus, .builder-field textarea:focus, .builder-field select:focus, .builder-output:focus { outline:1px solid var(--accent); border-color:var(--accent); }
+      .builder-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+      .builder-stat-group { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      .builder-stat-group > span { grid-column:1/-1; color:#d7d7d5; font-size:11px; font-weight:700; }
+      .builder-stat-group input { min-width:0; width:100%; padding:10px 8px; background:#0d0e10; color:var(--white); border:1px solid rgba(240,240,240,.2); }
+      .builder-roles { display:flex; flex-wrap:wrap; gap:9px 15px; }
+      .builder-roles label { display:inline-flex; align-items:center; gap:6px; color:#ddd; font-size:11px; }
+      .builder-roles input { accent-color:var(--accent); }
+      .builder-card { margin-top:12px; padding:16px; background:#1c1d1f; border:1px solid rgba(255,255,255,.12); }
+      .builder-card__top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
+      .builder-card__top strong { color:var(--accent); font:700 15px "Barlow Condensed",sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+      .builder-card__controls { display:flex; gap:6px; }
+      .builder-card__controls button, .builder-small-button {
+        padding:7px 9px; border:1px solid rgba(240,240,240,.2); background:#111214; color:#ddd;
+        font:700 10px Inter,Arial,sans-serif; letter-spacing:.04em; cursor:pointer;
+      }
+      .builder-card__controls button:hover, .builder-small-button:hover { border-color:var(--accent); color:var(--accent); }
+      .builder-add { margin-top:13px; padding:10px 13px; border:1px dashed rgba(211,196,141,.55); background:transparent; color:var(--accent); font:700 11px Inter,Arial,sans-serif; cursor:pointer; }
+      .builder-add:hover { background:rgba(211,196,141,.08); }
+      .builder-actions { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin:20px 0; }
+      .builder-primary { padding:13px 18px; border:1px solid var(--accent); background:var(--accent); color:#111; font:800 12px Inter,Arial,sans-serif; letter-spacing:.09em; cursor:pointer; }
+      .builder-primary:hover { background:#e4d8ad; }
+      .builder-preview { padding:14px 16px; border-left:2px solid var(--accent); background:#111214; color:#ddd; font-size:12px; line-height:1.6; }
+      .builder-preview strong { color:var(--white); font-family:"Barlow Condensed",sans-serif; font-size:19px; text-transform:uppercase; }
+      .builder-output { min-height:300px; margin-top:10px; white-space:pre; overflow:auto; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:11px; }
+      .builder-status { min-height:18px; color:var(--accent); font-size:11px; }
+      .custom-frame-sections { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; margin-top:14px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.1); }
+      .custom-frame-section { padding:15px 18px; background:#161719; }
+      .custom-frame-section h3 { margin:0 0 5px; color:var(--accent); font:700 13px "Barlow Condensed",sans-serif; text-transform:uppercase; }
+      .custom-frame-section p { margin:0; color:#c2c2c4; font-size:10px; line-height:1.55; white-space:pre-wrap; }
+      @media (max-width:900px) { .builder-stats {grid-template-columns:repeat(2,minmax(0,1fr));} }
+      @media (max-width:560px) {
+        .builder-screen-wrap { width:calc(100% - 24px); }
+        .builder-screen { width:100%; padding:28px 14px 36px; }
+        .builder-heading h2 {font-size:29px;}
+        .builder-section {padding:16px 12px;}
+        .builder-fields {grid-template-columns:1fr;}
+        .builder-field--wide {grid-column:auto;}
+        .builder-stats {grid-template-columns:1fr 1fr; gap:10px;}
+        .builder-section__heading {align-items:flex-start;}
+        .builder-output {min-height:230px;}
+      }
+
       @media (min-width: 901px) {
         .frame-notes {
           grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -727,11 +802,15 @@
           ><span id="frame-count">04</span>
         </div>
       </section>
-      <section
-        id="home-screen"
-        class="home-screen"
-        aria-labelledby="home-title"
-      >
+      <div id="home-screen-wrap" class="home-screen-wrap">
+        <div class="home-screen__actions">
+          <button id="open-builder" class="home-return" type="button">＋ CREATE A WARFRAME</button>
+        </div>
+        <section
+          id="home-screen"
+          class="home-screen"
+          aria-labelledby="home-title"
+        >
         <div class="home-screen__heading">
           <span class="eyebrow">WARFRAME CONCEPTS</span>
           <h2 id="home-title">SELECT A WARFRAME</h2>
@@ -742,7 +821,64 @@
           class="frame-list"
           aria-label="Warframe concepts"
         ></div>
-      </section>
+        </section>
+      </div>
+      <div id="builder-screen-wrap" class="builder-screen-wrap" hidden>
+        <button id="builder-back" class="home-return" type="button">← ALL WARFRAMES</button>
+        <section id="builder-screen" class="builder-screen" aria-labelledby="builder-title">
+        <div class="builder-heading">
+          <span class="eyebrow">FRAME WORKSHOP</span>
+          <h2 id="builder-title">CREATE A WARFRAME</h2>
+          <p>Everything is optional. Add only what you have planned, then export the code when you’re ready.</p>
+        </div>
+        <form id="builder-form" autocomplete="off">
+          <section class="builder-section">
+            <div class="builder-section__heading"><h3>Identity</h3><span class="builder-section__hint">Name is optional; an ID/name will be supplied on export if blank.</span></div>
+            <div class="builder-fields">
+              <div class="builder-field"><label for="builder-name">Warframe name</label><input id="builder-name" data-key="name" placeholder="e.g. Vorath"></div>
+              <div class="builder-field"><label for="builder-epithet">Epithet / subtitle</label><input id="builder-epithet" data-key="epithet" placeholder="e.g. Relentless Blood-Hunter"></div>
+              <div class="builder-field builder-field--wide"><label for="builder-description">Concept description</label><textarea id="builder-description" data-key="description" placeholder="What is the frame's theme or central fantasy?"></textarea></div>
+              <div class="builder-field"><label for="builder-complexity">Complexity (optional)</label><select id="builder-complexity" data-key="complexity"><option value="">Not specified</option><option value="1">1 — Simple</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 — Complex</option></select></div>
+              <div class="builder-field"><label for="builder-tip">Gameplay tip (optional)</label><input id="builder-tip" data-key="tip" placeholder="Tip shown on the frame details"></div>
+              <div class="builder-field builder-field--wide"><span class="builder-label">Roles (optional)</span><div class="builder-roles">
+                <label><input type="checkbox" value="Damage" data-role>Damage</label><label><input type="checkbox" value="Survival" data-role>Survival</label><label><input type="checkbox" value="Support" data-role>Support</label><label><input type="checkbox" value="Crowd Control" data-role>Crowd Control</label><label><input type="checkbox" value="Stealth" data-role>Stealth</label>
+              </div></div>
+              <div class="builder-field builder-field--wide"><label for="builder-custom-roles">Other roles (comma-separated)</label><input id="builder-custom-roles" data-key="customRoles" placeholder="e.g. Summoner, Mobility"></div>
+            </div>
+          </section>
+          <section class="builder-section">
+            <div class="builder-section__heading"><h3>Directory tile palette</h3><span class="builder-section__hint">Optional: leave both blank for the default palette; otherwise enter two six-digit hex colors.</span></div>
+            <div class="builder-fields"><div class="builder-field"><label for="builder-tile-color-a">Gradient start (hex)</label><input id="builder-tile-color-a" data-key="tileColorA" placeholder="#642b2d"></div><div class="builder-field"><label for="builder-tile-color-b">Gradient end (hex)</label><input id="builder-tile-color-b" data-key="tileColorB" placeholder="#191b23"></div></div>
+          </section>
+          <section class="builder-section">
+            <div class="builder-section__heading"><h3>Rank 0 → Rank 30 stats</h3><span class="builder-section__hint">Leave any value blank to omit it.</span></div>
+            <div class="builder-stats" id="builder-stats"></div>
+          </section>
+          <section class="builder-section">
+            <div class="builder-section__heading"><h3>Passive</h3><span class="builder-section__hint">Optional; either field can be left blank.</span></div>
+            <div class="builder-fields"><div class="builder-field"><label for="builder-passive-name">Passive name</label><input id="builder-passive-name" data-key="passiveName"></div><div class="builder-field"><label for="builder-passive-description">Passive description</label><textarea id="builder-passive-description" data-key="passiveDescription"></textarea></div></div>
+          </section>
+          <section class="builder-section">
+            <div class="builder-section__heading"><div><h3>Abilities</h3><div class="builder-section__hint">Add as many as you need; incomplete or empty ability cards are ignored on export.</div></div><button class="builder-small-button" type="button" id="add-ability">＋ ADD ABILITY</button></div>
+            <div id="builder-abilities"></div>
+          </section>
+          <section class="builder-section">
+            <div class="builder-section__heading"><div><h3>Custom sections</h3><div class="builder-section__hint">Create named boxes for mechanics, stages, lore, extra abilities, or anything else.</div></div><button class="builder-small-button" type="button" id="add-custom-section">＋ ADD SECTION</button></div>
+            <div id="builder-custom-sections"></div>
+          </section>
+          <section class="builder-section">
+            <div class="builder-section__heading"><h3>Live preview</h3><span class="builder-section__hint">A quick preview of the directory tile.</span></div>
+            <div id="builder-preview" class="builder-preview">Your frame preview will appear here.</div>
+          </section>
+          <div class="builder-actions"><button class="home-return" type="button" id="builder-back-bottom">← BACK TO WARFRAMES</button><button class="builder-primary" type="button" id="export-frame">EXPORT FRAME CODE</button></div>
+          <section id="export-panel" class="builder-section" hidden>
+            <div class="builder-section__heading"><div><h3>Exported warframes list item</h3><div class="builder-section__hint">Copy this object into the existing <code>const warframes = [ ... ];</code> list, before its closing <code>];</code>. The trailing comma is included; no separate variable or push line is needed.</div></div><button type="button" class="builder-small-button" id="copy-frame-code">COPY CODE</button></div>
+            <textarea id="export-output" class="builder-output" readonly spellcheck="false" aria-label="Exported JavaScript code"></textarea>
+            <p id="builder-status" class="builder-status" role="status" aria-live="polite"></p>
+          </section>
+        </form>
+        </section>
+      </div>
       <section
         id="details-view"
         class="details"
@@ -857,25 +993,22 @@
       <footer class="page-footer"><span></span><span></span></footer>
     </main>
     <script>
-      // Rank 0 stats are supplied for all four concepts; complexity and gameplay tips remain unfilled unless stated.
       // ============================================================
-      // FRAME CONCEPTS
-      // To add a frame, copy one complete frame block below, change its
-      // unique lowercase id, and fill in its details. Remove a whole block
-      // to remove that concept. Keep each frame's abilities inside its block.
+      // WARFRAME CONCEPTS
+      // Each frame is a self-contained object in this list. Keep its
+      // stats, abilities, notes, and tile palette together in its entry.
+      // Paste Frame Workshop exports as new objects before the closing ];
       // ============================================================
-      // Each frame has its own named block. Edit that block's `tip` line to
-      // give that specific frame a custom tip. The list below controls display order.
-      // ------------------------------ VORATH ------------------------------
-      const vorathFrame = {
+      const warframes = [
+        // ------------------------------ VORATH ------------------------------
+        {
         id: "vorath",
+        tileColors: ["#642b2d", "#191b23"],
         name: "Vorath",
         epithet: "Relentless Blood-Hunter",
         description:
           "A health-fueled hunter whose hemorrhage marks and Vitae meter evolve his kit through the mission.",
         roles: ["Damage", "Survival"],
-        complexity: null,
-        tip: "N/A",
         rank0Stats: { health: 800, shield: 0, armor: 550, energy: 0 },
         stats: {
           health: 900,
@@ -940,18 +1073,16 @@
         notes: [
           { label: "Stage 3 bonus", text: "+35% max Health and +30% Armor." },
         ],
-      };
-
-      // ------------------------------ SUTARA ------------------------------
-      const sutaraFrame = {
+        },
+        // ------------------------------ SUTARA ------------------------------
+        {
         id: "sutara",
+        tileColors: ["#747782", "#1d2029"],
         name: "Sutara",
         epithet: "The Silver Seamstress",
         description:
           "A silver seamstress concept themed around puncture, threads, and pinning enemies in place.",
         roles: ["Crowd Control", "Survival"],
-        complexity: null,
-        tip: "N/A",
         rank0Stats: { health: 270, shield: 450, armor: 185, energy: 175 },
         stats: {
           health: 370,
@@ -990,18 +1121,16 @@
             progression: [],
           },
         ],
-      };
-
-      // ------------------------------ AEVUM ------------------------------
-      const aevumFrame = {
+        },
+        // ------------------------------ AEVUM ------------------------------
+        {
         id: "aevum",
+        tileColors: ["#31516a", "#171c27"],
         name: "Aevum",
         epithet: "Temporal Tinkerer",
         description:
           "A time-bending crowd controller who slows enemies and projectiles, then accelerates through a temporal breach.",
         roles: ["Crowd Control"],
-        complexity: null,
-        tip: "N/A",
         rank0Stats: { health: 270, shield: 270, armor: 420, energy: 250 },
         stats: {
           health: 370,
@@ -1039,18 +1168,16 @@
             progression: [],
           },
         ],
-      };
-
-      // ------------------------------ MYCEL ------------------------------
-      const mycelFrame = {
+        },
+        // ------------------------------ MYCEL ------------------------------
+        {
         id: "mycel",
+        tileColors: ["#4c684a", "#171e1b"],
         name: "Mycel",
         epithet: "Spore-Weaver",
         description:
           "A fungal-network controller who seeds spore blossoms, spreads status effects, and can possess inoculated hosts.",
         roles: ["Crowd Control", "Damage"],
-        complexity: null,
-        tip: "N/A",
         rank0Stats: { health: 900, shield: 0, armor: 350, energy: 350 },
         stats: {
           health: 1000,
@@ -1089,9 +1216,8 @@
             progression: [],
           },
         ],
-      };
-
-      const warframes = [vorathFrame, sutaraFrame, aevumFrame, mycelFrame];
+        },
+      ];
 
       const byId = (id) => document.getElementById(id);
 
@@ -1201,7 +1327,237 @@
               )}</span><p>${escapeHtml(item.text)}</p></div>`
           )
           .join("");
+        const customSections = frame.customSections || [];
+        let customContainer = byId("custom-frame-sections");
+        if (!customContainer) {
+          customContainer = document.createElement("div");
+          customContainer.id = "custom-frame-sections";
+          customContainer.className = "custom-frame-sections";
+          byId("frame-notes").after(customContainer);
+        }
+        customContainer.innerHTML = customSections.map((section) =>
+          `<article class="custom-frame-section"><h3>${escapeHtml(section.title || "Custom section")}</h3><p>${escapeHtml(section.text || "")}</p></article>`
+        ).join("");
       }
+
+
+      const builderDraftKey = "warframe-concept-builder-draft-v1";
+      const statKeys = ["health", "shield", "armor", "energy"];
+      const builderStats = byId("builder-stats");
+      builderStats.innerHTML = statKeys.map((key) => `
+        <div class="builder-stat-group"><span>${key[0].toUpperCase() + key.slice(1)}</span>
+          <input type="number" min="0" step="any" data-stat="rank0" data-stat-key="${key}" aria-label="${key} at rank 0" placeholder="Rank 0">
+          <input type="number" min="0" step="any" data-stat="rank30" data-stat-key="${key}" aria-label="${key} at rank 30" placeholder="Rank 30">
+        </div>`).join("");
+
+      function addBuilderCard(container, kind, values = {}) {
+        const isAbility = kind === "ability";
+        const card = document.createElement("div");
+        card.className = "builder-card";
+        card.dataset.cardKind = kind;
+        if (isAbility) {
+          card.innerHTML = `<div class="builder-card__top"><strong>Ability</strong><div class="builder-card__controls"><button type="button" data-move="up" aria-label="Move ability up">↑</button><button type="button" data-move="down" aria-label="Move ability down">↓</button><button type="button" data-remove-card>REMOVE</button></div></div>
+            <div class="builder-fields"><div class="builder-field"><label>Ability name</label><input data-card-field="name" placeholder="Ability name"></div>
+            <div class="builder-field builder-field--wide"><label>Description</label><textarea data-card-field="description" placeholder="Describe what the ability does"></textarea></div>
+            <div class="builder-field builder-field--wide"><label>Upgrade / progression details (one per line)</label><textarea data-card-field="progression" placeholder="Optional: one progression note per line"></textarea></div></div>`;
+        } else {
+          card.innerHTML = `<div class="builder-card__top"><strong>Custom section</strong><div class="builder-card__controls"><button type="button" data-move="up" aria-label="Move section up">↑</button><button type="button" data-move="down" aria-label="Move section down">↓</button><button type="button" data-remove-card>REMOVE</button></div></div>
+            <div class="builder-fields"><div class="builder-field"><label>Section title</label><input data-card-field="title" placeholder="e.g. Unique mechanic"></div>
+            <div class="builder-field builder-field--wide"><label>Section content</label><textarea data-card-field="text" placeholder="Write anything you want displayed in this named box"></textarea></div></div>`;
+        }
+        Object.entries(values).forEach(([key, value]) => {
+          const field = card.querySelector(`[data-card-field="${key}"]`);
+          if (field) field.value = value || "";
+        });
+        container.append(card);
+        return card;
+      }
+
+      function getBuilderValue(key) {
+        const field = document.querySelector(`[data-key="${key}"]`);
+        return field ? field.value.trim() : "";
+      }
+
+      function collectBuilderFrame() {
+        const enteredName = getBuilderValue("name");
+        const idBase = (enteredName || "new-frame")
+          .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "new-frame";
+        let id = idBase;
+        let suffix = 2;
+        while (warframes.some((frame) => frame.id === id)) id = `${idBase}-${suffix++}`;
+        const frame = { id, name: enteredName || "Untitled Frame", roles: [] };
+        ["epithet", "description", "tip"].forEach((key) => {
+          const value = getBuilderValue(key);
+          if (value) frame[key] = value;
+        });
+        const complexity = getBuilderValue("complexity");
+        if (complexity) frame.complexity = Number(complexity);
+        const tileColorA = getBuilderValue("tileColorA");
+        const tileColorB = getBuilderValue("tileColorB");
+        if (tileColorA && tileColorB && /^#[0-9a-f]{6}$/i.test(tileColorA) && /^#[0-9a-f]{6}$/i.test(tileColorB)) {
+          frame.tileColors = [tileColorA, tileColorB];
+        }
+        const roles = Array.from(document.querySelectorAll("[data-role]:checked"), (input) => input.value);
+        const customRoles = getBuilderValue("customRoles").split(",").map((role) => role.trim()).filter(Boolean);
+        frame.roles = [...new Set([...roles, ...customRoles])];
+        const rank0Stats = {};
+        const stats = {};
+        document.querySelectorAll("[data-stat]").forEach((input) => {
+          if (input.value.trim() === "") return;
+          (input.dataset.stat === "rank0" ? rank0Stats : stats)[input.dataset.statKey] = Number(input.value);
+        });
+        if (Object.keys(rank0Stats).length) frame.rank0Stats = rank0Stats;
+        if (Object.keys(stats).length) frame.stats = stats;
+        const passiveName = getBuilderValue("passiveName");
+        const passiveDescription = getBuilderValue("passiveDescription");
+        if (passiveName || passiveDescription) {
+          frame.passive = {};
+          if (passiveName) frame.passive.name = passiveName;
+          if (passiveDescription) frame.passive.description = passiveDescription;
+        }
+        const abilities = Array.from(byId("builder-abilities").children).map((card) => {
+          const get = (key) => card.querySelector(`[data-card-field="${key}"]`).value.trim();
+          const ability = {};
+          const name = get("name");
+          const description = get("description");
+          const progression = get("progression").split("\n").map((item) => item.trim()).filter(Boolean);
+          if (name) ability.name = name;
+          if (description) ability.description = description;
+          if (progression.length) ability.progression = progression;
+          return ability;
+        }).filter((ability) => Object.keys(ability).length);
+        if (abilities.length) frame.abilities = abilities;
+        const customSections = Array.from(byId("builder-custom-sections").children).map((card) => {
+          const title = card.querySelector('[data-card-field="title"]').value.trim();
+          const text = card.querySelector('[data-card-field="text"]').value.trim();
+          const section = {};
+          if (title) section.title = title;
+          if (text) section.text = text;
+          return section;
+        }).filter((section) => Object.keys(section).length);
+        if (customSections.length) frame.customSections = customSections;
+        return frame;
+      }
+
+      function updateBuilderPreview() {
+        const frame = collectBuilderFrame();
+        byId("builder-preview").innerHTML = `<strong>${escapeHtml(frame.name)}</strong><div>${escapeHtml(frame.epithet || "No epithet added")}</div><div>${escapeHtml(frame.roles.length ? frame.roles.join(" · ") : "No roles selected")}</div><p>${escapeHtml(frame.description || "Add an optional description to see it here.")}</p><div class="builder-help">${(frame.abilities || []).length} abilities · ${(frame.customSections || []).length} custom sections</div>`;
+      }
+
+      function saveBuilderDraft() {
+        try {
+          const controls = Array.from(document.querySelectorAll("#builder-form input, #builder-form textarea, #builder-form select"));
+          const draft = {
+            fields: Object.fromEntries(controls.filter((el) => el.id).map((el) => [el.id, el.type === "checkbox" ? el.checked : el.value])),
+            roles: Array.from(document.querySelectorAll("[data-role]:checked"), (el) => el.value),
+            stats: Array.from(document.querySelectorAll("[data-stat]"), (el) => [el.dataset.stat, el.dataset.statKey, el.value]),
+            abilities: Array.from(byId("builder-abilities").children).map((card) => Object.fromEntries(Array.from(card.querySelectorAll("[data-card-field]")).map((el) => [el.dataset.cardField, el.value]))),
+            sections: Array.from(byId("builder-custom-sections").children).map((card) => Object.fromEntries(Array.from(card.querySelectorAll("[data-card-field]")).map((el) => [el.dataset.cardField, el.value])))
+          };
+          localStorage.setItem(builderDraftKey, JSON.stringify(draft));
+        } catch {}
+        updateBuilderPreview();
+      }
+
+      function restoreBuilderDraft() {
+        try {
+          const draft = JSON.parse(localStorage.getItem(builderDraftKey) || "null");
+          if (!draft) return;
+          Object.entries(draft.fields || {}).forEach(([id, value]) => {
+            const field = byId(id);
+            if (field) field.type === "checkbox" ? field.checked = Boolean(value) : field.value = value;
+          });
+          document.querySelectorAll("[data-role]").forEach((field) => { field.checked = (draft.roles || []).includes(field.value); });
+          (draft.stats || []).forEach(([rank, key, value]) => {
+            const field = document.querySelector(`[data-stat="${rank}"][data-stat-key="${key}"]`);
+            if (field) field.value = value;
+          });
+          (draft.abilities || []).forEach((item) => addBuilderCard(byId("builder-abilities"), "ability", item));
+          (draft.sections || []).forEach((item) => addBuilderCard(byId("builder-custom-sections"), "section", item));
+        } catch {}
+      }
+
+      function showBuilderView() {
+        byId("home-screen-wrap").hidden = true;
+        byId("details-view").hidden = true;
+        byId("builder-screen-wrap").hidden = false;
+        byId("frame-kicker").textContent = "FRAME WORKSHOP";
+        byId("frame-name").textContent = "CREATE A WARFRAME";
+        byId("frame-description").textContent = "Build a custom Warframe concept, then export its JavaScript data block.";
+        byId("masthead-index").hidden = true;
+        byId("export-panel").hidden = true;
+        byId("builder-status").textContent = "";
+        document.title = "Create a Warframe — Warframe Concept Directory";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function showBuilderHome() {
+        byId("builder-screen-wrap").hidden = true;
+        showHomeView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function exportBuilderCode() {
+        const tileColorA = getBuilderValue("tileColorA");
+        const tileColorB = getBuilderValue("tileColorB");
+        const hasAnyTileColor = Boolean(tileColorA || tileColorB);
+        const validTileColors = /^#[0-9a-f]{6}$/i.test(tileColorA) && /^#[0-9a-f]{6}$/i.test(tileColorB);
+        if (hasAnyTileColor && !validTileColors) {
+          byId("export-panel").hidden = true;
+          byId("export-output").value = "";
+          byId("builder-status").textContent = "Enter both tile colors as six-digit hex values (for example, #642b2d), or leave both blank.";
+          return;
+        }
+        const frame = collectBuilderFrame();
+        const serialized = JSON.stringify(frame, null, 2)
+          .replace(/</g, "\\u003c")
+          .replace(/>/g, "\\u003e")
+          .replace(/\u2028/g, "\\u2028")
+          .replace(/\u2029/g, "\\u2029");
+        const code = `${serialized},`;
+        byId("export-output").value = code;
+        byId("export-panel").hidden = false;
+        byId("builder-status").textContent = "Ready to copy. Paste this object inside the warframes array, before its closing ];";
+        byId("export-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      async function copyBuilderCode() {
+        const output = byId("export-output");
+        output.focus();
+        output.select();
+        try {
+          await navigator.clipboard.writeText(output.value);
+          byId("builder-status").textContent = "Code copied to clipboard.";
+        } catch {
+          byId("builder-status").textContent = "Clipboard access was unavailable; the code is selected so you can copy it manually.";
+        }
+      }
+
+      byId("open-builder").addEventListener("click", showBuilderView);
+      byId("builder-back").addEventListener("click", showBuilderHome);
+      byId("builder-back-bottom").addEventListener("click", showBuilderHome);
+      byId("add-ability").addEventListener("click", () => { addBuilderCard(byId("builder-abilities"), "ability"); saveBuilderDraft(); });
+      byId("add-custom-section").addEventListener("click", () => { addBuilderCard(byId("builder-custom-sections"), "section"); saveBuilderDraft(); });
+      byId("builder-form").addEventListener("input", saveBuilderDraft);
+      byId("builder-form").addEventListener("change", saveBuilderDraft);
+      byId("builder-form").addEventListener("click", (event) => {
+        const remove = event.target.closest("[data-remove-card]");
+        if (remove) { remove.closest(".builder-card").remove(); saveBuilderDraft(); return; }
+        const move = event.target.closest("[data-move]");
+        if (!move) return;
+        const card = move.closest(".builder-card");
+        const sibling = move.dataset.move === "up" ? card.previousElementSibling : card.nextElementSibling;
+        if (sibling) {
+          if (move.dataset.move === "up") card.parentNode.insertBefore(card, sibling);
+          else card.parentNode.insertBefore(sibling, card);
+          saveBuilderDraft();
+        }
+      });
+      byId("export-frame").addEventListener("click", exportBuilderCode);
+      byId("copy-frame-code").addEventListener("click", copyBuilderCode);
+      restoreBuilderDraft();
+      updateBuilderPreview();
 
       function selectFrame(id, updateUrl = true) {
         const frame = warframes.find((item) => item.id === id) || warframes[0];
@@ -1209,7 +1565,7 @@
 
         document.title = `Warframe: ${frame.name} — Warframe Concept`;
         byId("frame-name").textContent = frame.name.toUpperCase();
-        byId("frame-description").textContent = frame.description;
+        byId("frame-description").textContent = frame.description || "";
         byId("masthead-index").hidden = false;
         byId("frame-index").textContent = String(
           warframes.indexOf(frame) + 1
@@ -1218,13 +1574,13 @@
           2,
           "0"
         );
-        byId("frame-roles").innerHTML = renderRoles(frame.roles);
+        byId("frame-roles").innerHTML = renderRoles(frame.roles || []);
         byId("frame-complexity").textContent = frame.complexity
           ? `${"● ".repeat(frame.complexity)}${"○ ".repeat(
               5 - frame.complexity
             )}`
           : "—";
-        byId("frame-tip").textContent = frame.tip;
+        byId("frame-tip").textContent = frame.tip || "";
 
         ["health", "shield", "armor", "energy"].forEach((key) =>
           setStat(key, frame.rank0Stats?.[key], frame.stats?.[key])
@@ -1250,13 +1606,17 @@
       }
 
       function showDetailsView() {
+        byId("home-screen-wrap").hidden = true;
         byId("home-screen").hidden = true;
         byId("details-view").hidden = false;
+        byId("builder-screen-wrap").hidden = true;
       }
 
       function showHomeView() {
         document.title = "Warframe Concept Directory";
         byId("details-view").hidden = true;
+        byId("builder-screen-wrap").hidden = true;
+        byId("home-screen-wrap").hidden = false;
         byId("home-screen").hidden = false;
         byId("frame-kicker").textContent = "WARFRAME CONCEPTS";
         byId("frame-name").textContent = "ALL WARFRAMES";
@@ -1269,22 +1629,23 @@
       }
 
       function frameTileMarkup(frame, index) {
+        const safeHex = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || "") ? value : fallback;
+        const colors = frame.tileColors || [];
+        const tileStyle = `background:linear-gradient(130deg, ${safeHex(colors[0], "#642b2d")}, ${safeHex(colors[1], "#191b23")} 76%)`;
         return `<button class="frame-tile" type="button" data-frame-id="${escapeHtml(
           frame.id
         )}" aria-pressed="false" data-roles="${escapeHtml(
-          frame.roles.join("|")
+          (frame.roles || []).join("|")
         )}">
-          <span class="frame-tile__art frame-tile__art--${escapeHtml(
-            frame.id
-          )}" aria-hidden="true"><span>${escapeHtml(
+          <span class="frame-tile__art" style="${tileStyle}" aria-hidden="true"><span>${escapeHtml(
           frame.name.slice(0, 1)
         )}</span><small>${String(index + 1).padStart(2, "0")}</small></span>
           <span class="frame-tile__body"><strong>${escapeHtml(
             frame.name
           )}</strong><small>${escapeHtml(
-          frame.epithet
+          frame.epithet || ""
         )}</small><span class="frame-tile__roles">${escapeHtml(
-          frame.roles.join(" · ")
+          (frame.roles || []).join(" · ")
         )}</span></span>
         </button>`;
       }
