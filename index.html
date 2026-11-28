@@ -700,76 +700,307 @@
         }
       }
 
-
-      .home-screen__actions { display: flex; justify-content: flex-start; margin: 0 0 20px; }
+      .home-screen__actions {
+        display: flex;
+        justify-content: flex-start;
+        margin: 0 0 20px;
+      }
       .builder-screen-wrap {
-        position: relative; z-index: 1; width: min(1280px, 88%); margin: -46px auto 0;
+        position: relative;
+        z-index: 1;
+        width: min(1280px, 88%);
+        margin: -46px auto 0;
       }
       .builder-screen {
-        position: relative; z-index: 1; width: 100%; min-height: 330px;
-        margin: 0 auto; padding: 38px 36px 52px; background: #202123;
-        border: 1px solid rgba(255,255,255,.08);
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        min-height: 330px;
+        margin: 0 auto;
+        padding: 38px 36px 52px;
+        background: #202123;
+        border: 1px solid rgba(255, 255, 255, 0.08);
       }
-      .builder-heading { text-align: center; margin: 0 auto 28px; }
-      .builder-heading h2 { margin: 0; font: 700 34px/1.05 "Barlow Condensed", Impact, sans-serif; letter-spacing: .02em; }
-      .builder-heading p { margin: 9px 0 0; color: #b9b9bb; font-size: 12px; }
+      .builder-heading {
+        text-align: center;
+        margin: 0 auto 28px;
+      }
+      .builder-heading h2 {
+        margin: 0;
+        font: 700 34px/1.05 "Barlow Condensed", Impact, sans-serif;
+        letter-spacing: 0.02em;
+      }
+      .builder-heading p {
+        margin: 9px 0 0;
+        color: #b9b9bb;
+        font-size: 12px;
+      }
       .builder-section {
-        margin: 0 0 16px; padding: 22px; background: #151618;
-        border: 1px solid rgba(230,225,208,.16);
+        margin: 0 0 16px;
+        padding: 22px;
+        background: #151618;
+        border: 1px solid rgba(230, 225, 208, 0.16);
       }
-      .builder-section__heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
-      .builder-section h3 { margin:0; color:var(--accent); font:700 20px "Barlow Condensed",Impact,sans-serif; letter-spacing:.08em; text-transform:uppercase; }
-      .builder-section__hint, .builder-help { color:#aeb0b2; font-size:11px; line-height:1.6; }
-      .builder-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-      .builder-field { display:flex; flex-direction:column; gap:6px; min-width:0; }
-      .builder-field--wide { grid-column:1/-1; }
-      .builder-field label, .builder-label { color:#d7d7d5; font-size:11px; font-weight:700; letter-spacing:.04em; }
-      .builder-field input, .builder-field textarea, .builder-field select, .builder-output {
-        width:100%; padding:11px 12px; border:1px solid rgba(240,240,240,.2); border-radius:0;
-        background:#0d0e10; color:var(--white); font:12px/1.55 Inter,Arial,sans-serif;
+      .builder-section__heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
       }
-      .builder-field textarea { min-height:92px; resize:vertical; }
-      .builder-field input:focus, .builder-field textarea:focus, .builder-field select:focus, .builder-output:focus { outline:1px solid var(--accent); border-color:var(--accent); }
-      .builder-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
-      .builder-stat-group { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-      .builder-stat-group > span { grid-column:1/-1; color:#d7d7d5; font-size:11px; font-weight:700; }
-      .builder-stat-group input { min-width:0; width:100%; padding:10px 8px; background:#0d0e10; color:var(--white); border:1px solid rgba(240,240,240,.2); }
-      .builder-roles { display:flex; flex-wrap:wrap; gap:9px 15px; }
-      .builder-roles label { display:inline-flex; align-items:center; gap:6px; color:#ddd; font-size:11px; }
-      .builder-roles input { accent-color:var(--accent); }
-      .builder-card { margin-top:12px; padding:16px; background:#1c1d1f; border:1px solid rgba(255,255,255,.12); }
-      .builder-card__top { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px; }
-      .builder-card__top strong { color:var(--accent); font:700 15px "Barlow Condensed",sans-serif; letter-spacing:.08em; text-transform:uppercase; }
-      .builder-card__controls { display:flex; gap:6px; }
-      .builder-card__controls button, .builder-small-button {
-        padding:7px 9px; border:1px solid rgba(240,240,240,.2); background:#111214; color:#ddd;
-        font:700 10px Inter,Arial,sans-serif; letter-spacing:.04em; cursor:pointer;
+      .builder-section h3 {
+        margin: 0;
+        color: var(--accent);
+        font: 700 20px "Barlow Condensed", Impact, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
       }
-      .builder-card__controls button:hover, .builder-small-button:hover { border-color:var(--accent); color:var(--accent); }
-      .builder-add { margin-top:13px; padding:10px 13px; border:1px dashed rgba(211,196,141,.55); background:transparent; color:var(--accent); font:700 11px Inter,Arial,sans-serif; cursor:pointer; }
-      .builder-add:hover { background:rgba(211,196,141,.08); }
-      .builder-actions { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin:20px 0; }
-      .builder-primary { padding:13px 18px; border:1px solid var(--accent); background:var(--accent); color:#111; font:800 12px Inter,Arial,sans-serif; letter-spacing:.09em; cursor:pointer; }
-      .builder-primary:hover { background:#e4d8ad; }
-      .builder-preview { padding:14px 16px; border-left:2px solid var(--accent); background:#111214; color:#ddd; font-size:12px; line-height:1.6; }
-      .builder-preview strong { color:var(--white); font-family:"Barlow Condensed",sans-serif; font-size:19px; text-transform:uppercase; }
-      .builder-output { min-height:300px; margin-top:10px; white-space:pre; overflow:auto; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:11px; }
-      .builder-status { min-height:18px; color:var(--accent); font-size:11px; }
-      .custom-frame-sections { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1px; margin-top:14px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.1); }
-      .custom-frame-section { padding:15px 18px; background:#161719; }
-      .custom-frame-section h3 { margin:0 0 5px; color:var(--accent); font:700 13px "Barlow Condensed",sans-serif; text-transform:uppercase; }
-      .custom-frame-section p { margin:0; color:#c2c2c4; font-size:10px; line-height:1.55; white-space:pre-wrap; }
-      @media (max-width:900px) { .builder-stats {grid-template-columns:repeat(2,minmax(0,1fr));} }
-      @media (max-width:560px) {
-        .builder-screen-wrap { width:calc(100% - 24px); }
-        .builder-screen { width:100%; padding:28px 14px 36px; }
-        .builder-heading h2 {font-size:29px;}
-        .builder-section {padding:16px 12px;}
-        .builder-fields {grid-template-columns:1fr;}
-        .builder-field--wide {grid-column:auto;}
-        .builder-stats {grid-template-columns:1fr 1fr; gap:10px;}
-        .builder-section__heading {align-items:flex-start;}
-        .builder-output {min-height:230px;}
+      .builder-section__hint,
+      .builder-help {
+        color: #aeb0b2;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+      .builder-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .builder-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+      .builder-field--wide {
+        grid-column: 1/-1;
+      }
+      .builder-field label,
+      .builder-label {
+        color: #d7d7d5;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .builder-field input,
+      .builder-field textarea,
+      .builder-field select,
+      .builder-output {
+        width: 100%;
+        padding: 11px 12px;
+        border: 1px solid rgba(240, 240, 240, 0.2);
+        border-radius: 0;
+        background: #0d0e10;
+        color: var(--white);
+        font: 12px/1.55 Inter, Arial, sans-serif;
+      }
+      .builder-field textarea {
+        min-height: 92px;
+        resize: vertical;
+      }
+      .builder-field input:focus,
+      .builder-field textarea:focus,
+      .builder-field select:focus,
+      .builder-output:focus {
+        outline: 1px solid var(--accent);
+        border-color: var(--accent);
+      }
+      .builder-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .builder-stat-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .builder-stat-group > span {
+        grid-column: 1/-1;
+        color: #d7d7d5;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .builder-stat-group input {
+        min-width: 0;
+        width: 100%;
+        padding: 10px 8px;
+        background: #0d0e10;
+        color: var(--white);
+        border: 1px solid rgba(240, 240, 240, 0.2);
+      }
+      .builder-roles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px 15px;
+      }
+      .builder-roles label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #ddd;
+        font-size: 11px;
+      }
+      .builder-roles input {
+        accent-color: var(--accent);
+      }
+      .builder-card {
+        margin-top: 12px;
+        padding: 16px;
+        background: #1c1d1f;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+      .builder-card__top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .builder-card__top strong {
+        color: var(--accent);
+        font: 700 15px "Barlow Condensed", sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .builder-card__controls {
+        display: flex;
+        gap: 6px;
+      }
+      .builder-card__controls button,
+      .builder-small-button {
+        padding: 7px 9px;
+        border: 1px solid rgba(240, 240, 240, 0.2);
+        background: #111214;
+        color: #ddd;
+        font: 700 10px Inter, Arial, sans-serif;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+      }
+      .builder-card__controls button:hover,
+      .builder-small-button:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .builder-add {
+        margin-top: 13px;
+        padding: 10px 13px;
+        border: 1px dashed rgba(211, 196, 141, 0.55);
+        background: transparent;
+        color: var(--accent);
+        font: 700 11px Inter, Arial, sans-serif;
+        cursor: pointer;
+      }
+      .builder-add:hover {
+        background: rgba(211, 196, 141, 0.08);
+      }
+      .builder-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+      }
+      .builder-primary {
+        padding: 13px 18px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #111;
+        font: 800 12px Inter, Arial, sans-serif;
+        letter-spacing: 0.09em;
+        cursor: pointer;
+      }
+      .builder-primary:hover {
+        background: #e4d8ad;
+      }
+      .builder-preview {
+        padding: 14px 16px;
+        border-left: 2px solid var(--accent);
+        background: #111214;
+        color: #ddd;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .builder-preview strong {
+        color: var(--white);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 19px;
+        text-transform: uppercase;
+      }
+      .builder-output {
+        min-height: 300px;
+        margin-top: 10px;
+        white-space: pre;
+        overflow: auto;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 11px;
+      }
+      .builder-status {
+        min-height: 18px;
+        color: var(--accent);
+        font-size: 11px;
+      }
+      .custom-frame-sections {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1px;
+        margin-top: 14px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .custom-frame-section {
+        padding: 15px 18px;
+        background: #161719;
+      }
+      .custom-frame-section h3 {
+        margin: 0 0 5px;
+        color: var(--accent);
+        font: 700 13px "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+      }
+      .custom-frame-section p {
+        margin: 0;
+        color: #c2c2c4;
+        font-size: 10px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+      }
+      @media (max-width: 900px) {
+        .builder-stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 560px) {
+        .builder-screen-wrap {
+          width: calc(100% - 24px);
+        }
+        .builder-screen {
+          width: 100%;
+          padding: 28px 14px 36px;
+        }
+        .builder-heading h2 {
+          font-size: 29px;
+        }
+        .builder-section {
+          padding: 16px 12px;
+        }
+        .builder-fields {
+          grid-template-columns: 1fr;
+        }
+        .builder-field--wide {
+          grid-column: auto;
+        }
+        .builder-stats {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .builder-section__heading {
+          align-items: flex-start;
+        }
+        .builder-output {
+          min-height: 230px;
+        }
       }
 
       @media (min-width: 901px) {
@@ -804,79 +1035,296 @@
       </section>
       <div id="home-screen-wrap" class="home-screen-wrap">
         <div class="home-screen__actions">
-          <button id="open-builder" class="home-return" type="button">＋ CREATE A WARFRAME</button>
+          <button id="open-builder" class="home-return" type="button">
+            ＋ CREATE A WARFRAME
+          </button>
         </div>
         <section
           id="home-screen"
           class="home-screen"
           aria-labelledby="home-title"
         >
-        <div class="home-screen__heading">
-          <span class="eyebrow">WARFRAME CONCEPTS</span>
-          <h2 id="home-title">SELECT A WARFRAME</h2>
-          <p>Select a concept to explore its abilities, stats, and notes.</p>
-        </div>
-        <div
-          id="home-frame-list"
-          class="frame-list"
-          aria-label="Warframe concepts"
-        ></div>
+          <div class="home-screen__heading">
+            <span class="eyebrow">WARFRAME CONCEPTS</span>
+            <h2 id="home-title">SELECT A WARFRAME</h2>
+            <p>Select a concept to explore its abilities, stats, and notes.</p>
+          </div>
+          <div
+            id="home-frame-list"
+            class="frame-list"
+            aria-label="Warframe concepts"
+          ></div>
         </section>
       </div>
       <div id="builder-screen-wrap" class="builder-screen-wrap" hidden>
-        <button id="builder-back" class="home-return" type="button">← ALL WARFRAMES</button>
-        <section id="builder-screen" class="builder-screen" aria-labelledby="builder-title">
-        <div class="builder-heading">
-          <span class="eyebrow">FRAME WORKSHOP</span>
-          <h2 id="builder-title">CREATE A WARFRAME</h2>
-          <p>Everything is optional. Add only what you have planned, then export the code when you’re ready.</p>
-        </div>
-        <form id="builder-form" autocomplete="off">
-          <section class="builder-section">
-            <div class="builder-section__heading"><h3>Identity</h3><span class="builder-section__hint">Name is optional; an ID/name will be supplied on export if blank.</span></div>
-            <div class="builder-fields">
-              <div class="builder-field"><label for="builder-name">Warframe name</label><input id="builder-name" data-key="name" placeholder="e.g. Vorath"></div>
-              <div class="builder-field"><label for="builder-epithet">Epithet / subtitle</label><input id="builder-epithet" data-key="epithet" placeholder="e.g. Relentless Blood-Hunter"></div>
-              <div class="builder-field builder-field--wide"><label for="builder-description">Concept description</label><textarea id="builder-description" data-key="description" placeholder="What is the frame's theme or central fantasy?"></textarea></div>
-              <div class="builder-field"><label for="builder-complexity">Complexity (optional)</label><select id="builder-complexity" data-key="complexity"><option value="">Not specified</option><option value="1">1 — Simple</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5 — Complex</option></select></div>
-              <div class="builder-field"><label for="builder-tip">Gameplay tip (optional)</label><input id="builder-tip" data-key="tip" placeholder="Tip shown on the frame details"></div>
-              <div class="builder-field builder-field--wide"><span class="builder-label">Roles (optional)</span><div class="builder-roles">
-                <label><input type="checkbox" value="Damage" data-role>Damage</label><label><input type="checkbox" value="Survival" data-role>Survival</label><label><input type="checkbox" value="Support" data-role>Support</label><label><input type="checkbox" value="Crowd Control" data-role>Crowd Control</label><label><input type="checkbox" value="Stealth" data-role>Stealth</label>
-              </div></div>
-              <div class="builder-field builder-field--wide"><label for="builder-custom-roles">Other roles (comma-separated)</label><input id="builder-custom-roles" data-key="customRoles" placeholder="e.g. Summoner, Mobility"></div>
+        <button id="builder-back" class="home-return" type="button">
+          ← ALL WARFRAMES
+        </button>
+        <section
+          id="builder-screen"
+          class="builder-screen"
+          aria-labelledby="builder-title"
+        >
+          <div class="builder-heading">
+            <span class="eyebrow">FRAME WORKSHOP</span>
+            <h2 id="builder-title">CREATE A WARFRAME</h2>
+            <p>
+              Everything is optional. Add only what you have planned, then
+              export the code when you’re ready.
+            </p>
+          </div>
+          <form id="builder-form" autocomplete="off">
+            <section class="builder-section">
+              <div class="builder-section__heading">
+                <h3>Identity</h3>
+                <span class="builder-section__hint"
+                  >Name is optional; an ID/name will be supplied on export if
+                  blank.</span
+                >
+              </div>
+              <div class="builder-fields">
+                <div class="builder-field">
+                  <label for="builder-name">Warframe name</label
+                  ><input
+                    id="builder-name"
+                    data-key="name"
+                    placeholder="e.g. Vorath"
+                  />
+                </div>
+                <div class="builder-field">
+                  <label for="builder-epithet">Epithet / subtitle</label
+                  ><input
+                    id="builder-epithet"
+                    data-key="epithet"
+                    placeholder="e.g. Relentless Blood-Hunter"
+                  />
+                </div>
+                <div class="builder-field builder-field--wide">
+                  <label for="builder-description">Concept description</label
+                  ><textarea
+                    id="builder-description"
+                    data-key="description"
+                    placeholder="What is the frame's theme or central fantasy?"
+                  ></textarea>
+                </div>
+                <div class="builder-field">
+                  <label for="builder-complexity">Complexity (optional)</label
+                  ><select id="builder-complexity" data-key="complexity">
+                    <option value="">Not specified</option>
+                    <option value="1">1 — Simple</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5 — Complex</option>
+                  </select>
+                </div>
+                <div class="builder-field">
+                  <label for="builder-tip">Gameplay tip (optional)</label
+                  ><input
+                    id="builder-tip"
+                    data-key="tip"
+                    placeholder="Tip shown on the frame details"
+                  />
+                </div>
+                <div class="builder-field builder-field--wide">
+                  <span class="builder-label">Roles (optional)</span>
+                  <div class="builder-roles">
+                    <label
+                      ><input
+                        type="checkbox"
+                        value="Damage"
+                        data-role
+                      />Damage</label
+                    ><label
+                      ><input
+                        type="checkbox"
+                        value="Survival"
+                        data-role
+                      />Survival</label
+                    ><label
+                      ><input
+                        type="checkbox"
+                        value="Support"
+                        data-role
+                      />Support</label
+                    ><label
+                      ><input
+                        type="checkbox"
+                        value="Crowd Control"
+                        data-role
+                      />Crowd Control</label
+                    ><label
+                      ><input
+                        type="checkbox"
+                        value="Stealth"
+                        data-role
+                      />Stealth</label
+                    >
+                  </div>
+                </div>
+                <div class="builder-field builder-field--wide">
+                  <label for="builder-custom-roles"
+                    >Other roles (comma-separated)</label
+                  ><input
+                    id="builder-custom-roles"
+                    data-key="customRoles"
+                    placeholder="e.g. Summoner, Mobility"
+                  />
+                </div>
+              </div>
+            </section>
+            <section class="builder-section">
+              <div class="builder-section__heading">
+                <h3>Directory tile palette</h3>
+                <span class="builder-section__hint"
+                  >Optional: leave both blank for the default palette; otherwise
+                  enter two six-digit hex colors.</span
+                >
+              </div>
+              <div class="builder-fields">
+                <div class="builder-field">
+                  <label for="builder-tile-color-a">Gradient start (hex)</label
+                  ><input
+                    id="builder-tile-color-a"
+                    data-key="tileColorA"
+                    placeholder="#642b2d"
+                  />
+                </div>
+                <div class="builder-field">
+                  <label for="builder-tile-color-b">Gradient end (hex)</label
+                  ><input
+                    id="builder-tile-color-b"
+                    data-key="tileColorB"
+                    placeholder="#191b23"
+                  />
+                </div>
+              </div>
+            </section>
+            <section class="builder-section">
+              <div class="builder-section__heading">
+                <h3>Rank 0 → Rank 30 stats</h3>
+                <span class="builder-section__hint"
+                  >Leave any value blank to omit it.</span
+                >
+              </div>
+              <div class="builder-stats" id="builder-stats"></div>
+            </section>
+            <section class="builder-section">
+              <div class="builder-section__heading">
+                <h3>Passive</h3>
+                <span class="builder-section__hint"
+                  >Optional; either field can be left blank.</span
+                >
+              </div>
+              <div class="builder-fields">
+                <div class="builder-field">
+                  <label for="builder-passive-name">Passive name</label
+                  ><input id="builder-passive-name" data-key="passiveName" />
+                </div>
+                <div class="builder-field">
+                  <label for="builder-passive-description"
+                    >Passive description</label
+                  ><textarea
+                    id="builder-passive-description"
+                    data-key="passiveDescription"
+                  ></textarea>
+                </div>
+              </div>
+            </section>
+            <section class="builder-section">
+              <div class="builder-section__heading">
+                <div>
+                  <h3>Abilities</h3>
+                  <div class="builder-section__hint">
+                    Add as many as you need; incomplete or empty ability cards
+                    are ignored on export.
+                  </div>
+                </div>
+                <button
+                  class="builder-small-button"
+                  type="button"
+                  id="add-ability"
+                >
+                  ＋ ADD ABILITY
+                </button>
+              </div>
+              <div id="builder-abilities"></div>
+            </section>
+            <section class="builder-section">
+              <div class="builder-section__heading">
+                <div>
+                  <h3>Custom sections</h3>
+                  <div class="builder-section__hint">
+                    Create named boxes for mechanics, stages, lore, extra
+                    abilities, or anything else.
+                  </div>
+                </div>
+                <button
+                  class="builder-small-button"
+                  type="button"
+                  id="add-custom-section"
+                >
+                  ＋ ADD SECTION
+                </button>
+              </div>
+              <div id="builder-custom-sections"></div>
+            </section>
+            <section class="builder-section">
+              <div class="builder-section__heading">
+                <h3>Live preview</h3>
+                <span class="builder-section__hint"
+                  >A quick preview of the directory tile.</span
+                >
+              </div>
+              <div id="builder-preview" class="builder-preview">
+                Your frame preview will appear here.
+              </div>
+            </section>
+            <div class="builder-actions">
+              <button
+                class="home-return"
+                type="button"
+                id="builder-back-bottom"
+              >
+                ← BACK TO WARFRAMES</button
+              ><button class="builder-primary" type="button" id="export-frame">
+                EXPORT FRAME CODE
+              </button>
             </div>
-          </section>
-          <section class="builder-section">
-            <div class="builder-section__heading"><h3>Directory tile palette</h3><span class="builder-section__hint">Optional: leave both blank for the default palette; otherwise enter two six-digit hex colors.</span></div>
-            <div class="builder-fields"><div class="builder-field"><label for="builder-tile-color-a">Gradient start (hex)</label><input id="builder-tile-color-a" data-key="tileColorA" placeholder="#642b2d"></div><div class="builder-field"><label for="builder-tile-color-b">Gradient end (hex)</label><input id="builder-tile-color-b" data-key="tileColorB" placeholder="#191b23"></div></div>
-          </section>
-          <section class="builder-section">
-            <div class="builder-section__heading"><h3>Rank 0 → Rank 30 stats</h3><span class="builder-section__hint">Leave any value blank to omit it.</span></div>
-            <div class="builder-stats" id="builder-stats"></div>
-          </section>
-          <section class="builder-section">
-            <div class="builder-section__heading"><h3>Passive</h3><span class="builder-section__hint">Optional; either field can be left blank.</span></div>
-            <div class="builder-fields"><div class="builder-field"><label for="builder-passive-name">Passive name</label><input id="builder-passive-name" data-key="passiveName"></div><div class="builder-field"><label for="builder-passive-description">Passive description</label><textarea id="builder-passive-description" data-key="passiveDescription"></textarea></div></div>
-          </section>
-          <section class="builder-section">
-            <div class="builder-section__heading"><div><h3>Abilities</h3><div class="builder-section__hint">Add as many as you need; incomplete or empty ability cards are ignored on export.</div></div><button class="builder-small-button" type="button" id="add-ability">＋ ADD ABILITY</button></div>
-            <div id="builder-abilities"></div>
-          </section>
-          <section class="builder-section">
-            <div class="builder-section__heading"><div><h3>Custom sections</h3><div class="builder-section__hint">Create named boxes for mechanics, stages, lore, extra abilities, or anything else.</div></div><button class="builder-small-button" type="button" id="add-custom-section">＋ ADD SECTION</button></div>
-            <div id="builder-custom-sections"></div>
-          </section>
-          <section class="builder-section">
-            <div class="builder-section__heading"><h3>Live preview</h3><span class="builder-section__hint">A quick preview of the directory tile.</span></div>
-            <div id="builder-preview" class="builder-preview">Your frame preview will appear here.</div>
-          </section>
-          <div class="builder-actions"><button class="home-return" type="button" id="builder-back-bottom">← BACK TO WARFRAMES</button><button class="builder-primary" type="button" id="export-frame">EXPORT FRAME CODE</button></div>
-          <section id="export-panel" class="builder-section" hidden>
-            <div class="builder-section__heading"><div><h3>Exported warframes list item</h3><div class="builder-section__hint">Copy this object into the existing <code>const warframes = [ ... ];</code> list, before its closing <code>];</code>. The trailing comma is included; no separate variable or push line is needed.</div></div><button type="button" class="builder-small-button" id="copy-frame-code">COPY CODE</button></div>
-            <textarea id="export-output" class="builder-output" readonly spellcheck="false" aria-label="Exported JavaScript code"></textarea>
-            <p id="builder-status" class="builder-status" role="status" aria-live="polite"></p>
-          </section>
-        </form>
+            <section id="export-panel" class="builder-section" hidden>
+              <div class="builder-section__heading">
+                <div>
+                  <h3>Exported warframes list item</h3>
+                  <div class="builder-section__hint">
+                    Copy this object into the existing
+                    <code>const warframes = [ ... ];</code> list, before its
+                    closing <code>];</code>. The trailing comma is included; no
+                    separate variable or push line is needed.
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="builder-small-button"
+                  id="copy-frame-code"
+                >
+                  COPY CODE
+                </button>
+              </div>
+              <textarea
+                id="export-output"
+                class="builder-output"
+                readonly
+                spellcheck="false"
+                aria-label="Exported JavaScript code"
+              ></textarea>
+              <p
+                id="builder-status"
+                class="builder-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </section>
+          </form>
         </section>
       </div>
       <section
@@ -1002,220 +1450,227 @@
       const warframes = [
         // ------------------------------ VORATH ------------------------------
         {
-        id: "vorath",
-        tileColors: ["#642b2d", "#191b23"],
-        name: "Vorath",
-        epithet: "Relentless Blood-Hunter",
-        description:
-          "A health-fueled hunter whose hemorrhage marks and Vitae meter evolve his kit through the mission.",
-        roles: ["Damage", "Survival"],
-        rank0Stats: { health: 800, shield: 0, armor: 550, energy: 0 },
-        stats: {
-          health: 900,
-          shield: 0,
-          armor: 550,
-          energy: 0,
-        },
-        passive: {
-          name: "Vitae Thirst",
+          id: "vorath",
+          tileColors: ["#642b2d", "#191b23"],
+          name: "Vorath",
+          epithet: "Relentless Blood-Hunter",
+          complexity: 4,
+          tip: "Hunt and increase your Vitae Meter to evolve Voraths kit and become more powerful",
           description:
-            "Vorath has no energy; instead, his abilities cost a percentage of his max health. Overhealing from hemorrhaged enemies or Transfusion builds Vorath’s Vitae meter, evolving his kit through the mission.",
-        },
-        progression: [
-          { name: "Stage 1 · 0% Vitae", text: "Base abilities." },
-          {
-            name: "Stage 2 · 50% Vitae",
-            text: "Hemorrhaged enemies take +50% Slash damage from all sources.",
+            "Death's relentless hunter stalks the shadows. Vorath dashes through enemies to deal devastating damage, siphoning blood from his prey.",
+          roles: ["Damage", "Survival"],
+          rank0Stats: { health: 800, shield: 0, armor: 550, energy: 0 },
+          stats: {
+            health: 900,
+            shield: 0,
+            armor: 550,
+            energy: 0,
           },
-          {
-            name: "Stage 3 · 85% Vitae",
-            text: "Hemorrhaged enemies detonate on death, dealing Slash damage to nearby enemies that scales with their max health. They also receive 3 forced Slash procs, with a 25% chance to spread the Hemorrhage mark to a nearby enemy.",
-          },
-        ],
-        abilities: [
-          {
-            name: "Lacerate",
+          passive: {
+            name: "Vitae Thirst",
             description:
-              "Vorath dematerializes and dashes forward, slicing through enemies. enemies hit by the slash will have a 25% chance to have hemorrhage applied. Any enemy with a hemorrhage mark will panic for 5-10 seconds, and will glow and be visible through all obstacles. killing a marked enemy will heal Vorath for a percentage of his max health, and grant a speed/parkour velocity boost.",
-            progression: [
-              "Stage 2: Damage is doubled and width is increased.",
-              "Stage 3: Applies a forced slash proc to each target hit.",
-            ],
+              "Vorath has no energy; instead, his abilities cost a percentage of his max health. Overhealing from hemorrhaged enemies or Transfusion builds Vorath’s Vitae meter, evolving his kit through the mission.",
           },
-          {
-            name: "Asphyxiate",
-            description:
-              "Vorath dissolves himself into a cloud of smoke, pulling in enemies and dealing continuous slash damage to enemies in range. bullets and melee attacks will pass through Vorath (splash damage like a grenade or toxin eximus will still deal damage).",
-            progression: [
-              "Stage 2: Cloud radius is increased.",
-              "Stage 3: Pull speed is increased.",
-            ],
-          },
-          {
-            name: "Transfusion",
-            description:
-              "Varoth siphons enemy health in a cone in front of him, dealing true damage and applying 3 forced slash procs as he sends them into a panic (uses the same panic mechanism from hemorrhaged enemies).",
-            progression: [
-              "Stage 2: Cone range and width increases.",
-              "Stage 3: The cone becomes a 360° radial siphon around Vorath.",
-            ],
-          },
-          {
-            name: "Pestilence",
-            description:
-              "Vorath dissolves into a smoke vortex, spitting out a swarm of bats from the center of the cloud. Bats will target enemies around Vorath, dealing slash damage and slowing them down, with a 25% chance to apply or refresh hemorrhage.",
-            progression: [
-              "Stage 2: Radius increases and each bat hit applies a forced slash proc.",
-              "Stage 3: Bats strike one additional enemy.",
-            ],
-          },
-        ],
-        notes: [
-          { label: "Stage 3 bonus", text: "+35% max Health and +30% Armor." },
-        ],
+          progression: [
+            { name: "Stage 1 · 0% Vitae", text: "Base abilities." },
+            {
+              name: "Stage 2 · 50% Vitae",
+              text: "Hemorrhaged enemies take +50% Slash damage from all sources.",
+            },
+            {
+              name: "Stage 3 · 85% Vitae",
+              text: "Hemorrhaged enemies detonate on death, dealing Slash damage to nearby enemies that scales with their max health. They also receive 3 forced Slash procs, with a 25% chance to spread the Hemorrhage mark to a nearby enemy.",
+            },
+          ],
+          abilities: [
+            {
+              name: "Lacerate",
+              description:
+                "Vorath dematerializes and dashes forward, slicing through enemies. enemies hit by the slash will have a 25% chance to have hemorrhage applied. Any enemy with a hemorrhage mark will panic for 5-10 seconds, and will glow and be visible through all obstacles. killing a marked enemy will heal Vorath for a percentage of his max health, and grant a speed/parkour velocity boost.",
+              progression: [
+                "Stage 2: Damage is doubled and width is increased.",
+                "Stage 3: Applies a forced slash proc to each target hit.",
+              ],
+            },
+            {
+              name: "Asphyxiate",
+              description:
+                "Vorath dissolves himself into a cloud of smoke, pulling in enemies and dealing continuous slash damage to enemies in range. bullets and melee attacks will pass through Vorath (splash damage like a grenade or toxin eximus will still deal damage).",
+              progression: [
+                "Stage 2: Cloud radius is increased.",
+                "Stage 3: Pull speed is increased.",
+              ],
+            },
+            {
+              name: "Transfusion",
+              description:
+                "Varoth siphons enemy health in a cone in front of him, dealing true damage and applying 3 forced slash procs as he sends them into a panic (uses the same panic mechanism from hemorrhaged enemies).",
+              progression: [
+                "Stage 2: Cone range and width increases.",
+                "Stage 3: The cone becomes a 360° radial siphon around Vorath.",
+              ],
+            },
+            {
+              name: "Pestilence",
+              description:
+                "Vorath dissolves into a smoke vortex, spitting out a swarm of bats from the center of the cloud. Bats will target enemies around Vorath, dealing slash damage and slowing them down, with a 25% chance to apply or refresh hemorrhage.",
+              progression: [
+                "Stage 2: Radius increases and each bat hit applies a forced slash proc.",
+                "Stage 3: Bats strike one additional enemy.",
+              ],
+            },
+          ],
+          notes: [
+            { label: "Stage 3 bonus", text: "+35% max Health and +30% Armor." },
+          ],
         },
         // ------------------------------ SUTARA ------------------------------
         {
-        id: "sutara",
-        tileColors: ["#747782", "#1d2029"],
-        name: "Sutara",
-        epithet: "The Silver Seamstress",
-        description:
-          "A silver seamstress concept themed around puncture, threads, and pinning enemies in place.",
-        roles: ["Crowd Control", "Survival"],
-        rank0Stats: { health: 270, shield: 450, armor: 185, energy: 175 },
-        stats: {
-          health: 370,
-          shield: 550,
-          armor: 185,
-          energy: 225,
-        },
-        passive: {
-          name: "Acupuncture",
+          id: "sutara",
+          tileColors: ["#747782", "#1d2029"],
+          name: "Sutara",
+          epithet: "The Silver Seamstress",
+          complexity: 3,
+          tip: "Cast Tapestry in hallways or around defense objections to stop enemies in their tracks with Acupuncture",
           description:
-            "Enemies with 5 puncture procs trigger Acupuncture, paralyzing them in place for 4 seconds. Paralyzed enemies take more critical damage.",
-        },
-        abilities: [
-          {
-            name: "Suture",
-            description:
-              "Sutara lashes her whip through the air, launching a wave of needles in front of her. Each needle deals puncture damage with a guaranteed puncture proc. A paralyzed enemy hit with a needle will cause the needle to split off and ricochet to 3 enemies within 10m.",
-            progression: [],
+            "The Orokins beloved seamstress, Sutara uses her thread & needles to paralyze enemies, unravelling them to the ground.",
+          roles: ["Crowd Control", "Survival"],
+          rank0Stats: { health: 270, shield: 450, armor: 185, energy: 175 },
+          stats: {
+            health: 370,
+            shield: 550,
+            armor: 185,
+            energy: 225,
           },
-          {
-            name: "Spindle",
+          passive: {
+            name: "Acupuncture",
             description:
-              "Sutara throws down a metallic spindle, lasting for 18 seconds. The spindle tethers and pulls up to 10 enemies within 16m,. Tethered enemies will take 1 puncture proc each second. Killing a tethered enemy will trigger the spindle to pull in a new enemy.",
-            progression: [],
+              "Enemies with 5 puncture procs trigger Acupuncture, paralyzing them in place for 4 seconds. Paralyzed enemies take more critical damage.",
           },
-          {
-            name: "Third Ability · TBD",
-            description:
-              "Sutara raises her hand, snapping her thread from each enemy within 22m effected by Acupuncture, restoring her shields (overflows into overguard) and granting up to 90% damage reduction. Enemies will get pulled to the ground and lose their puncture procs upon cast.",
-            progression: [],
-          },
-          {
-            name: "Fourth Ability · TBD",
-            description:
-              "Sutara pulls her needles down from the sky, raining down around her, embedding into the ground leaving behind a silver thread. enemies that get hit by the needle or walk into the threads will take continuous damage and have one puncture proc be applied each second they are touching a thread.",
-            progression: [],
-          },
-        ],
+          abilities: [
+            {
+              name: "Suture",
+              description:
+                "Sutara lashes her whip through the air, launching a wave of needles in front of her. Each needle deals puncture damage with a guaranteed puncture proc. A paralyzed enemy hit with a needle will cause the needle to split off and ricochet to 3 enemies within 10m.",
+              progression: [],
+            },
+            {
+              name: "Spindle",
+              description:
+                "Sutara throws down a metallic spindle, lasting for 18 seconds. The spindle tethers and pulls up to 10 enemies within 16m,. Tethered enemies will take 1 puncture proc each second. Killing a tethered enemy will trigger the spindle to pull in a new enemy.",
+              progression: [],
+            },
+            {
+              name: "Unravel",
+              description:
+                "Sutara raises her hand, snapping her thread from each enemy within 22m effected by Acupuncture, restoring her shields (overflows into overguard) and granting up to 90% damage reduction. Enemies will get pulled to the ground and lose their puncture procs upon cast.",
+              progression: [],
+            },
+            {
+              name: "Tapestry",
+              description:
+                "Sutara pulls her needles down from the sky, raining down around her, embedding into the ground leaving behind a silver thread. enemies that get hit by the needle or walk into the threads will take continuous damage and have one puncture proc be applied each second they are touching a thread.",
+              progression: [],
+            },
+          ],
         },
         // ------------------------------ AEVUM ------------------------------
         {
-        id: "aevum",
-        tileColors: ["#31516a", "#171c27"],
-        name: "Aevum",
-        epithet: "Temporal Tinkerer",
-        description:
-          "A time-bending crowd controller who slows enemies and projectiles, then accelerates through a temporal breach.",
-        roles: ["Crowd Control"],
-        rank0Stats: { health: 270, shield: 270, armor: 420, energy: 250 },
-        stats: {
-          health: 370,
-          shield: 370,
-          armor: 420,
-          energy: 300,
-        },
-        passive: {
-          name: "Temporal Drag",
-          description: "All enemies within affinity range are slowed by 10%.",
-        },
-        abilities: [
-          {
-            name: "Chronal Decoy",
-            description:
-              "Aevum rewinds backwards 5m, leaving behind an aberration of himself for 5 seconds. the aberration is targeted instead of Aevum, absorbing enemy attacks for those 5 seconds then exploding, dealing 200% of the absorbed damage.",
-            progression: [],
+          id: "aevum",
+          tileColors: ["#31516a", "#171c27"],
+          name: "Aevum",
+          epithet: "Temporal Tinkerer",
+          complexity: 4,
+          tip: "Remember to keep an eye on your energy, keep it maxed out to ensure enemies remain frozen in time.",
+          description: "N/A",
+          roles: ["Crowd Control"],
+          rank0Stats: { health: 270, shield: 270, armor: 420, energy: 250 },
+          stats: {
+            health: 370,
+            shield: 370,
+            armor: 420,
+            energy: 300,
           },
-          {
-            name: "Stasis Field",
-            description:
-              "Aevum distorts time around him, slowing down enemies, bullets, and projectiles inside of the field. slow percentage scales with aevums current energy, freezing everything in place when near max, slowly speeding back up as energy drains.",
-            progression: [],
+          passive: {
+            name: "Temporal Drag",
+            description: "All enemies within affinity range are slowed by 10%.",
           },
-          {
-            name: "Temporal Copies · Ability name TBD",
-            description:
-              "Aevum fractures himself throughout time, splitting into temporal copies that dash through enemies, slashing through them dealing blast damage with a guaranteed blast proc on hit.",
-            progression: [],
-          },
-          {
-            name: "Breached Core",
-            description:
-              "Aevum's core unleashes a wave of energy, freezing all enemies in place around him. on cast for 20 seconds, Aevum gains a universal speed buff (fite rate, reload speed, attack speed, casting speed, movement sleep, parkour velocity), damage reduction, and ability efficiency.",
-            progression: [],
-          },
-        ],
+          abilities: [
+            {
+              name: "Chronal Decoy",
+              description:
+                "Aevum rewinds backwards 5m, leaving behind an aberration of himself for 5 seconds. the aberration is targeted instead of Aevum, absorbing enemy attacks for those 5 seconds then exploding, dealing 200% of the absorbed damage.",
+              progression: [],
+            },
+            {
+              name: "Stasis Field",
+              description:
+                "Aevum distorts time around him, slowing down enemies, bullets, and projectiles inside of the field. slow percentage scales with aevums current energy, freezing everything in place when near max, slowly speeding back up as energy drains.",
+              progression: [],
+            },
+            {
+              name: "Time Fracture",
+              description:
+                "Aevum fractures himself throughout time, splitting into temporal copies that dash through enemies, slashing through them dealing blast damage with a guaranteed blast proc on hit.",
+              progression: [],
+            },
+            {
+              name: "Breached Core",
+              description:
+                "Aevum's core unleashes a wave of energy, freezing all enemies in place around him. on cast for 20 seconds, Aevum gains a universal speed buff (fite rate, reload speed, attack speed, casting speed, movement sleep, parkour velocity), damage reduction, and ability efficiency.",
+              progression: [],
+            },
+          ],
         },
         // ------------------------------ MYCEL ------------------------------
         {
-        id: "mycel",
-        tileColors: ["#4c684a", "#171e1b"],
-        name: "Mycel",
-        epithet: "Spore-Weaver",
-        description:
-          "A fungal-network controller who seeds spore blossoms, spreads status effects, and can possess inoculated hosts.",
-        roles: ["Crowd Control", "Damage"],
-        rank0Stats: { health: 900, shield: 0, armor: 350, energy: 350 },
-        stats: {
-          health: 1000,
-          shield: 0,
-          armor: 350,
-          energy: 400,
-        },
-        passive: {
-          name: "Mycotoxin",
+          id: "mycel",
+          tileColors: ["#4c684a", "#171e1b"],
+          name: "Mycel",
+          epithet: "Spore-Weaver",
+          complexity: 4,
+          tip: "When using Parasitic Shift, search for stronger hosts to deal more damage to enemies",
           description:
-            "Mycel gains +50% status damage and +50% status duration on Gas procs.",
-        },
-        abilities: [
-          {
-            name: "Inoculate",
-            description:
-              "Mycel fires a barrage of spore-barbs that burrow into enemies applying gas status procs and marks the enemy as an Inoculated host. If an enemy is killed while Inoculated, a spore blossom will spawn in its place. Enemies hit by the spore-barbs are stripped of 40% of their armor (scales with strength).",
-            progression: [],
+            "A living hive-mind of mycelium and toxin, Mycel thrives in dense crowds.",
+          roles: ["Crowd Control", "Damage"],
+          rank0Stats: { health: 900, shield: 0, armor: 350, energy: 350 },
+          stats: {
+            health: 1000,
+            shield: 0,
+            armor: 350,
+            energy: 400,
           },
-          {
-            name: "Rhizome Web",
+          passive: {
+            name: "Mycotoxin",
             description:
-              "Casting rhizome web will spread mycelium, linking to all spore blossoms within 20m of Mycel, sharing status procs between all enemies touching the fungal network while granting Mycel and allies health regen & damage reduction.",
-            progression: [],
+              "Mycel gains +50% status damage and +50% status duration on Gas procs.",
           },
-          {
-            name: "Spore Rupture",
-            description:
-              "Mycel triggers all spore blossoms within 30m to explode, releasing a large gas cloud dealing continuous damage and applying gas procs. Enemies hit by the spore blossoms explosion will become inoculated.",
-            progression: [],
-          },
-          {
-            name: "Parasitic Shift",
-            description:
-              "Mycel will leave its current host, taking over control of an inoculated enemy. The enemy host will gain damage reduction scaled off ability strength, with bonus gas damage scaling with enemy level  and a 50% to apply a gas proc.",
-            progression: [],
-          },
-        ],
+          abilities: [
+            {
+              name: "Inoculate",
+              description:
+                "Mycel fires a barrage of spore-barbs that burrow into enemies applying gas status procs and marks the enemy as an Inoculated host. If an enemy is killed while Inoculated, a spore blossom will spawn in its place. Enemies hit by the spore-barbs are stripped of 40% of their armor (scales with strength).",
+              progression: [],
+            },
+            {
+              name: "Rhizome Web",
+              description:
+                "Casting rhizome web will spread mycelium, linking to all spore blossoms within 20m of Mycel, sharing status procs between all enemies touching the fungal network while granting Mycel and allies health regen & damage reduction.",
+              progression: [],
+            },
+            {
+              name: "Spore Rupture",
+              description:
+                "Mycel triggers all spore blossoms within 30m to explode, releasing a large gas cloud dealing continuous damage and applying gas procs. Enemies hit by the spore blossoms explosion will become inoculated.",
+              progression: [],
+            },
+            {
+              name: "Parasitic Shift",
+              description:
+                "Mycel will leave its current host, taking over control of an inoculated enemy. The enemy host will gain damage reduction scaled off ability strength, with bonus gas damage scaling with enemy level  and a 50% to apply a gas proc.",
+              progression: [],
+            },
+          ],
         },
       ];
 
@@ -1335,20 +1790,30 @@
           customContainer.className = "custom-frame-sections";
           byId("frame-notes").after(customContainer);
         }
-        customContainer.innerHTML = customSections.map((section) =>
-          `<article class="custom-frame-section"><h3>${escapeHtml(section.title || "Custom section")}</h3><p>${escapeHtml(section.text || "")}</p></article>`
-        ).join("");
+        customContainer.innerHTML = customSections
+          .map(
+            (section) =>
+              `<article class="custom-frame-section"><h3>${escapeHtml(
+                section.title || "Custom section"
+              )}</h3><p>${escapeHtml(section.text || "")}</p></article>`
+          )
+          .join("");
       }
-
 
       const builderDraftKey = "warframe-concept-builder-draft-v1";
       const statKeys = ["health", "shield", "armor", "energy"];
       const builderStats = byId("builder-stats");
-      builderStats.innerHTML = statKeys.map((key) => `
-        <div class="builder-stat-group"><span>${key[0].toUpperCase() + key.slice(1)}</span>
+      builderStats.innerHTML = statKeys
+        .map(
+          (key) => `
+        <div class="builder-stat-group"><span>${
+          key[0].toUpperCase() + key.slice(1)
+        }</span>
           <input type="number" min="0" step="any" data-stat="rank0" data-stat-key="${key}" aria-label="${key} at rank 0" placeholder="Rank 0">
           <input type="number" min="0" step="any" data-stat="rank30" data-stat-key="${key}" aria-label="${key} at rank 30" placeholder="Rank 30">
-        </div>`).join("");
+        </div>`
+        )
+        .join("");
 
       function addBuilderCard(container, kind, values = {}) {
         const isAbility = kind === "ability";
@@ -1380,12 +1845,17 @@
 
       function collectBuilderFrame() {
         const enteredName = getBuilderValue("name");
-        const idBase = (enteredName || "new-frame")
-          .normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
-          .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "new-frame";
+        const idBase =
+          (enteredName || "new-frame")
+            .normalize("NFKD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") || "new-frame";
         let id = idBase;
         let suffix = 2;
-        while (warframes.some((frame) => frame.id === id)) id = `${idBase}-${suffix++}`;
+        while (warframes.some((frame) => frame.id === id))
+          id = `${idBase}-${suffix++}`;
         const frame = { id, name: enteredName || "Untitled Frame", roles: [] };
         ["epithet", "description", "tip"].forEach((key) => {
           const value = getBuilderValue(key);
@@ -1395,17 +1865,30 @@
         if (complexity) frame.complexity = Number(complexity);
         const tileColorA = getBuilderValue("tileColorA");
         const tileColorB = getBuilderValue("tileColorB");
-        if (tileColorA && tileColorB && /^#[0-9a-f]{6}$/i.test(tileColorA) && /^#[0-9a-f]{6}$/i.test(tileColorB)) {
+        if (
+          tileColorA &&
+          tileColorB &&
+          /^#[0-9a-f]{6}$/i.test(tileColorA) &&
+          /^#[0-9a-f]{6}$/i.test(tileColorB)
+        ) {
           frame.tileColors = [tileColorA, tileColorB];
         }
-        const roles = Array.from(document.querySelectorAll("[data-role]:checked"), (input) => input.value);
-        const customRoles = getBuilderValue("customRoles").split(",").map((role) => role.trim()).filter(Boolean);
+        const roles = Array.from(
+          document.querySelectorAll("[data-role]:checked"),
+          (input) => input.value
+        );
+        const customRoles = getBuilderValue("customRoles")
+          .split(",")
+          .map((role) => role.trim())
+          .filter(Boolean);
         frame.roles = [...new Set([...roles, ...customRoles])];
         const rank0Stats = {};
         const stats = {};
         document.querySelectorAll("[data-stat]").forEach((input) => {
           if (input.value.trim() === "") return;
-          (input.dataset.stat === "rank0" ? rank0Stats : stats)[input.dataset.statKey] = Number(input.value);
+          (input.dataset.stat === "rank0" ? rank0Stats : stats)[
+            input.dataset.statKey
+          ] = Number(input.value);
         });
         if (Object.keys(rank0Stats).length) frame.rank0Stats = rank0Stats;
         if (Object.keys(stats).length) frame.stats = stats;
@@ -1414,46 +1897,104 @@
         if (passiveName || passiveDescription) {
           frame.passive = {};
           if (passiveName) frame.passive.name = passiveName;
-          if (passiveDescription) frame.passive.description = passiveDescription;
+          if (passiveDescription)
+            frame.passive.description = passiveDescription;
         }
-        const abilities = Array.from(byId("builder-abilities").children).map((card) => {
-          const get = (key) => card.querySelector(`[data-card-field="${key}"]`).value.trim();
-          const ability = {};
-          const name = get("name");
-          const description = get("description");
-          const progression = get("progression").split("\n").map((item) => item.trim()).filter(Boolean);
-          if (name) ability.name = name;
-          if (description) ability.description = description;
-          if (progression.length) ability.progression = progression;
-          return ability;
-        }).filter((ability) => Object.keys(ability).length);
+        const abilities = Array.from(byId("builder-abilities").children)
+          .map((card) => {
+            const get = (key) =>
+              card.querySelector(`[data-card-field="${key}"]`).value.trim();
+            const ability = {};
+            const name = get("name");
+            const description = get("description");
+            const progression = get("progression")
+              .split("\n")
+              .map((item) => item.trim())
+              .filter(Boolean);
+            if (name) ability.name = name;
+            if (description) ability.description = description;
+            if (progression.length) ability.progression = progression;
+            return ability;
+          })
+          .filter((ability) => Object.keys(ability).length);
         if (abilities.length) frame.abilities = abilities;
-        const customSections = Array.from(byId("builder-custom-sections").children).map((card) => {
-          const title = card.querySelector('[data-card-field="title"]').value.trim();
-          const text = card.querySelector('[data-card-field="text"]').value.trim();
-          const section = {};
-          if (title) section.title = title;
-          if (text) section.text = text;
-          return section;
-        }).filter((section) => Object.keys(section).length);
+        const customSections = Array.from(
+          byId("builder-custom-sections").children
+        )
+          .map((card) => {
+            const title = card
+              .querySelector('[data-card-field="title"]')
+              .value.trim();
+            const text = card
+              .querySelector('[data-card-field="text"]')
+              .value.trim();
+            const section = {};
+            if (title) section.title = title;
+            if (text) section.text = text;
+            return section;
+          })
+          .filter((section) => Object.keys(section).length);
         if (customSections.length) frame.customSections = customSections;
         return frame;
       }
 
       function updateBuilderPreview() {
         const frame = collectBuilderFrame();
-        byId("builder-preview").innerHTML = `<strong>${escapeHtml(frame.name)}</strong><div>${escapeHtml(frame.epithet || "No epithet added")}</div><div>${escapeHtml(frame.roles.length ? frame.roles.join(" · ") : "No roles selected")}</div><p>${escapeHtml(frame.description || "Add an optional description to see it here.")}</p><div class="builder-help">${(frame.abilities || []).length} abilities · ${(frame.customSections || []).length} custom sections</div>`;
+        byId("builder-preview").innerHTML = `<strong>${escapeHtml(
+          frame.name
+        )}</strong><div>${escapeHtml(
+          frame.epithet || "No epithet added"
+        )}</div><div>${escapeHtml(
+          frame.roles.length ? frame.roles.join(" · ") : "No roles selected"
+        )}</div><p>${escapeHtml(
+          frame.description || "Add an optional description to see it here."
+        )}</p><div class="builder-help">${
+          (frame.abilities || []).length
+        } abilities · ${
+          (frame.customSections || []).length
+        } custom sections</div>`;
       }
 
       function saveBuilderDraft() {
         try {
-          const controls = Array.from(document.querySelectorAll("#builder-form input, #builder-form textarea, #builder-form select"));
+          const controls = Array.from(
+            document.querySelectorAll(
+              "#builder-form input, #builder-form textarea, #builder-form select"
+            )
+          );
           const draft = {
-            fields: Object.fromEntries(controls.filter((el) => el.id).map((el) => [el.id, el.type === "checkbox" ? el.checked : el.value])),
-            roles: Array.from(document.querySelectorAll("[data-role]:checked"), (el) => el.value),
-            stats: Array.from(document.querySelectorAll("[data-stat]"), (el) => [el.dataset.stat, el.dataset.statKey, el.value]),
-            abilities: Array.from(byId("builder-abilities").children).map((card) => Object.fromEntries(Array.from(card.querySelectorAll("[data-card-field]")).map((el) => [el.dataset.cardField, el.value]))),
-            sections: Array.from(byId("builder-custom-sections").children).map((card) => Object.fromEntries(Array.from(card.querySelectorAll("[data-card-field]")).map((el) => [el.dataset.cardField, el.value])))
+            fields: Object.fromEntries(
+              controls
+                .filter((el) => el.id)
+                .map((el) => [
+                  el.id,
+                  el.type === "checkbox" ? el.checked : el.value,
+                ])
+            ),
+            roles: Array.from(
+              document.querySelectorAll("[data-role]:checked"),
+              (el) => el.value
+            ),
+            stats: Array.from(
+              document.querySelectorAll("[data-stat]"),
+              (el) => [el.dataset.stat, el.dataset.statKey, el.value]
+            ),
+            abilities: Array.from(byId("builder-abilities").children).map(
+              (card) =>
+                Object.fromEntries(
+                  Array.from(card.querySelectorAll("[data-card-field]")).map(
+                    (el) => [el.dataset.cardField, el.value]
+                  )
+                )
+            ),
+            sections: Array.from(byId("builder-custom-sections").children).map(
+              (card) =>
+                Object.fromEntries(
+                  Array.from(card.querySelectorAll("[data-card-field]")).map(
+                    (el) => [el.dataset.cardField, el.value]
+                  )
+                )
+            ),
           };
           localStorage.setItem(builderDraftKey, JSON.stringify(draft));
         } catch {}
@@ -1462,19 +2003,32 @@
 
       function restoreBuilderDraft() {
         try {
-          const draft = JSON.parse(localStorage.getItem(builderDraftKey) || "null");
+          const draft = JSON.parse(
+            localStorage.getItem(builderDraftKey) || "null"
+          );
           if (!draft) return;
           Object.entries(draft.fields || {}).forEach(([id, value]) => {
             const field = byId(id);
-            if (field) field.type === "checkbox" ? field.checked = Boolean(value) : field.value = value;
+            if (field)
+              field.type === "checkbox"
+                ? (field.checked = Boolean(value))
+                : (field.value = value);
           });
-          document.querySelectorAll("[data-role]").forEach((field) => { field.checked = (draft.roles || []).includes(field.value); });
+          document.querySelectorAll("[data-role]").forEach((field) => {
+            field.checked = (draft.roles || []).includes(field.value);
+          });
           (draft.stats || []).forEach(([rank, key, value]) => {
-            const field = document.querySelector(`[data-stat="${rank}"][data-stat-key="${key}"]`);
+            const field = document.querySelector(
+              `[data-stat="${rank}"][data-stat-key="${key}"]`
+            );
             if (field) field.value = value;
           });
-          (draft.abilities || []).forEach((item) => addBuilderCard(byId("builder-abilities"), "ability", item));
-          (draft.sections || []).forEach((item) => addBuilderCard(byId("builder-custom-sections"), "section", item));
+          (draft.abilities || []).forEach((item) =>
+            addBuilderCard(byId("builder-abilities"), "ability", item)
+          );
+          (draft.sections || []).forEach((item) =>
+            addBuilderCard(byId("builder-custom-sections"), "section", item)
+          );
         } catch {}
       }
 
@@ -1484,7 +2038,8 @@
         byId("builder-screen-wrap").hidden = false;
         byId("frame-kicker").textContent = "FRAME WORKSHOP";
         byId("frame-name").textContent = "CREATE A WARFRAME";
-        byId("frame-description").textContent = "Build a custom Warframe concept, then export its JavaScript data block.";
+        byId("frame-description").textContent =
+          "Build a custom Warframe concept, then export its JavaScript data block.";
         byId("masthead-index").hidden = true;
         byId("export-panel").hidden = true;
         byId("builder-status").textContent = "";
@@ -1502,11 +2057,14 @@
         const tileColorA = getBuilderValue("tileColorA");
         const tileColorB = getBuilderValue("tileColorB");
         const hasAnyTileColor = Boolean(tileColorA || tileColorB);
-        const validTileColors = /^#[0-9a-f]{6}$/i.test(tileColorA) && /^#[0-9a-f]{6}$/i.test(tileColorB);
+        const validTileColors =
+          /^#[0-9a-f]{6}$/i.test(tileColorA) &&
+          /^#[0-9a-f]{6}$/i.test(tileColorB);
         if (hasAnyTileColor && !validTileColors) {
           byId("export-panel").hidden = true;
           byId("export-output").value = "";
-          byId("builder-status").textContent = "Enter both tile colors as six-digit hex values (for example, #642b2d), or leave both blank.";
+          byId("builder-status").textContent =
+            "Enter both tile colors as six-digit hex values (for example, #642b2d), or leave both blank.";
           return;
         }
         const frame = collectBuilderFrame();
@@ -1518,8 +2076,12 @@
         const code = `${serialized},`;
         byId("export-output").value = code;
         byId("export-panel").hidden = false;
-        byId("builder-status").textContent = "Ready to copy. Paste this object inside the warframes array, before its closing ];";
-        byId("export-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        byId("builder-status").textContent =
+          "Ready to copy. Paste this object inside the warframes array, before its closing ];";
+        byId("export-panel").scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
       }
 
       async function copyBuilderCode() {
@@ -1530,26 +2092,41 @@
           await navigator.clipboard.writeText(output.value);
           byId("builder-status").textContent = "Code copied to clipboard.";
         } catch {
-          byId("builder-status").textContent = "Clipboard access was unavailable; the code is selected so you can copy it manually.";
+          byId("builder-status").textContent =
+            "Clipboard access was unavailable; the code is selected so you can copy it manually.";
         }
       }
 
       byId("open-builder").addEventListener("click", showBuilderView);
       byId("builder-back").addEventListener("click", showBuilderHome);
       byId("builder-back-bottom").addEventListener("click", showBuilderHome);
-      byId("add-ability").addEventListener("click", () => { addBuilderCard(byId("builder-abilities"), "ability"); saveBuilderDraft(); });
-      byId("add-custom-section").addEventListener("click", () => { addBuilderCard(byId("builder-custom-sections"), "section"); saveBuilderDraft(); });
+      byId("add-ability").addEventListener("click", () => {
+        addBuilderCard(byId("builder-abilities"), "ability");
+        saveBuilderDraft();
+      });
+      byId("add-custom-section").addEventListener("click", () => {
+        addBuilderCard(byId("builder-custom-sections"), "section");
+        saveBuilderDraft();
+      });
       byId("builder-form").addEventListener("input", saveBuilderDraft);
       byId("builder-form").addEventListener("change", saveBuilderDraft);
       byId("builder-form").addEventListener("click", (event) => {
         const remove = event.target.closest("[data-remove-card]");
-        if (remove) { remove.closest(".builder-card").remove(); saveBuilderDraft(); return; }
+        if (remove) {
+          remove.closest(".builder-card").remove();
+          saveBuilderDraft();
+          return;
+        }
         const move = event.target.closest("[data-move]");
         if (!move) return;
         const card = move.closest(".builder-card");
-        const sibling = move.dataset.move === "up" ? card.previousElementSibling : card.nextElementSibling;
+        const sibling =
+          move.dataset.move === "up"
+            ? card.previousElementSibling
+            : card.nextElementSibling;
         if (sibling) {
-          if (move.dataset.move === "up") card.parentNode.insertBefore(card, sibling);
+          if (move.dataset.move === "up")
+            card.parentNode.insertBefore(card, sibling);
           else card.parentNode.insertBefore(sibling, card);
           saveBuilderDraft();
         }
@@ -1629,9 +2206,13 @@
       }
 
       function frameTileMarkup(frame, index) {
-        const safeHex = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || "") ? value : fallback;
+        const safeHex = (value, fallback) =>
+          /^#[0-9a-f]{6}$/i.test(value || "") ? value : fallback;
         const colors = frame.tileColors || [];
-        const tileStyle = `background:linear-gradient(130deg, ${safeHex(colors[0], "#642b2d")}, ${safeHex(colors[1], "#191b23")} 76%)`;
+        const tileStyle = `background:linear-gradient(130deg, ${safeHex(
+          colors[0],
+          "#642b2d"
+        )}, ${safeHex(colors[1], "#191b23")} 76%)`;
         return `<button class="frame-tile" type="button" data-frame-id="${escapeHtml(
           frame.id
         )}" aria-pressed="false" data-roles="${escapeHtml(
