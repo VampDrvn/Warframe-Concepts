@@ -1069,8 +1069,8 @@
             <span class="eyebrow">FRAME WORKSHOP</span>
             <h2 id="builder-title">CREATE A WARFRAME</h2>
             <p>
-              Everything is optional. Add only what you have planned, then
-              export the code when you’re ready.
+              Warframe workshop for concepts, meant for personal use but others
+              are welcome to use it.
             </p>
           </div>
           <form id="builder-form" autocomplete="off">
@@ -1078,7 +1078,7 @@
               <div class="builder-section__heading">
                 <h3>Identity</h3>
                 <span class="builder-section__hint"
-                  >Name is optional; an ID/name will be supplied on export if
+                  >An ID/name will be supplied on export if name is left
                   blank.</span
                 >
               </div>
@@ -1108,7 +1108,7 @@
                   ></textarea>
                 </div>
                 <div class="builder-field">
-                  <label for="builder-complexity">Complexity (optional)</label
+                  <label for="builder-complexity">Complexity</label
                   ><select id="builder-complexity" data-key="complexity">
                     <option value="">Not specified</option>
                     <option value="1">1 — Simple</option>
@@ -1119,7 +1119,7 @@
                   </select>
                 </div>
                 <div class="builder-field">
-                  <label for="builder-tip">Gameplay tip (optional)</label
+                  <label for="builder-tip">Gameplay tip</label
                   ><input
                     id="builder-tip"
                     data-key="tip"
@@ -1127,7 +1127,7 @@
                   />
                 </div>
                 <div class="builder-field builder-field--wide">
-                  <span class="builder-label">Roles (optional)</span>
+                  <span class="builder-label">Roles</span>
                   <div class="builder-roles">
                     <label
                       ><input
@@ -1177,8 +1177,8 @@
               <div class="builder-section__heading">
                 <h3>Directory tile palette</h3>
                 <span class="builder-section__hint"
-                  >Optional: leave both blank for the default palette; otherwise
-                  enter two six-digit hex colors.</span
+                  >Leave both blank for the default palette; otherwise enter two
+                  six-digit hex colors.</span
                 >
               </div>
               <div class="builder-fields">
@@ -1203,18 +1203,14 @@
             <section class="builder-section">
               <div class="builder-section__heading">
                 <h3>Rank 0 → Rank 30 stats</h3>
-                <span class="builder-section__hint"
-                  >Leave any value blank to omit it.</span
-                >
+                <span class="builder-section__hint"></span>
               </div>
               <div class="builder-stats" id="builder-stats"></div>
             </section>
             <section class="builder-section">
               <div class="builder-section__heading">
                 <h3>Passive</h3>
-                <span class="builder-section__hint"
-                  >Optional; either field can be left blank.</span
-                >
+                <span class="builder-section__hint"></span>
               </div>
               <div class="builder-fields">
                 <div class="builder-field">
@@ -1236,8 +1232,8 @@
                 <div>
                   <h3>Abilities</h3>
                   <div class="builder-section__hint">
-                    Add as many as you need; incomplete or empty ability cards
-                    are ignored on export.
+                    Add as many as needed, incomplete or empty ability cards are
+                    ignored on export.
                   </div>
                 </div>
                 <button
@@ -1256,7 +1252,7 @@
                   <h3>Custom sections</h3>
                   <div class="builder-section__hint">
                     Create named boxes for mechanics, stages, lore, extra
-                    abilities, or anything else.
+                    abilities, or whatever else.
                   </div>
                 </div>
                 <button
@@ -1286,7 +1282,7 @@
                 type="button"
                 id="builder-back-bottom"
               >
-                ← BACK TO WARFRAMES</button
+                ← BACK TO HOME</button
               ><button class="builder-primary" type="button" id="export-frame">
                 EXPORT FRAME CODE
               </button>
@@ -1824,7 +1820,7 @@
           card.innerHTML = `<div class="builder-card__top"><strong>Ability</strong><div class="builder-card__controls"><button type="button" data-move="up" aria-label="Move ability up">↑</button><button type="button" data-move="down" aria-label="Move ability down">↓</button><button type="button" data-remove-card>REMOVE</button></div></div>
             <div class="builder-fields"><div class="builder-field"><label>Ability name</label><input data-card-field="name" placeholder="Ability name"></div>
             <div class="builder-field builder-field--wide"><label>Description</label><textarea data-card-field="description" placeholder="Describe what the ability does"></textarea></div>
-            <div class="builder-field builder-field--wide"><label>Upgrade / progression details (one per line)</label><textarea data-card-field="progression" placeholder="Optional: one progression note per line"></textarea></div></div>`;
+            <div class="builder-field builder-field--wide"><label>Upgrade / progression details (one per line)</label><textarea data-card-field="progression" placeholder="One progression note per line"></textarea></div></div>`;
         } else {
           card.innerHTML = `<div class="builder-card__top"><strong>Custom section</strong><div class="builder-card__controls"><button type="button" data-move="up" aria-label="Move section up">↑</button><button type="button" data-move="down" aria-label="Move section down">↓</button><button type="button" data-remove-card>REMOVE</button></div></div>
             <div class="builder-fields"><div class="builder-field"><label>Section title</label><input data-card-field="title" placeholder="e.g. Unique mechanic"></div>
@@ -1947,7 +1943,7 @@
         )}</div><div>${escapeHtml(
           frame.roles.length ? frame.roles.join(" · ") : "No roles selected"
         )}</div><p>${escapeHtml(
-          frame.description || "Add an optional description to see it here."
+          frame.description || "Add a description to see it here."
         )}</p><div class="builder-help">${
           (frame.abilities || []).length
         } abilities · ${
@@ -2039,7 +2035,7 @@
         byId("frame-kicker").textContent = "FRAME WORKSHOP";
         byId("frame-name").textContent = "CREATE A WARFRAME";
         byId("frame-description").textContent =
-          "Build a custom Warframe concept, then export its JavaScript data block.";
+          "Used as a way to easily create new frame concepts and just copy & pasting them into the code";
         byId("masthead-index").hidden = true;
         byId("export-panel").hidden = true;
         byId("builder-status").textContent = "";
