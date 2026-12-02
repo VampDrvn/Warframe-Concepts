@@ -2110,6 +2110,64 @@
             },
           ],
         },
+        // ------------------------------ Taro  ------------------------------
+        {
+          id: "taro",
+          name: "Taro",
+          epithet: "The Guilded Fool",
+          description: "N/A",
+          tip: "N/A",
+          complexity: 4,
+          tileColors: [
+            "#7A121C",
+            "#141218"
+          ],
+          roles: [
+            "Damage",
+            "Support",
+            "Crowd Control"
+          ],
+          rank0Stats: {
+            health: 250,
+            shield: 450,
+            armor: 185,
+            energy: 200
+          },
+          stats: {
+            health: 350,
+            shield: 550,
+            armor: 185,
+            energy: 300
+          },
+          passive: {
+            name: "Fateful Draw",
+            description: "When an enemy is hit by one of Taro's cards, they have a 50% chance to be marked with a suit.\n\nSpades: Triggers a 3m aoe area around the enemy, all enemies within that area have increased damage vulnerability\nHearts: Killing an enemy causes them to drop a health and energy orb.\nClubs: Causes cards and bullets to ricochet off the marked enemy to 3 nearby enemies.\nDiamonds: Shooting an enemy will grant overguard per hit."
+          },
+          abilities: [
+            {
+              name: "Dealer's Cut",
+              description: "On tap cast, Taro flings a wide fan of cards, embeding into enemies and jamming their weapons while stripping their armor\n\nOn hold cast, Taro charges his hand before firing all cards into a straight line, exploding on contact"
+            },
+            {
+              name: "House's Favor",
+              description: "On tap cast, Taro summons a ring of cards around himself, granting damage reduction and status immunity\n\nOn hold cast, Taro summons a ring of cards around himself, automatically shooting themselves at enemies, exploding on hit",
+              progression: [
+                "both rings can orbit Taro simultaneously"
+              ]
+            },
+            {
+              name: "Fortune's Reach",
+              description: "On tap cast, Taro throws down a ring of cards, embedding into the floor, granting Taro and allis inside the ring shield recharge rate/delay, and energy regen\n\nOn hold cast, Taro surrounds himself with the ring, and any enemies that enter will recieve a marked suit and have their weapons jammed"
+            },
+            {
+              name: "Final Wager",
+              description: "On tap cast, Taro draws his deck of cards, flinging high crit cards that explode on impact.",
+              progression: [
+                "Alt-firing will cause cards implode on impact instead, pulling in enemies and staggering them"
+              ]
+            }
+          ]
+        },
       ];
 
       const byId = (id) => document.getElementById(id);
