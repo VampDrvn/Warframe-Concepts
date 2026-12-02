@@ -2664,7 +2664,7 @@
           return;
         }
         statusElement.closest("section").hidden = false;
-        statusElement.textContent = "Publishing to the live directory…";
+        statusElement.textContent = "Publishing to the live directory and GitHub…";
         try {
           const response = await fetch("/admin/publish", {
             method: "POST",
@@ -2679,7 +2679,11 @@
           else collection.push(item);
           updateCatalogFilterOptions();
           renderAllCatalogLists();
-          statusElement.textContent = `${item.name} published. The public directory will show the update on its next load.`;
+          if (result.github_sync?.ok) {
+            statusElement.textContent = `${item.name} published to the live directory and synced to GitHub. The public site will show the update on its next load.`;
+          } else {
+            statusElement.textContent = `${item.name} was saved to the live directory, but GitHub was not updated: ${result.github_sync?.error || "sync status unavailable"}`;
+          }
         } catch (error) {
           statusElement.textContent = error.message || "Could not publish this concept. Please try again.";
         }

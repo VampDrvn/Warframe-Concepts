@@ -1,6 +1,8 @@
 const OWNER_EMAIL = "christopher.hudson2006@gmail.com";
 const DIRECTORY_URL = "https://vampdrvn.github.io/Warframe-Concepts/";
 const PUBLIC_CORS_ORIGIN = "https://vampdrvn.github.io";
+const GITHUB_API_ROOT = "https://api.github.com/repos/VampDrvn/Warframe-Concepts/contents";
+const GITHUB_BRANCH = "main";
 const MAX_BODY_BYTES = 512 * 1024;
 
 function jsonResponse(data, status = 200, extraHeaders = {}) {
@@ -111,6 +113,118 @@ async function readCatalog(db) {
   return catalog;
 }
 
+function decodeBase64Utf8(value) {
+  const binary = atob(value.replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function encodeBase64Utf8(value) {
+  const bytes = new TextEncoder().encode(value);
+  let binary = "";
+  for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+  }
+  return btoa(binary);
+}
+
+function parseCatalogModule(source, exportName) {
+  const prefix = `export const ${exportName} = `;
+  if (!source.startsWith(prefix)) throw new Error("GitHub catalog module has an unexpected format.");
+  const json = source.slice(prefix.length).trim();
+  const withoutSemicolon = json.endsWith(";") ? json.slice(0, -1).trimEnd() : json;
+  const records = JSON.parse(withoutSemicolon);
+  if (!Array.isArray(records)) throw new Error("GitHub catalog module does not contain an array.");
+  return records;
+}
+
+function mergeById(existing, published) {
+  const publishedById = new Map(
+    published.filter((item) => item && typeof item.id === "string").map((item) => [item.id, item]),
+  );
+  const existingIds = new Set(existing.map((item) => item?.id).filter(Boolean));
+  const merged = existing.map((item) => publishedById.get(item?.id) || item);
+  for (const [id, item] of publishedById) {
+    if (!existingIds.has(id)) merged.push(item);
+  }
+  return merged;
+}
+
+function githubHeaders(token) {
+  return {
+    accept: "application/vnd.github+json",
+    authorization: `Bearer ${token}`,
+    "x-github-api-version": "2022-11-28",
+    "user-agent": "Warframe-Concepts-Workshop",
+  };
+}
+
+async function readGithubModule(token, path) {
+  const url = `${GITHUB_API_ROOT}/${path}?ref=${encodeURIComponent(GITHUB_BRANCH)}`;
+  const response = await fetch(url, { headers: githubHeaders(token) });
+  if (!response.ok) {
+    if (response.status === 401 || response.status === 403) {
+      throw new Error("GitHub rejected the sync credential. Check that it has Contents read/write access to this repository.");
+    }
+    throw new Error(`GitHub could not read ${path} (HTTP ${response.status}).`);
+  }
+  const file = await response.json();
+  if (typeof file.content !== "string" || typeof file.sha !== "string") {
+    throw new Error(`GitHub returned an invalid file response for ${path}.`);
+  }
+  return { sha: file.sha, content: decodeBase64Utf8(file.content) };
+}
+
+async function updateGithubModule(token, path, exportName, records, conceptName) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const current = await readGithubModule(token, path);
+    const merged = mergeById(parseCatalogModule(current.content, exportName), records);
+    const nextContent = `export const ${exportName} = ${JSON.stringify(merged, null, 2)};\n`;
+    if (nextContent === current.content) return { path, action: "already-current" };
+
+    const response = await fetch(`${GITHUB_API_ROOT}/${path}`, {
+      method: "PUT",
+      headers: { ...githubHeaders(token), "content-type": "application/json" },
+      body: JSON.stringify({
+        message: `Publish ${conceptName} from Workshop`,
+        content: encodeBase64Utf8(nextContent),
+        sha: current.sha,
+        branch: GITHUB_BRANCH,
+      }),
+    });
+    if (response.ok) {
+      const result = await response.json();
+      return { path, action: "updated", commit: result.commit?.sha || null };
+    }
+    if (attempt === 0 && (response.status === 409 || response.status === 422)) continue;
+    if (response.status === 401 || response.status === 403) {
+      throw new Error("GitHub rejected the sync credential. Check that it has Contents read/write access to this repository.");
+    }
+    throw new Error(`GitHub could not update ${path} (HTTP ${response.status}).`);
+  }
+  throw new Error(`GitHub could not update ${path} because the file changed concurrently; publish again to retry.`);
+}
+
+async function syncGithubCatalog(env, catalog, conceptName) {
+  const token = env.GITHUB_CONTENTS_TOKEN;
+  if (!token) {
+    return {
+      ok: false,
+      error: "GitHub sync is not configured yet. Add a fine-grained GitHub token as the Worker secret GITHUB_CONTENTS_TOKEN (Contents: read/write for VampDrvn/Warframe-Concepts).",
+    };
+  }
+
+  try {
+    const files = await Promise.all([
+      updateGithubModule(token, "data/warframes.js", "warframes", catalog.warframes, conceptName),
+      updateGithubModule(token, "data/weapons.js", "weapons", catalog.weapons, conceptName),
+    ]);
+    return { ok: true, files };
+  } catch (error) {
+    return { ok: false, error: error?.message || "GitHub synchronization failed." };
+  }
+}
+
 async function publishConcept(request, env, ctx) {
   const identity = await getAuthorizedIdentity(ctx);
   if (!identity) return jsonResponse({ error: "Workshop access is restricted." }, 403);
@@ -163,7 +277,14 @@ async function publishConcept(request, env, ctx) {
     return jsonResponse({ error: "The concept could not be saved. Please try again." }, 500);
   }
 
-  return jsonResponse({ ok: true, type: kind, item, updated_at: timestamp });
+  let catalog;
+  try {
+    catalog = await readCatalog(env.DB);
+  } catch {
+    return jsonResponse({ error: "The concept was saved, but the catalog could not be prepared for GitHub sync. Publish again to retry." }, 503);
+  }
+  const github_sync = await syncGithubCatalog(env, catalog, item.name.trim());
+  return jsonResponse({ ok: true, type: kind, item, updated_at: timestamp, github_sync });
 }
 
 export default {
