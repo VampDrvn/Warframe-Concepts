@@ -117,7 +117,10 @@
       #home-screen-wrap[hidden],
       #home-screen[hidden],
       #details-view[hidden],
+      #deep-detail-view[hidden],
+      #weapon-details-view[hidden],
       #builder-screen-wrap[hidden],
+      #weapon-builder-wrap[hidden],
       #builder-screen[hidden],
       .masthead__index[hidden] {
         display: none !important;
@@ -139,7 +142,8 @@
         border: 1px solid rgba(255, 255, 255, 0.08);
       }
       .home-screen__heading {
-        margin: 0 auto 28px;
+        width: 100%;
+        margin: 0;
         text-align: center;
       }
       .home-screen__heading h2 {
@@ -153,6 +157,75 @@
         color: #b9b9bb;
         font-size: 12px;
       }
+      .home-screen__header {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 50px;
+        margin: 0 auto 28px;
+      }
+      .home-screen__filters {
+        position: absolute;
+        top: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .home-screen__filters select {
+        min-width: 142px;
+        max-width: 190px;
+        padding: 10px 30px 10px 11px;
+        border: 1px solid rgba(240, 240, 240, 0.23);
+        border-radius: 0;
+        background: #141517;
+        color: #f0f0ee;
+        font: inherit;
+        font-size: 10px;
+      }
+      .home-screen__filters select:focus-visible,
+      .directory select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .home-screen__actions { display: flex; justify-content: flex-start; margin: 0 0 20px; }
+      .workshop-menu { position: relative; z-index: 5; }
+      .workshop-menu summary {
+        display: inline-flex; align-items: center; gap: 10px; list-style: none; cursor: pointer;
+        margin: 0; padding: 11px 15px; border: 1px solid rgba(240, 240, 240, 0.23);
+        background: #141517; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      }
+      .workshop-menu summary::-webkit-details-marker { display: none; }
+      .workshop-menu summary::after { content: "▾"; font-size: 12px; }
+      .workshop-menu[open] summary { border-color: var(--accent); }
+      .workshop-menu__options {
+        position: absolute; top: calc(100% + 4px); left: 0; min-width: 225px; padding: 5px;
+        border: 1px solid rgba(211,196,141,.5); background: #101113; box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      }
+      .workshop-menu__options button {
+        width: 100%; padding: 12px; border: 0; background: transparent; color: var(--white);
+        text-align: left; font: inherit; font-size: 11px; cursor: pointer;
+      }
+      .workshop-menu__options button:hover,
+      .workshop-menu__options button:focus-visible { background: #252628; color: var(--accent); outline: none; }
+      .catalog-empty { grid-column: 1/-1; padding: 34px 20px; border: 1px dashed rgba(230,225,208,.24); color: #c9c9cb; text-align: center; line-height: 1.7; }
+      .catalog-empty strong { display:block; color:var(--white); margin-bottom:5px; }
+      .catalog-empty button { display:block; margin:14px auto 0; }
+      .weapon-detail-page { margin-top:-46px; position:relative; z-index:1; }
+      .weapon-detail-card { padding:clamp(24px,5vw,52px); background:#202123; border:1px solid rgba(255,255,255,.1); }
+      .weapon-detail-card__header { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:28px; }
+      .weapon-detail-card h2 { margin:0 0 8px; font:700 clamp(30px,5vw,48px)/1 "Barlow Condensed",Impact,sans-serif; text-transform:uppercase; }
+      .weapon-detail-card__sub { color:var(--accent); font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+      .weapon-detail-card__description,.weapon-detail-card__text { color:#d2d2d3; line-height:1.8; white-space:pre-wrap; }
+      .weapon-detail-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; margin:20px 0; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.12); }
+      .weapon-detail-stat { padding:13px 15px; background:#151719; }
+      .weapon-detail-stat small { display:block; color:var(--accent); font-size:9px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+      .weapon-detail-stat strong { display:block; margin-top:5px; font-size:14px; }
+      .weapon-builder-section-note { color:#b9b9bb; font-size:11px; line-height:1.65; }
+      .weapon-builder-subsection[hidden] { display:none !important; }
+      .weapon-preview-card { padding:24px; border:1px solid rgba(230,225,208,.2); background:#111315; }
+      .weapon-preview-card h3 { margin:0 0 6px; font:700 30px/1 "Barlow Condensed",Impact,sans-serif; text-transform:uppercase; }
+      .weapon-preview-card__type { color:var(--accent); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+      .weapon-preview-card__stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:8px; margin-top:18px; }
+      .weapon-preview-card__stats span { padding:10px; background:#202123; color:#d1d1d1; font-size:10px; }
       .home-return {
         margin: 0 0 20px;
         padding: 9px 12px;
@@ -170,6 +243,86 @@
         border-color: var(--accent);
         outline: none;
       }
+      .details-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 20px;
+      }
+      .details-actions .home-return {
+        margin: 0;
+      }
+      .edit-frame-button {
+        color: #111;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .edit-frame-button:hover,
+      .edit-frame-button:focus-visible {
+        color: #111;
+        background: #e4d8ad;
+      }
+      .ability-card.ability-card--linked {
+        padding: 0;
+        transition: background-color 0.18s, box-shadow 0.18s;
+      }
+      .ability-card--linked:hover,
+      .ability-card--linked:focus-within {
+        background: #252628;
+        box-shadow: inset 0 0 0 1px var(--accent);
+      }
+      .ability-card__link,
+      .custom-section-link {
+        display: block;
+        height: 100%;
+        color: inherit;
+        text-decoration: none;
+      }
+      .ability-card--linked > .ability-card__link {
+        padding: 20px;
+      }
+      .ability-card--linked > .ability-card__link:focus-visible {
+        outline: none;
+      }
+      .ability-card__link:focus-visible,
+      .custom-section-link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .ability-card__read-more,
+      .custom-section__read-more {
+        display: inline-block;
+        margin-top: 13px;
+        color: var(--accent);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+      .deep-detail-card {
+        padding: clamp(24px, 5vw, 58px);
+        background: #202123;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .deep-detail-card h2 {
+        margin: 0 0 22px;
+        font-family: "Barlow Condensed", Impact, sans-serif;
+        font-size: clamp(30px, 5vw, 48px);
+        text-transform: uppercase;
+      }
+      .deep-detail-card__body {
+        color: #d2d2d3;
+        font-size: 14px;
+        line-height: 1.9;
+        white-space: pre-wrap;
+      }
+      .deep-detail-card__meta {
+        margin: 0 0 8px;
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
       @media (max-width: 560px) {
         .home-screen-wrap {
           width: calc(100% - 24px);
@@ -181,6 +334,10 @@
         .home-screen__heading h2 {
           font-size: 29px;
         }
+        .home-screen__header { padding-top: 66px; gap: 0; }
+        .home-screen__filters { left: 0; right: 0; justify-content: center; }
+        .home-screen__filters select { min-width: 0; max-width: none; width: 50%; flex: 1; }
+        .weapon-detail-card__header { flex-direction: column; }
       }
       .overview-panel {
         position: relative;
@@ -661,6 +818,9 @@
         .ability-card {
           padding: 17px;
         }
+        .ability-card--linked > .ability-card__link {
+          padding: 17px;
+        }
         .frame-notes {
           grid-template-columns: 1fr;
         }
@@ -700,11 +860,6 @@
         }
       }
 
-      .home-screen__actions {
-        display: flex;
-        justify-content: flex-start;
-        margin: 0 0 20px;
-      }
       .builder-screen-wrap {
         position: relative;
         z-index: 1;
@@ -735,11 +890,53 @@
         color: #b9b9bb;
         font-size: 12px;
       }
-      .builder-section {
+      .builder-context {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
         margin: 0 0 16px;
-        padding: 22px;
+        padding: 16px 18px;
+        border: 1px solid rgba(211, 196, 141, 0.34);
+        border-left: 3px solid var(--accent);
+        background: #111214;
+      }
+      .builder-context__main { display: grid; gap: 4px; }
+      .builder-context__mode {
+        color: var(--accent);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+      }
+      .builder-context__title {
+        font: 700 21px/1.05 "Barlow Condensed", Impact, sans-serif;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .builder-context__help {
+        max-width: 700px;
+        color: #aeb0b2;
+        font-size: 10px;
+        line-height: 1.5;
+      }
+      .builder-context__side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 7px;
+        flex: 0 0 auto;
+      }
+      .builder-draft-status {
+        color: #c7c7c7;
+        font-size: 10px;
+        text-align: right;
+      }
+      .builder-section {
+        margin: 0 0 20px;
+        padding: 28px;
         background: #151618;
         border: 1px solid rgba(230, 225, 208, 0.16);
+        scroll-margin-top: 18px;
       }
       .builder-section__heading {
         display: flex;
@@ -765,6 +962,9 @@
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
+      }
+      .builder-page-fields[hidden] {
+        display: none !important;
       }
       .builder-field {
         display: flex;
@@ -845,31 +1045,40 @@
         accent-color: var(--accent);
       }
       .builder-card {
-        margin-top: 12px;
-        padding: 16px;
+        margin-top: 16px;
+        padding: 18px 20px;
         background: #1c1d1f;
-        border: 1px solid rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-left: 2px solid rgba(211, 196, 141, 0.58);
       }
       .builder-card__top {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
-        margin-bottom: 12px;
+        gap: 16px;
+        margin-bottom: 14px;
       }
-      .builder-card__top strong {
+      .builder-card__heading { display: grid; gap: 3px; min-width: 0; }
+      .builder-card__kind {
         color: var(--accent);
-        font: 700 15px "Barlow Condensed", sans-serif;
-        letter-spacing: 0.08em;
+        font: 700 9px Inter, Arial, sans-serif;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
+      }
+      .builder-card__title {
+        color: var(--white);
+        font: 700 19px/1.1 "Barlow Condensed", sans-serif;
+        letter-spacing: 0.03em;
       }
       .builder-card__controls {
         display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
         gap: 6px;
       }
       .builder-card__controls button,
       .builder-small-button {
-        padding: 7px 9px;
+        padding: 8px 10px;
         border: 1px solid rgba(240, 240, 240, 0.2);
         background: #111214;
         color: #ddd;
@@ -882,6 +1091,20 @@
         border-color: var(--accent);
         color: var(--accent);
       }
+      .builder-card__collapse { border-top: 1px solid rgba(255,255,255,0.09); }
+      .builder-card__collapse > summary {
+        padding: 11px 0 2px;
+        color: #bbb;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .builder-card__body { padding-top: 14px; }
+      .builder-card .builder-fields { gap: 16px; }
+      .builder-card__controls button[data-remove-card] { color: #d29d9d; }
+      .builder-card__controls button[data-remove-card]:hover { border-color: #d29d9d; color: #f0baba; }
       .builder-add {
         margin-top: 13px;
         padding: 10px 13px;
@@ -915,19 +1138,66 @@
         background: #e4d8ad;
       }
       .builder-preview {
-        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 16px;
         border-left: 2px solid var(--accent);
         background: #111214;
         color: #ddd;
-        font-size: 12px;
+        font-size: 11px;
         line-height: 1.6;
       }
       .builder-preview strong {
         color: var(--white);
         font-family: "Barlow Condensed", sans-serif;
-        font-size: 19px;
+        font-size: 18px;
         text-transform: uppercase;
       }
+      .builder-preview p { margin: 0; }
+      .builder-preview__counts { color: #aeb0b2; white-space: nowrap; }
+      .builder-page-preview {
+        max-height: 780px;
+        margin-top: 14px;
+        overflow: auto;
+        border: 1px solid rgba(230, 225, 208, 0.2);
+        background: var(--ink);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+      }
+      .builder-page-preview__masthead {
+        min-height: 145px;
+        padding: 28px 30px;
+        background: #0b0d12;
+      }
+      .builder-page-preview__masthead h3 {
+        margin: 0 0 8px;
+        color: var(--white);
+        font: 700 32px/1 "Barlow Condensed", Impact, sans-serif;
+        text-transform: uppercase;
+      }
+      .builder-page-preview__masthead p {
+        max-width: 680px;
+        margin: 0;
+        color: #d0d1d2;
+        font-size: 11px;
+        line-height: 1.65;
+      }
+      .builder-page-preview .overview-panel {
+        margin: 0;
+        box-shadow: none;
+      }
+      .builder-page-preview .abilities { padding: 35px 24px; min-height: 0; }
+      .builder-page-preview .section-heading { margin-bottom: 22px; }
+      .builder-page-preview .section-heading h2 { font-size: 27px; }
+      .builder-page-preview .ability-card { min-height: 150px; }
+      .builder-preview__clickable { width: 100%; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+      .builder-preview__clickable:hover,
+      .builder-preview__clickable:focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
+      .builder-preview__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+      .builder-preview__toolbar label { color: #c9c9c9; font-size: 10px; font-weight: 700; }
+      .builder-preview__toolbar select { min-width: min(360px, 100%); padding: 10px 12px; border: 1px solid rgba(240,240,240,0.2); background: #0d0e10; color: var(--white); font: inherit; font-size: 11px; }
+      .builder-preview__empty { padding: 28px; color: #bbb; font-size: 12px; }
       .builder-output {
         min-height: 300px;
         margin-top: 10px;
@@ -983,8 +1253,21 @@
           font-size: 29px;
         }
         .builder-section {
-          padding: 16px 12px;
+          padding: 20px 14px;
         }
+        .builder-context { align-items: flex-start; flex-direction: column; padding: 14px; }
+        .builder-context__side { align-items: flex-start; width: 100%; }
+        .builder-draft-status { text-align: left; }
+        .builder-card { padding: 15px 12px; }
+        .builder-card__top { align-items: flex-start; flex-direction: column; }
+        .builder-card__controls { justify-content: flex-start; }
+        .builder-preview { align-items: flex-start; flex-direction: column; }
+        .builder-preview__counts { white-space: normal; }
+        .builder-preview__toolbar { align-items: stretch; flex-direction: column; }
+        .builder-preview__toolbar select { min-width: 0; width: 100%; }
+        .builder-page-preview__masthead { padding: 23px 17px; }
+        .builder-page-preview .overview-panel { grid-template-columns: 1fr 1fr; padding: 17px 12px; }
+        .builder-page-preview .abilities { padding: 28px 12px; }
         .builder-fields {
           grid-template-columns: 1fr;
         }
@@ -1035,19 +1318,31 @@
       </section>
       <div id="home-screen-wrap" class="home-screen-wrap">
         <div class="home-screen__actions">
-          <button id="open-builder" class="home-return" type="button">
-            ＋ CREATE A WARFRAME
-          </button>
+          <details class="workshop-menu" id="workshop-menu">
+            <summary>＋ CONCEPT WORKSHOP</summary>
+            <div class="workshop-menu__options">
+              <button id="open-builder" type="button">CREATE A WARFRAME</button>
+              <button id="open-weapon-builder" type="button">CREATE A WEAPON</button>
+            </div>
+          </details>
         </div>
         <section
           id="home-screen"
           class="home-screen"
           aria-labelledby="home-title"
         >
-          <div class="home-screen__heading">
-            <span class="eyebrow">WARFRAME CONCEPTS</span>
-            <h2 id="home-title">SELECT A WARFRAME</h2>
-            <p>Select a concept to explore its abilities, stats, and notes.</p>
+          <div class="home-screen__header">
+            <div class="home-screen__heading">
+              <span class="eyebrow" id="home-kicker">WARFRAME CONCEPTS</span>
+              <h2 id="home-title">SELECT A WARFRAME</h2>
+              <p id="home-description">Select a concept to explore its abilities, stats, and notes.</p>
+            </div>
+            <div class="home-screen__filters" aria-label="Concept directory filters">
+              <label class="visually-hidden" for="home-catalog-filter">Filter by role or weapon category</label>
+              <select id="home-catalog-filter" aria-label="Filter by role or weapon category"><option value="all">All Roles</option></select>
+              <label class="visually-hidden" for="home-catalog-mode">Choose concept directory</label>
+              <select id="home-catalog-mode" aria-label="Choose concept directory"><option value="frames">Warframes</option><option value="weapons">Weapons</option></select>
+            </div>
           </div>
           <div
             id="home-frame-list"
@@ -1057,9 +1352,6 @@
         </section>
       </div>
       <div id="builder-screen-wrap" class="builder-screen-wrap" hidden>
-        <button id="builder-back" class="home-return" type="button">
-          ← ALL WARFRAMES
-        </button>
         <section
           id="builder-screen"
           class="builder-screen"
@@ -1068,13 +1360,21 @@
           <div class="builder-heading">
             <span class="eyebrow">FRAME WORKSHOP</span>
             <h2 id="builder-title">CREATE A WARFRAME</h2>
-            <p>
-              Warframe workshop for concepts, meant for personal use but others
-              are welcome to use it.
-            </p>
+            <p id="builder-heading-description">Shape the frame, then preview the complete page as you work.</p>
+          </div>
+          <div class="builder-context">
+            <div class="builder-context__main">
+              <span id="builder-mode-label" class="builder-context__mode">CREATE MODE</span>
+              <strong id="builder-context-title" class="builder-context__title">New Warframe</strong>
+              <span id="builder-context-help" class="builder-context__help">Nothing changes in the directory until you export and replace/add the frame code. Your working draft is saved in this browser.</span>
+            </div>
+            <div class="builder-context__side">
+              <span id="draft-status" class="builder-draft-status" role="status" aria-live="polite">Draft not saved yet</span>
+              <button id="builder-cancel" class="home-return" type="button">CANCEL · BACK TO ALL FRAMES</button>
+            </div>
           </div>
           <form id="builder-form" autocomplete="off">
-            <section class="builder-section">
+            <section class="builder-section" id="workshop-identity">
               <div class="builder-section__heading">
                 <h3>Identity</h3>
                 <span class="builder-section__hint"
@@ -1162,15 +1462,6 @@
                     >
                   </div>
                 </div>
-                <div class="builder-field builder-field--wide">
-                  <label for="builder-custom-roles"
-                    >Other roles (comma-separated)</label
-                  ><input
-                    id="builder-custom-roles"
-                    data-key="customRoles"
-                    placeholder="e.g. Summoner, Mobility"
-                  />
-                </div>
               </div>
             </section>
             <section class="builder-section">
@@ -1200,14 +1491,14 @@
                 </div>
               </div>
             </section>
-            <section class="builder-section">
+            <section class="builder-section" id="workshop-stats">
               <div class="builder-section__heading">
                 <h3>Rank 0 → Rank 30 stats</h3>
                 <span class="builder-section__hint"></span>
               </div>
               <div class="builder-stats" id="builder-stats"></div>
             </section>
-            <section class="builder-section">
+            <section class="builder-section" id="workshop-passive">
               <div class="builder-section__heading">
                 <h3>Passive</h3>
                 <span class="builder-section__hint"></span>
@@ -1227,7 +1518,7 @@
                 </div>
               </div>
             </section>
-            <section class="builder-section">
+            <section class="builder-section" id="workshop-abilities">
               <div class="builder-section__heading">
                 <div>
                   <h3>Abilities</h3>
@@ -1246,10 +1537,25 @@
               </div>
               <div id="builder-abilities"></div>
             </section>
-            <section class="builder-section">
+            <section class="builder-section" id="workshop-progression">
               <div class="builder-section__heading">
                 <div>
-                  <h3>Custom sections</h3>
+                  <h3>Ability Notes</h3>
+                  <div class="builder-section__hint">Add notes about abilities or other details shown below the ability overview.</div>
+                </div>
+                <button class="builder-small-button" type="button" id="add-note">＋ ADD ABILITY NOTE</button>
+              </div>
+              <div class="builder-fields">
+                <div class="builder-field builder-field--wide">
+                  <label>Additional notes</label>
+                  <div id="builder-notes"></div>
+                </div>
+              </div>
+            </section>
+            <section class="builder-section" id="workshop-boxes">
+              <div class="builder-section__heading">
+                <div>
+                  <h3>Custom boxes</h3>
                   <div class="builder-section__hint">
                     Create named boxes for mechanics, stages, lore, extra
                     abilities, or whatever else.
@@ -1265,16 +1571,19 @@
               </div>
               <div id="builder-custom-sections"></div>
             </section>
-            <section class="builder-section">
+            <section class="builder-section" id="workshop-preview">
               <div class="builder-section__heading">
-                <h3>Live preview</h3>
-                <span class="builder-section__hint"
-                  >A quick preview of the directory tile.</span
-                >
+                <div>
+                  <h3>Live frame-page preview</h3>
+                  <span class="builder-section__hint">Preview the page people will actually see. Choose a detail page from the menu or click a linked item in the preview.</span>
+                </div>
               </div>
-              <div id="builder-preview" class="builder-preview">
-                Your frame preview will appear here.
+              <div id="builder-preview" class="builder-preview"></div>
+              <div class="builder-preview__toolbar">
+                <label for="builder-preview-route">Preview page</label>
+                <select id="builder-preview-route" aria-label="Choose which page to preview"><option value="overview">Frame overview</option></select>
               </div>
+              <div id="builder-page-preview" class="builder-page-preview" aria-live="polite"></div>
             </section>
             <div class="builder-actions">
               <button
@@ -1290,12 +1599,9 @@
             <section id="export-panel" class="builder-section" hidden>
               <div class="builder-section__heading">
                 <div>
-                  <h3>Exported warframes list item</h3>
+                  <h3>Exported warframe object</h3>
                   <div class="builder-section__hint">
-                    Copy this object into the existing
-                    <code>const warframes = [ ... ];</code> list, before its
-                    closing <code>];</code>. The trailing comma is included; no
-                    separate variable or push line is needed.
+                    Copy the generated object into the <code>warframes</code> list. Existing frames export as a replacement; new frames export as a new item.
                   </div>
                 </div>
                 <button
@@ -1323,15 +1629,115 @@
           </form>
         </section>
       </div>
+      <div id="weapon-builder-wrap" class="builder-screen-wrap" hidden>
+        <section class="builder-screen" aria-labelledby="weapon-builder-title">
+          <div class="builder-heading">
+            <span class="eyebrow">WEAPON WORKSHOP</span>
+            <h2 id="weapon-builder-title">CREATE A WEAPON</h2>
+            <p>Build a primary, secondary, or melee concept with fields tailored to its weapon class.</p>
+          </div>
+          <div class="builder-context">
+            <div class="builder-context__main">
+              <span id="weapon-builder-mode" class="builder-context__mode">CREATING A NEW WEAPON</span>
+              <strong id="weapon-builder-context-title" class="builder-context__title">New weapon concept</strong>
+              <span id="weapon-builder-context-help" class="builder-context__help">Your draft saves in this browser. Export and add its object to the weapons list to include it in the directory.</span>
+            </div>
+            <div class="builder-context__side">
+              <span id="weapon-draft-status" class="builder-draft-status" role="status" aria-live="polite">Draft not saved yet</span>
+              <button id="weapon-builder-cancel" class="home-return" type="button">CANCEL · BACK TO DIRECTORY</button>
+            </div>
+          </div>
+          <form id="weapon-builder-form" autocomplete="off">
+            <section class="builder-section" id="weapon-workshop-identity">
+              <div class="builder-section__heading"><h3>Identity</h3><span class="builder-section__hint">Choose the slot first; the workshop reveals ranged or melee fields to match.</span></div>
+              <div class="builder-fields">
+                <div class="builder-field"><label for="weapon-name">Weapon name</label><input id="weapon-name" data-weapon-key="name" placeholder="e.g. Oathbreaker"></div>
+                <div class="builder-field"><label for="weapon-epithet">Subtitle / model</label><input id="weapon-epithet" data-weapon-key="epithet" placeholder="e.g. Orokin precision rifle"></div>
+                <div class="builder-field"><label for="weapon-category">Weapon slot</label><select id="weapon-category" data-weapon-key="category"><option value="primary">Primary</option><option value="secondary">Secondary</option><option value="melee">Melee</option></select></div>
+                <div class="builder-field"><label for="weapon-type">Weapon class</label><input id="weapon-type" data-weapon-key="weaponType" placeholder="e.g. Rifle, Bow, Pistol, Glaive"></div>
+                <div class="builder-field builder-field--wide"><label for="weapon-description">Concept description</label><textarea id="weapon-description" data-weapon-key="description" placeholder="Describe its identity, intended feel, and combat role."></textarea></div>
+                <div class="builder-field"><label for="weapon-tile-color-a">Tile color 1</label><input id="weapon-tile-color-a" data-weapon-key="tileColorA" placeholder="#642b2d"></div>
+                <div class="builder-field"><label for="weapon-tile-color-b">Tile color 2</label><input id="weapon-tile-color-b" data-weapon-key="tileColorB" placeholder="#191b23"></div>
+              </div>
+            </section>
+            <section class="builder-section" id="weapon-workshop-profile">
+              <div class="builder-section__heading"><div><h3>Weapon profile</h3><span class="builder-section__hint">Common fields for ranged and melee weapons. Leave values blank if undecided.</span></div></div>
+              <div class="builder-fields">
+                <div class="builder-field weapon-builder-subsection" id="weapon-base-damage-field"><label for="weapon-base-damage">Base damage</label><input id="weapon-base-damage" data-weapon-key="baseDamage" type="number" min="0" step="any" placeholder="Total damage"></div>
+                <div class="builder-field"><label for="weapon-damage-profile">Damage composition</label><textarea id="weapon-damage-profile" data-weapon-key="damageProfile" placeholder="e.g. Impact 60 · Puncture 25 · Slash 15"></textarea></div>
+                <div class="builder-field"><label for="weapon-crit-chance">Critical chance (%)</label><input id="weapon-crit-chance" data-weapon-key="criticalChance" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-crit-multiplier">Critical multiplier</label><input id="weapon-crit-multiplier" data-weapon-key="criticalMultiplier" type="number" min="0" step="any" placeholder="e.g. 2.0"></div>
+                <div class="builder-field"><label for="weapon-status-chance">Status chance (%)</label><input id="weapon-status-chance" data-weapon-key="statusChance" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-mastery-rank">Mastery requirement</label><input id="weapon-mastery-rank" data-weapon-key="masteryRank" type="number" min="0" step="1"></div>
+                <div class="builder-field"><label for="weapon-noise">Noise</label><select id="weapon-noise" data-weapon-key="noise"><option value="">Not specified</option><option>Silent</option><option>Alarming</option><option>Varies by attack</option></select></div>
+              </div>
+              <div class="builder-fields weapon-builder-subsection" id="weapon-ranged-fields">
+                <div class="builder-field"><label for="weapon-trigger">Trigger / fire mode</label><select id="weapon-trigger" data-weapon-key="trigger"><option value="">Not specified</option><option>Auto</option><option>Semi-Auto</option><option>Burst</option><option>Charge</option><option>Held / Beam</option><option>Auto-Spool</option><option>Duplex</option><option>Thrown / Remote</option><option>Custom</option></select></div>
+                <div class="builder-field"><label for="weapon-fire-rate">Fire rate (attacks/sec)</label><input id="weapon-fire-rate" data-weapon-key="fireRate" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-multishot">Multishot</label><input id="weapon-multishot" data-weapon-key="multishot" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-magazine">Magazine size</label><input id="weapon-magazine" data-weapon-key="magazine" type="number" min="0" step="1"></div>
+                <div class="builder-field"><label for="weapon-reload">Reload time (seconds)</label><input id="weapon-reload" data-weapon-key="reload" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-ammo-max">Maximum ammo</label><input id="weapon-ammo-max" data-weapon-key="ammoMax" type="number" min="0" step="1"></div>
+                <div class="builder-field"><label for="weapon-ammo-pickup">Ammo per pickup</label><input id="weapon-ammo-pickup" data-weapon-key="ammoPickup" type="number" min="0" step="1"></div>
+                <div class="builder-field"><label for="weapon-projectile-speed">Projectile speed</label><input id="weapon-projectile-speed" data-weapon-key="projectileSpeed" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-accuracy">Accuracy</label><input id="weapon-accuracy" data-weapon-key="accuracy" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-punch-through">Punch-through (m)</label><input id="weapon-punch-through" data-weapon-key="punchThrough" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-range">Range (m)</label><input id="weapon-range" data-weapon-key="range" type="number" min="0" step="any"></div>
+                <div class="builder-field builder-field--wide"><label for="weapon-alt-fire">Alternate fire / attack</label><textarea id="weapon-alt-fire" data-weapon-key="alternateFire" placeholder="Describe an alt-fire, charge attack, stance mode, or leave blank."></textarea></div>
+              </div>
+              <div class="builder-fields weapon-builder-subsection" id="weapon-melee-fields" hidden>
+                <div class="builder-field"><label for="weapon-melee-normal">Normal attack damage</label><input id="weapon-melee-normal" data-weapon-key="normalDamage" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-melee-heavy">Heavy attack damage</label><input id="weapon-melee-heavy" data-weapon-key="heavyDamage" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-melee-slam">Slam attack damage</label><input id="weapon-melee-slam" data-weapon-key="slamDamage" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-melee-slide">Slide attack damage</label><input id="weapon-melee-slide" data-weapon-key="slideDamage" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-melee-speed">Attack speed</label><input id="weapon-melee-speed" data-weapon-key="attackSpeed" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-melee-range">Reach (m)</label><input id="weapon-melee-range" data-weapon-key="range" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-sweep-radius">Sweep radius (m)</label><input id="weapon-sweep-radius" data-weapon-key="sweepRadius" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-combo-duration">Combo duration (seconds)</label><input id="weapon-combo-duration" data-weapon-key="comboDuration" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-follow-through">Follow-through</label><input id="weapon-follow-through" data-weapon-key="followThrough" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-block-angle">Block angle (degrees)</label><input id="weapon-block-angle" data-weapon-key="blockAngle" type="number" min="0" step="any"></div>
+                <div class="builder-field"><label for="weapon-stance">Stance</label><input id="weapon-stance" data-weapon-key="stance" placeholder="Optional stance name"></div>
+                <div class="builder-field builder-field--wide"><label for="weapon-alt-fire-melee">Heavy / alternate attack behavior</label><textarea id="weapon-alt-fire-melee" data-weapon-key="alternateFire" placeholder="Explain charge, heavy attack, slam, or unique combo mechanics."></textarea></div>
+              </div>
+            </section>
+            <section class="builder-section" id="weapon-workshop-mechanics">
+              <div class="builder-section__heading"><div><h3>Unique mechanics &amp; notes</h3><span class="builder-section__hint">Describe weapon passives, transformations, evolution, status interactions, or flavor.</span></div></div>
+              <div class="builder-fields">
+                <div class="builder-field"><label for="weapon-passive-name">Passive / mechanic name</label><input id="weapon-passive-name" data-weapon-key="passiveName"></div>
+                <div class="builder-field builder-field--wide"><label for="weapon-passive-description">Passive / mechanic details</label><textarea id="weapon-passive-description" data-weapon-key="passiveDescription"></textarea></div>
+                <div class="builder-field builder-field--wide"><label for="weapon-notes">Additional notes</label><textarea id="weapon-notes" data-weapon-key="notes" placeholder="Lore, acquisition idea, upgrade path, or other notes."></textarea></div>
+              </div>
+            </section>
+            <section class="builder-section" id="weapon-workshop-preview">
+              <div class="builder-section__heading"><div><h3>Live weapon preview</h3><span class="builder-section__hint">Preview of the weapon card and stat overview that will appear in its page.</span></div></div>
+              <div id="weapon-preview" class="weapon-preview-card" aria-live="polite"></div>
+            </section>
+            <div class="builder-actions">
+              <button id="weapon-builder-back" class="home-return" type="button">← BACK TO DIRECTORY</button>
+              <button id="export-weapon" class="builder-primary" type="button">EXPORT WEAPON CODE</button>
+            </div>
+            <section id="weapon-export-panel" class="builder-section" hidden>
+              <div class="builder-section__heading"><div><h3>Exported weapon object</h3><div class="builder-section__hint">Add this object to the <code>weapons</code> array in the source page.</div></div><button id="copy-weapon-code" class="builder-small-button" type="button">COPY CODE</button></div>
+              <textarea id="weapon-export-output" class="builder-output" readonly spellcheck="false" aria-label="Exported weapon object code"></textarea>
+              <p id="weapon-builder-status" class="builder-status" role="status" aria-live="polite"></p>
+            </section>
+          </form>
+        </section>
+      </div>
       <section
         id="details-view"
         class="details"
         aria-label="Selected Warframe concept details"
         hidden
       >
-        <button id="home-button" class="home-return" type="button">
-          ← ALL WARFRAMES
-        </button>
+        <div class="details-actions">
+          <button id="home-button" class="home-return" type="button">
+            ← ALL WARFRAMES
+          </button>
+          <button id="edit-frame" class="home-return edit-frame-button" type="button">
+            EDIT FRAME
+          </button>
+        </div>
         <div class="overview-panel">
           <div class="stats-block">
             <div class="panel-label panel-label--muted">
@@ -1413,7 +1819,7 @@
             </div>
             <div class="directory__filters">
               <label class="visually-hidden" for="role-filter"
-                >Filter by role</label
+                >Filter by role or weapon category</label
               >
               <select id="role-filter">
                 <option value="all">All Roles</option>
@@ -1424,15 +1830,44 @@
                 <option>Stealth</option>
               </select>
               <label class="visually-hidden" for="type-filter"
-                >Frame type</label
+                >Select concept directory</label
               >
               <select id="type-filter">
-                <option value="concept">Warframe Concepts</option>
+                <option value="frames">Warframes</option>
+                <option value="weapons">Weapons</option>
               </select>
             </div>
           </div>
           <div id="frame-list" class="frame-list" aria-live="polite"></div>
         </section>
+      </section>
+      <section id="weapon-details-view" class="weapon-detail-page details" aria-label="Selected weapon concept" hidden>
+        <div class="details-actions">
+          <button id="weapon-home-button" class="home-return" type="button">← ALL CONCEPTS</button>
+          <button id="edit-weapon" class="home-return edit-frame-button" type="button">EDIT WEAPON</button>
+        </div>
+        <article class="weapon-detail-card">
+          <div class="weapon-detail-card__header">
+            <div><p id="weapon-detail-kicker" class="eyebrow">WEAPON CONCEPT</p><h2 id="weapon-detail-name"></h2><div id="weapon-detail-subtitle" class="weapon-detail-card__sub"></div></div>
+          </div>
+          <p id="weapon-detail-description" class="weapon-detail-card__description"></p>
+          <div id="weapon-detail-stats" class="weapon-detail-stats"></div>
+          <section id="weapon-detail-damage-section"><h3 class="panel-label">DAMAGE PROFILE</h3><p id="weapon-detail-damage" class="weapon-detail-card__text"></p></section>
+          <section id="weapon-detail-alt-section"><h3 class="panel-label">ALTERNATE FIRE / ATTACK</h3><p id="weapon-detail-alt" class="weapon-detail-card__text"></p></section>
+          <section id="weapon-detail-passive-section"><h3 class="panel-label" id="weapon-detail-passive-name">UNIQUE MECHANIC</h3><p id="weapon-detail-passive" class="weapon-detail-card__text"></p></section>
+          <section id="weapon-detail-notes-section"><h3 class="panel-label">ADDITIONAL NOTES</h3><p id="weapon-detail-notes" class="weapon-detail-card__text"></p></section>
+        </article>
+      </section>
+      <section id="deep-detail-view" class="details" aria-labelledby="deep-detail-title" hidden>
+        <div class="details-actions">
+          <button id="deep-detail-back" class="home-return" type="button">← BACK TO FRAME</button>
+          <button id="deep-detail-edit" class="home-return edit-frame-button" type="button">EDIT FRAME</button>
+        </div>
+        <article class="deep-detail-card">
+          <p id="deep-detail-meta" class="deep-detail-card__meta"></p>
+          <h2 id="deep-detail-title"></h2>
+          <div id="deep-detail-body" class="deep-detail-card__body"></div>
+        </article>
       </section>
       <footer class="page-footer"><span></span><span></span></footer>
     </main>
@@ -1467,17 +1902,6 @@
             description:
               "Vorath has no energy; instead, his abilities cost a percentage of his max health. Overhealing from hemorrhaged enemies or Transfusion builds Vorath’s Vitae meter, evolving his kit through the mission.",
           },
-          progression: [
-            { name: "Stage 1 · 0% Vitae", text: "Base abilities." },
-            {
-              name: "Stage 2 · 50% Vitae",
-              text: "Hemorrhaged enemies take +50% Slash damage from all sources.",
-            },
-            {
-              name: "Stage 3 · 85% Vitae",
-              text: "Hemorrhaged enemies detonate on death, dealing Slash damage to nearby enemies that scales with their max health. They also receive 3 forced Slash procs, with a 25% chance to spread the Hemorrhage mark to a nearby enemy.",
-            },
-          ],
           abilities: [
             {
               name: "Lacerate",
@@ -1517,6 +1941,15 @@
             },
           ],
           notes: [
+            { label: "Stage 1 · 0% Vitae", text: "Base abilities." },
+            {
+              label: "Stage 2 · 50% Vitae",
+              text: "Hemorrhaged enemies take +50% Slash damage from all sources.",
+            },
+            {
+              label: "Stage 3 · 85% Vitae",
+              text: "Hemorrhaged enemies detonate on death, dealing Slash damage to nearby enemies that scales with their max health. They also receive 3 forced Slash procs, with a 25% chance to spread the Hemorrhage mark to a nearby enemy.",
+            },
             { label: "Stage 3 bonus", text: "+35% max Health and +30% Armor." },
           ],
         },
@@ -1671,6 +2104,12 @@
       ];
 
       const byId = (id) => document.getElementById(id);
+      // Paste Weapon Workshop exports into this separate list, just as frame exports go into warframes.
+      const weapons = [];
+      let currentCatalog = "frames";
+      let currentCatalogFilter = "all";
+      let editingWeaponId = null;
+      let currentWeaponId = null;
 
       const escapeHtml = (value = "") =>
         String(value).replace(
@@ -1743,23 +2182,16 @@
           .map((ability, index) => {
             const number = index + 1;
             const progression = (ability.progression || []).length
-              ? `<ul>${ability.progression
-                  .map((item) => `<li>${escapeHtml(item)}</li>`)
-                  .join("")}</ul>`
+              ? `<ul>${ability.progression.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
               : "";
-            return `<article class="ability-card">
-            <div class="ability-card__top"><span class="ability-card__number">${String(
-              number
-            ).padStart(
-              2,
-              "0"
-            )}</span><span class="ability-kicker">${abilityOrdinal(
-              number
-            )} ABILITY</span></div>
-            <h3>${escapeHtml(ability.name)}</h3>
-            <p>${escapeHtml(ability.description)}</p>
-            ${progression}
-          </article>`;
+            const content = `<div class="ability-card__top"><span class="ability-card__number">${String(number).padStart(2, "0")}</span><span class="ability-kicker">${abilityOrdinal(number)} ABILITY</span></div>
+            <h3>${escapeHtml(ability.name || "Unnamed ability")}</h3>
+            <p>${escapeHtml(ability.description || "")}</p>${progression}${ability.details ? `<span class="ability-card__read-more">OPEN ABILITY DETAILS →</span>` : ""}`;
+            if (ability.details) {
+              const url = `?frame=${encodeURIComponent(frame.id)}&ability=${encodeURIComponent(slugify(ability.name || `ability-${index + 1}`))}`;
+              return `<article class="ability-card ability-card--linked"><a class="ability-card__link" href="${url}" data-deep-link="ability" data-item-index="${index}">${content}</a></article>`;
+            }
+            return `<article class="ability-card">${content}</article>`;
           })
           .join("");
 
@@ -1774,7 +2206,7 @@
           .map(
             (item) =>
               `<div class="frame-note"><span>${escapeHtml(
-                item.label
+                item.label || item.name || "Note"
               )}</span><p>${escapeHtml(item.text)}</p></div>`
           )
           .join("");
@@ -1787,13 +2219,96 @@
           byId("frame-notes").after(customContainer);
         }
         customContainer.innerHTML = customSections
-          .map(
-            (section) =>
-              `<article class="custom-frame-section"><h3>${escapeHtml(
-                section.title || "Custom section"
-              )}</h3><p>${escapeHtml(section.text || "")}</p></article>`
-          )
+          .map((section, index) => {
+            const card = `<article class="custom-frame-section"><h3>${escapeHtml(section.title || "Custom box")}</h3><p>${escapeHtml(section.text || "")}</p>${section.type === "page" && section.pageContent ? `<span class="custom-section__read-more">OPEN DETAILS →</span>` : ""}</article>`;
+            if (section.type === "page" && section.pageContent) {
+              return `<a class="custom-section-link" href="?frame=${encodeURIComponent(frame.id)}&section=${index}" data-deep-link="section" data-item-index="${index}">${card}</a>`;
+            }
+            return card;
+          })
           .join("");
+      }
+
+      function slugify(value = "") {
+        return String(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      }
+
+      function renderDeepDetail(frame, kind, index, updateUrl = true) {
+        if (!frame) return false;
+        let title = "";
+        let body = "";
+        let meta = frame.name;
+        let query = "";
+        if (kind === "ability") {
+          const ability = frame.abilities?.[index];
+          if (!ability?.details) return false;
+          title = ability.name || "Ability details";
+          body = ability.details;
+          meta = `${frame.name} · Ability ${Number(index) + 1}`;
+          query = `?frame=${encodeURIComponent(frame.id)}&ability=${encodeURIComponent(slugify(ability.name || `ability-${Number(index) + 1}`))}`;
+        } else if (kind === "section") {
+          const section = frame.customSections?.[index];
+          if (!section || section.type !== "page" || !section.pageContent) return false;
+          title = section.pageTitle || section.title || "More details";
+          body = section.pageContent;
+          meta = `${frame.name} · ${section.title || "Details"}`;
+          query = `?frame=${encodeURIComponent(frame.id)}&section=${Number(index)}`;
+        } else return false;
+        byId("deep-detail-meta").textContent = meta;
+        byId("deep-detail-title").textContent = title;
+        byId("deep-detail-body").textContent = body;
+        byId("deep-detail-view").hidden = false;
+        byId("details-view").hidden = true;
+        byId("home-screen-wrap").hidden = true;
+        byId("builder-screen-wrap").hidden = true;
+        byId("weapon-builder-wrap").hidden = true;
+        byId("weapon-details-view").hidden = true;
+        byId("deep-detail-back").textContent = `← BACK TO ${frame.name.toUpperCase()}`;
+        byId("deep-detail-edit").textContent = `EDIT ${frame.name.toUpperCase()}`;
+        if (updateUrl) history.pushState({ deepDetail: true }, "", query);
+        document.title = `${title} — ${frame.name} | Warframe Concept`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return true;
+      }
+
+      function showFrameOverview(frame, updateUrl = true) {
+        if (!frame) return;
+        byId("deep-detail-view").hidden = true;
+        selectFrame(frame.id, updateUrl);
+        showDetailsView();
+        document.title = `Warframe: ${frame.name} — Warframe Concept`;
+      }
+
+      function openCurrentDeepLink(kind, index) {
+        const id = new URLSearchParams(location.search).get("frame");
+        const frame = warframes.find((item) => item.id === id);
+        return renderDeepDetail(frame, kind, Number(index), true);
+      }
+
+      function renderFromLocation(updateUrl = false) {
+        const params = new URLSearchParams(location.search);
+        const weaponId = params.get("weapon");
+        if (weaponId && weapons.some((item) => item.id === weaponId)) {
+          setCatalogMode("weapons");
+          selectWeapon(weaponId, false);
+          return;
+        }
+        const frame = warframes.find((item) => item.id === params.get("frame"));
+        if (!frame) {
+          byId("deep-detail-view").hidden = true;
+          showHomeView(false);
+          return;
+        }
+        selectFrame(frame.id, false);
+        const abilitySlug = params.get("ability");
+        if (abilitySlug) {
+          const index = (frame.abilities || []).findIndex((item, itemIndex) => slugify(item.name || `ability-${itemIndex + 1}`) === abilitySlug);
+          if (index >= 0 && renderDeepDetail(frame, "ability", index, false)) return;
+        }
+        const sectionIndex = params.get("section");
+        if (sectionIndex !== null && /^\d+$/.test(sectionIndex) && renderDeepDetail(frame, "section", Number(sectionIndex), false)) return;
+        showDetailsView();
+        byId("deep-detail-view").hidden = true;
       }
 
       const builderDraftKey = "warframe-concept-builder-draft-v1";
@@ -1811,27 +2326,91 @@
         )
         .join("");
 
+      let builderCardCounter = 0;
+
       function addBuilderCard(container, kind, values = {}) {
-        const isAbility = kind === "ability";
         const card = document.createElement("div");
         card.className = "builder-card";
         card.dataset.cardKind = kind;
-        if (isAbility) {
-          card.innerHTML = `<div class="builder-card__top"><strong>Ability</strong><div class="builder-card__controls"><button type="button" data-move="up" aria-label="Move ability up">↑</button><button type="button" data-move="down" aria-label="Move ability down">↓</button><button type="button" data-remove-card>REMOVE</button></div></div>
-            <div class="builder-fields"><div class="builder-field"><label>Ability name</label><input data-card-field="name" placeholder="Ability name"></div>
-            <div class="builder-field builder-field--wide"><label>Description</label><textarea data-card-field="description" placeholder="Describe what the ability does"></textarea></div>
-            <div class="builder-field builder-field--wide"><label>Upgrade / progression details (one per line)</label><textarea data-card-field="progression" placeholder="One progression note per line"></textarea></div></div>`;
-        } else {
-          card.innerHTML = `<div class="builder-card__top"><strong>Custom section</strong><div class="builder-card__controls"><button type="button" data-move="up" aria-label="Move section up">↑</button><button type="button" data-move="down" aria-label="Move section down">↓</button><button type="button" data-remove-card>REMOVE</button></div></div>
-            <div class="builder-fields"><div class="builder-field"><label>Section title</label><input data-card-field="title" placeholder="e.g. Unique mechanic"></div>
-            <div class="builder-field builder-field--wide"><label>Section content</label><textarea data-card-field="text" placeholder="Write anything you want displayed in this named box"></textarea></div></div>`;
-        }
+        const cardId = `builder-card-${++builderCardCounter}`;
+        const heading = kind === "ability" ? "Ability" : kind === "section" ? "Custom box" : kind === "progression" ? "Frame progression" : "Frame note";
+        const fields = kind === "ability"
+          ? `<div class="builder-fields"><div class="builder-field"><label>Ability name</label><input data-card-field="name" placeholder="Ability name"></div>
+            <div class="builder-field builder-field--wide"><label>Overview description</label><textarea data-card-field="description" placeholder="Short description shown on the frame page"></textarea></div>
+            <div class="builder-field builder-field--wide"><label>Detailed page content</label><textarea data-card-field="details" placeholder="Optional: add mechanics, examples, interactions, or other in-depth notes. A filled page makes this ability clickable."></textarea></div>
+            <div class="builder-field builder-field--wide"><label>Upgrade / progression details (one per line)</label><textarea data-card-field="progression" placeholder="One progression note per line"></textarea></div></div>`
+          : kind === "section"
+          ? `<div class="builder-fields"><div class="builder-field"><label>Box title</label><input data-card-field="title" placeholder="e.g. Lore, Unique mechanic, Trivia"></div>
+            <div class="builder-field"><label>Box type</label><select data-card-field="type"><option value="info">Information box</option><option value="page">Link to a detail page</option></select></div>
+            <div class="builder-field builder-field--wide"><label>Box summary / content</label><textarea data-card-field="text" placeholder="Write the overview shown in the box"></textarea></div>
+            <div class="builder-page-fields builder-fields builder-field--wide"><div class="builder-field"><label>Detail page title</label><input data-card-field="pageTitle" placeholder="Optional: defaults to the box title"></div>
+            <div class="builder-field builder-field--wide"><label>Detail page content</label><textarea data-card-field="pageContent" placeholder="The full information shown after opening this box"></textarea></div></div></div>`
+          : `<div class="builder-fields"><div class="builder-field"><label>${kind === "note" ? "Note title" : "Title"}</label><input data-card-field="${kind === "note" ? "label" : "name"}" placeholder="${kind === "note" ? "e.g. Vitae stage" : "e.g. Stage 2"}"></div>
+            <div class="builder-field builder-field--wide"><label>Details</label><textarea data-card-field="text" placeholder="Write the progression or note"></textarea></div></div>`;
+        const count = Array.from(container.children).length + 1;
+        card.innerHTML = `<div class="builder-card__top"><div class="builder-card__heading"><span class="builder-card__kind">${heading} ${String(count).padStart(2, "0")}</span><strong class="builder-card__title"></strong></div>
+          <div class="builder-card__controls"><button type="button" data-move="up" aria-label="Move ${heading.toLowerCase()} up">↑</button><button type="button" data-move="down" aria-label="Move ${heading.toLowerCase()} down">↓</button><button type="button" data-duplicate-card>Duplicate</button><button type="button" data-remove-card>Remove</button></div></div>
+          <details class="builder-card__collapse"><summary>Expand fields</summary><div class="builder-card__body">${fields}</div></details>`;
         Object.entries(values).forEach(([key, value]) => {
           const field = card.querySelector(`[data-card-field="${key}"]`);
-          if (field) field.value = value || "";
+          if (field && value !== undefined && value !== null) field.value = value;
         });
+        card.querySelectorAll("[data-card-field]").forEach((field) => {
+          field.id = `${cardId}-${field.dataset.cardField}`;
+          const label = field.closest(".builder-field")?.querySelector("label");
+          if (label) label.htmlFor = field.id;
+        });
+        const details = card.querySelector(".builder-card__collapse");
+        details.open = Object.keys(values).length === 0;
+        const syncCollapseLabel = () => {
+          details.querySelector("summary").textContent = details.open ? "Collapse fields" : "Expand fields";
+        };
+        details.addEventListener("toggle", syncCollapseLabel);
         container.append(card);
+        syncCollapseLabel();
+        updateBuilderCardHeading(card);
+        if (kind === "section") updateSectionCardMode(card);
         return card;
+      }
+
+      function updateBuilderCardHeading(card) {
+        const kind = card.dataset.cardKind;
+        const titleField = card.querySelector('[data-card-field="name"], [data-card-field="label"], [data-card-field="title"]');
+        const title = titleField?.value.trim();
+        const boxType = card.querySelector('[data-card-field="type"]')?.value;
+        const label = kind === "ability" ? title || "Untitled ability" : kind === "section" ? `${boxType === "page" ? "Detail page" : "Information box"}${title ? ` · ${title}` : ""}` : title || (kind === "progression" ? "Untitled progression" : "Untitled note");
+        card.querySelector(".builder-card__title").textContent = label;
+        const count = Array.from(card.parentElement.children).indexOf(card) + 1;
+        card.querySelector(".builder-card__kind").textContent = `${kind === "ability" ? "Ability" : kind === "section" ? "Custom box" : kind === "progression" ? "Frame progression" : "Frame note"} ${String(count).padStart(2, "0")}`;
+      }
+
+      function updateSectionCardMode(card) {
+        const type = card.querySelector('[data-card-field="type"]')?.value || "info";
+        const pageFields = card.querySelector(".builder-page-fields");
+        if (pageFields) pageFields.hidden = type !== "page";
+        updateBuilderCardHeading(card);
+      }
+
+      function duplicateBuilderCard(card) {
+        const kind = card.dataset.cardKind;
+        const container = card.parentElement;
+        const values = Object.fromEntries(Array.from(card.querySelectorAll("[data-card-field]")).map((field) => [field.dataset.cardField, field.value]));
+        const copy = addBuilderCard(container, kind, values);
+        if (card.dataset.originalData) copy.dataset.originalData = card.dataset.originalData;
+        container.insertBefore(copy, card.nextElementSibling);
+        copy.querySelector(".builder-card__collapse").open = true;
+        copy.querySelector(".builder-card__collapse summary").textContent = "Collapse fields";
+        updateBuilderCardHeading(copy);
+      }
+
+      function resetBuilderForm() {
+        byId("builder-form").reset();
+        ["builder-abilities", "builder-custom-sections", "builder-notes"].forEach((id) => {
+          const container = byId(id);
+          if (container) container.replaceChildren();
+        });
+        document.querySelectorAll("[data-stat]").forEach((input) => (input.value = ""));
+        document.querySelectorAll("[data-role]").forEach((input) => (input.checked = false));
       }
 
       function getBuilderValue(key) {
@@ -1839,7 +2418,10 @@
         return field ? field.value.trim() : "";
       }
 
+      let builderEditId = null;
+
       function collectBuilderFrame() {
+        const existingFrame = builderEditId ? warframes.find((item) => item.id === builderEditId) : null;
         const enteredName = getBuilderValue("name");
         const idBase =
           (enteredName || "new-frame")
@@ -1848,17 +2430,21 @@
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, "-")
             .replace(/^-|-$/g, "") || "new-frame";
-        let id = idBase;
+        let id = builderEditId || idBase;
         let suffix = 2;
-        while (warframes.some((frame) => frame.id === id))
+        while (!builderEditId && warframes.some((frame) => frame.id === id))
           id = `${idBase}-${suffix++}`;
-        const frame = { id, name: enteredName || "Untitled Frame", roles: [] };
+        const frame = existingFrame ? { ...existingFrame } : {};
+        frame.id = id;
+        frame.name = enteredName || "Untitled Frame";
         ["epithet", "description", "tip"].forEach((key) => {
           const value = getBuilderValue(key);
           if (value) frame[key] = value;
+          else delete frame[key];
         });
         const complexity = getBuilderValue("complexity");
         if (complexity) frame.complexity = Number(complexity);
+        else delete frame.complexity;
         const tileColorA = getBuilderValue("tileColorA");
         const tileColorB = getBuilderValue("tileColorB");
         if (
@@ -1868,90 +2454,146 @@
           /^#[0-9a-f]{6}$/i.test(tileColorB)
         ) {
           frame.tileColors = [tileColorA, tileColorB];
-        }
-        const roles = Array.from(
+        } else delete frame.tileColors;
+        const selectedRoles = Array.from(
           document.querySelectorAll("[data-role]:checked"),
           (input) => input.value
         );
-        const customRoles = getBuilderValue("customRoles")
-          .split(",")
-          .map((role) => role.trim())
-          .filter(Boolean);
-        frame.roles = [...new Set([...roles, ...customRoles])];
-        const rank0Stats = {};
-        const stats = {};
+        const editableRoles = new Set(Array.from(document.querySelectorAll("[data-role]"), (input) => input.value));
+        const existingRoles = existingFrame
+          ? (existingFrame.roles || []).filter((role) => !editableRoles.has(role))
+          : [];
+        frame.roles = [...new Set([...existingRoles, ...selectedRoles])];
+        const rank0Stats = { ...(existingFrame?.rank0Stats || {}) };
+        const stats = { ...(existingFrame?.stats || {}) };
         document.querySelectorAll("[data-stat]").forEach((input) => {
-          if (input.value.trim() === "") return;
-          (input.dataset.stat === "rank0" ? rank0Stats : stats)[
-            input.dataset.statKey
-          ] = Number(input.value);
+          const target = input.dataset.stat === "rank0" ? rank0Stats : stats;
+          if (input.value.trim() === "") delete target[input.dataset.statKey];
+          else target[input.dataset.statKey] = Number(input.value);
         });
         if (Object.keys(rank0Stats).length) frame.rank0Stats = rank0Stats;
+        else delete frame.rank0Stats;
         if (Object.keys(stats).length) frame.stats = stats;
+        else delete frame.stats;
         const passiveName = getBuilderValue("passiveName");
         const passiveDescription = getBuilderValue("passiveDescription");
-        if (passiveName || passiveDescription) {
-          frame.passive = {};
-          if (passiveName) frame.passive.name = passiveName;
-          if (passiveDescription)
-            frame.passive.description = passiveDescription;
-        }
+        const passive = { ...(existingFrame?.passive || {}) };
+        if (passiveName) passive.name = passiveName;
+        else delete passive.name;
+        if (passiveDescription) passive.description = passiveDescription;
+        else delete passive.description;
+        if (Object.keys(passive).length) frame.passive = passive;
+        else delete frame.passive;
+        const originalData = (card) => {
+          try { return card.dataset.originalData ? JSON.parse(card.dataset.originalData) : {}; }
+          catch { return {}; }
+        };
         const abilities = Array.from(byId("builder-abilities").children)
           .map((card) => {
-            const get = (key) =>
-              card.querySelector(`[data-card-field="${key}"]`).value.trim();
-            const ability = {};
+            const get = (key) => card.querySelector(`[data-card-field="${key}"]`)?.value.trim() || "";
+            const ability = { ...originalData(card) };
             const name = get("name");
             const description = get("description");
-            const progression = get("progression")
-              .split("\n")
-              .map((item) => item.trim())
-              .filter(Boolean);
-            if (name) ability.name = name;
-            if (description) ability.description = description;
+            const details = get("details");
+            const progression = get("progression").split("\n").map((item) => item.trim()).filter(Boolean);
+            [["name", name], ["description", description], ["details", details]].forEach(([key, value]) => {
+              if (value) ability[key] = value;
+              else delete ability[key];
+            });
             if (progression.length) ability.progression = progression;
+            else delete ability.progression;
             return ability;
           })
           .filter((ability) => Object.keys(ability).length);
         if (abilities.length) frame.abilities = abilities;
-        const customSections = Array.from(
-          byId("builder-custom-sections").children
-        )
+        else delete frame.abilities;
+        const notes = Array.from(byId("builder-notes").children)
           .map((card) => {
-            const title = card
-              .querySelector('[data-card-field="title"]')
-              .value.trim();
-            const text = card
-              .querySelector('[data-card-field="text"]')
-              .value.trim();
-            const section = {};
-            if (title) section.title = title;
-            if (text) section.text = text;
+            const item = { ...originalData(card) };
+            const label = card.querySelector('[data-card-field="label"], [data-card-field="name"]')?.value.trim() || "";
+            const text = card.querySelector('[data-card-field="text"]')?.value.trim() || "";
+            delete item.name;
+            if (label) item.label = label;
+            else delete item.label;
+            if (text) item.text = text;
+            else delete item.text;
+            return item;
+          })
+          .filter((item) => Object.keys(item).length);
+        if (notes.length) frame.notes = notes;
+        else delete frame.notes;
+        const customSections = Array.from(byId("builder-custom-sections").children)
+          .map((card) => {
+            const get = (key) => card.querySelector(`[data-card-field="${key}"]`)?.value.trim() || "";
+            const section = { ...originalData(card), title: get("title"), text: get("text") };
+            const type = get("type") || "info";
+            if (type === "page") {
+              section.type = "page";
+              section.pageTitle = get("pageTitle") || section.title || "More details";
+              const pageContent = get("pageContent");
+              if (pageContent) section.pageContent = pageContent;
+              else delete section.pageContent;
+            } else {
+              delete section.type;
+              delete section.pageTitle;
+              delete section.pageContent;
+            }
             return section;
           })
-          .filter((section) => Object.keys(section).length);
+          .filter((section) => section.title || section.text || section.pageContent);
         if (customSections.length) frame.customSections = customSections;
+        else delete frame.customSections;
         return frame;
+      }
+
+      function renderBuilderPagePreview(frame) {
+        const route = byId("builder-preview-route");
+        const requested = route.value || "overview";
+        const options = [{ value: "overview", label: "Frame overview" }];
+        (frame.abilities || []).forEach((item, index) => {
+          if (item.details) options.push({ value: `ability:${index}`, label: `Ability page · ${item.name || `Ability ${index + 1}`}` });
+        });
+        (frame.customSections || []).forEach((item, index) => {
+          if (item.type === "page" && item.pageContent) options.push({ value: `section:${index}`, label: `Custom page · ${item.pageTitle || item.title || `Page ${index + 1}`}` });
+        });
+        route.innerHTML = options.map((option) => `<option value="${escapeHtml(option.value)}">${escapeHtml(option.label)}</option>`).join("");
+        route.value = options.some((option) => option.value === requested) ? requested : "overview";
+        const preview = byId("builder-page-preview");
+        if (route.value.startsWith("ability:")) {
+          const index = Number(route.value.split(":")[1]);
+          const ability = frame.abilities?.[index];
+          preview.innerHTML = ability ? `<article class="deep-detail-card"><p class="deep-detail-card__meta">${escapeHtml(frame.name)} · Ability ${index + 1}</p><h2>${escapeHtml(ability.name || "Ability details")}</h2><div class="deep-detail-card__body">${escapeHtml(ability.details || "")}</div><button type="button" class="builder-small-button" data-preview-route="overview">← FRAME OVERVIEW</button></article>` : `<div class="builder-preview__empty">Add detailed ability content to preview its page.</div>`;
+          return;
+        }
+        if (route.value.startsWith("section:")) {
+          const index = Number(route.value.split(":")[1]);
+          const section = frame.customSections?.[index];
+          preview.innerHTML = section ? `<article class="deep-detail-card"><p class="deep-detail-card__meta">${escapeHtml(frame.name)} · ${escapeHtml(section.title || "Details")}</p><h2>${escapeHtml(section.pageTitle || section.title || "More details")}</h2><div class="deep-detail-card__body">${escapeHtml(section.pageContent || "")}</div><button type="button" class="builder-small-button" data-preview-route="overview">← FRAME OVERVIEW</button></article>` : `<div class="builder-preview__empty">Add a custom detail page to preview it here.</div>`;
+          return;
+        }
+        const statsMarkup = ["health", "shield", "armor", "energy"].map((key) => `<div class="stat-line"><span>${key[0].toUpperCase() + key.slice(1)}</span><strong><span class="rank-zero">${escapeHtml(frame.rank0Stats?.[key] ?? "—")}</span><b aria-hidden="true">→</b><span>${escapeHtml(frame.stats?.[key] ?? "—")}</span></strong></div>`).join("");
+        const abilitiesMarkup = (frame.abilities || []).map((ability, index) => {
+          const content = `<div class="ability-card__top"><span class="ability-card__number">${String(index + 1).padStart(2, "0")}</span><span class="ability-kicker">${abilityOrdinal(index + 1)} ABILITY</span></div><h3>${escapeHtml(ability.name || "Unnamed ability")}</h3><p>${escapeHtml(ability.description || "")}</p>${(ability.progression || []).length ? `<ul>${ability.progression.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : ""}${ability.details ? `<span class="ability-card__read-more">OPEN ABILITY DETAILS →</span>` : ""}`;
+          return ability.details ? `<article class="ability-card ability-card--linked"><a href="#" class="ability-card__link" data-preview-route="ability:${index}">${content}</a></article>` : `<article class="ability-card">${content}</article>`;
+        }).join("");
+        const allNotes = [...(frame.progression || []).map((item) => ({ label: item.name, text: item.text })), ...(frame.notes || [])];
+        const notesMarkup = allNotes.length ? `<div class="frame-notes">${allNotes.map((item) => `<div class="frame-note"><span>${escapeHtml(item.label || "Note")}</span><p>${escapeHtml(item.text || "")}</p></div>`).join("")}</div>` : "";
+        const sectionsMarkup = (frame.customSections || []).map((section, index) => {
+          const content = `<article class="custom-frame-section"><h3>${escapeHtml(section.title || "Custom box")}</h3><p>${escapeHtml(section.text || "")}</p>${section.type === "page" && section.pageContent ? `<span class="custom-section__read-more">OPEN DETAILS →</span>` : ""}</article>`;
+          return section.type === "page" && section.pageContent ? `<a href="#" class="custom-section-link builder-preview__clickable" data-preview-route="section:${index}">${content}</a>` : content;
+        }).join("");
+        const passive = frame.passive?.name || frame.passive?.description ? `<div class="passive-card"><article class="passive-card__content"><span class="ability-kicker">PASSIVE</span><h3>${escapeHtml(frame.passive.name || "Passive")}</h3><p>${escapeHtml(frame.passive.description || "")}</p></article></div>` : "";
+        preview.innerHTML = `<div class="builder-page-preview__masthead"><span class="eyebrow">WARFRAME CONCEPT · LIVE PREVIEW</span><h3>${escapeHtml(frame.name || "Untitled Frame")}</h3><p>${escapeHtml(frame.description || "Add a concept description to see it here.")}</p></div><div class="overview-panel"><div class="stats-block"><div class="panel-label panel-label--muted"><span>RANK</span><span class="rank-values"><span>0</span><span>30</span></span></div>${statsMarkup}</div><div class="playstyle-block"><h2 class="panel-label">PLAY STYLE</h2><p>Role: <span class="role-list">${renderRoles(frame.roles || [])}</span></p><p>Complexity: <span class="complexity">${frame.complexity ? `${"● ".repeat(frame.complexity)}${"○ ".repeat(5 - frame.complexity)}` : "—"}</span></p></div><div class="tip-block"><h2 class="panel-label">TIP</h2><p>${escapeHtml(frame.tip || "No gameplay tip added.")}</p></div></div><section class="abilities section-card"><div class="section-heading"><span class="eyebrow">WARFRAME</span><h2>ABILITIES</h2></div>${passive}<div class="abilities-grid">${abilitiesMarkup || `<div class="builder-preview__empty">Add ability cards to preview the ability layout.</div>`}</div>${notesMarkup}${sectionsMarkup ? `<div class="custom-frame-sections">${sectionsMarkup}</div>` : ""}</section>`;
       }
 
       function updateBuilderPreview() {
         const frame = collectBuilderFrame();
-        byId("builder-preview").innerHTML = `<strong>${escapeHtml(
-          frame.name
-        )}</strong><div>${escapeHtml(
-          frame.epithet || "No epithet added"
-        )}</div><div>${escapeHtml(
-          frame.roles.length ? frame.roles.join(" · ") : "No roles selected"
-        )}</div><p>${escapeHtml(
-          frame.description || "Add a description to see it here."
-        )}</p><div class="builder-help">${
-          (frame.abilities || []).length
-        } abilities · ${
-          (frame.customSections || []).length
-        } custom sections</div>`;
+        byId("builder-preview").innerHTML = `<div><strong>${escapeHtml(frame.name)}</strong><p>${escapeHtml(frame.epithet || "No epithet added")} · ${escapeHtml(frame.roles.length ? frame.roles.join(" · ") : "No roles selected")}</p></div><span class="builder-preview__counts">${(frame.abilities || []).length} abilities · ${(frame.customSections || []).length} custom boxes · ${(frame.abilities || []).filter((item) => item.details).length + (frame.customSections || []).filter((item) => item.type === "page" && item.pageContent).length} detail pages</span>`;
+        renderBuilderPagePreview(frame);
       }
 
       function saveBuilderDraft() {
+        byId("draft-status").textContent = "Saving draft…";
         try {
           const controls = Array.from(
             document.querySelectorAll(
@@ -1975,34 +2617,38 @@
               document.querySelectorAll("[data-stat]"),
               (el) => [el.dataset.stat, el.dataset.statKey, el.value]
             ),
-            abilities: Array.from(byId("builder-abilities").children).map(
-              (card) =>
-                Object.fromEntries(
-                  Array.from(card.querySelectorAll("[data-card-field]")).map(
-                    (el) => [el.dataset.cardField, el.value]
-                  )
-                )
-            ),
-            sections: Array.from(byId("builder-custom-sections").children).map(
-              (card) =>
-                Object.fromEntries(
-                  Array.from(card.querySelectorAll("[data-card-field]")).map(
-                    (el) => [el.dataset.cardField, el.value]
-                  )
-                )
-            ),
+            abilities: Array.from(byId("builder-abilities").children).map((card) => ({
+              fields: Object.fromEntries(Array.from(card.querySelectorAll("[data-card-field]")).map((el) => [el.dataset.cardField, el.value])),
+              originalData: card.dataset.originalData || "",
+            })),
+            sections: Array.from(byId("builder-custom-sections").children).map((card) => ({
+              fields: Object.fromEntries(Array.from(card.querySelectorAll("[data-card-field]")).map((el) => [el.dataset.cardField, el.value])),
+              originalData: card.dataset.originalData || "",
+            })),
+            notes: Array.from(byId("builder-notes").children).map((card) => ({
+              fields: Object.fromEntries(Array.from(card.querySelectorAll("[data-card-field]")).map((el) => [el.dataset.cardField, el.value])),
+              originalData: card.dataset.originalData || "",
+            })),
           };
-          localStorage.setItem(builderDraftKey, JSON.stringify(draft));
-        } catch {}
+          const storageKey = builderEditId ? `${builderDraftKey}:${builderEditId}` : builderDraftKey;
+          localStorage.setItem(storageKey, JSON.stringify(draft));
+          byId("draft-status").textContent = `Draft saved in this browser · ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+        } catch {
+          byId("draft-status").textContent = "Draft could not be saved in this browser";
+        }
         updateBuilderPreview();
       }
 
       function restoreBuilderDraft() {
         try {
-          const draft = JSON.parse(
-            localStorage.getItem(builderDraftKey) || "null"
-          );
-          if (!draft) return;
+          const storageKey = builderEditId ? `${builderDraftKey}:${builderEditId}` : builderDraftKey;
+          const draft = JSON.parse(localStorage.getItem(storageKey) || "null");
+          if (!draft) {
+            byId("draft-status").textContent = builderEditId ? "Loaded current frame data · changes save locally" : "No saved draft yet · changes save locally";
+            return;
+          }
+          ["builder-abilities", "builder-custom-sections", "builder-notes"].forEach((id) => byId(id).replaceChildren());
+          byId("draft-status").textContent = "Saved draft restored from this browser";
           Object.entries(draft.fields || {}).forEach(([id, value]) => {
             const field = byId(id);
             if (field)
@@ -2019,33 +2665,104 @@
             );
             if (field) field.value = value;
           });
-          (draft.abilities || []).forEach((item) =>
-            addBuilderCard(byId("builder-abilities"), "ability", item)
-          );
-          (draft.sections || []).forEach((item) =>
-            addBuilderCard(byId("builder-custom-sections"), "section", item)
-          );
+          const restoreCards = (items, containerId, kind, legacyItems = []) => {
+            (items || []).forEach((item, index) => {
+              const fields = { ...(item.fields || item) };
+              if (kind === "note") {
+                fields.label = fields.label ?? fields.name ?? "";
+                delete fields.name;
+              }
+              const card = addBuilderCard(byId(containerId), kind, fields);
+              let originalData = item.originalData || "";
+              if (!originalData && legacyItems[index]) originalData = JSON.stringify(legacyItems[index]);
+              if (originalData) card.dataset.originalData = originalData;
+            });
+          };
+          const existingFrame = builderEditId ? warframes.find((item) => item.id === builderEditId) : null;
+          restoreCards(draft.abilities, "builder-abilities", "ability", existingFrame?.abilities || []);
+          restoreCards(draft.sections, "builder-custom-sections", "section", existingFrame?.customSections || []);
+          restoreCards(draft.notes, "builder-notes", "note", existingFrame?.notes || []);
         } catch {}
       }
 
-      function showBuilderView() {
+      function populateBuilderFromFrame(frame) {
+        const values = {
+          name: frame.name, epithet: frame.epithet, description: frame.description,
+          complexity: frame.complexity, tip: frame.tip,
+          tileColorA: frame.tileColors?.[0], tileColorB: frame.tileColors?.[1],
+          passiveName: frame.passive?.name, passiveDescription: frame.passive?.description,
+        };
+        Object.entries(values).forEach(([key, value]) => {
+          const field = document.querySelector(`[data-key="${key}"]`);
+          if (field && value !== undefined && value !== null) field.value = value;
+        });
+        document.querySelectorAll("[data-role]").forEach((field) => (field.checked = (frame.roles || []).includes(field.value)));
+        ["health", "shield", "armor", "energy"].forEach((key) => {
+          const rank0 = document.querySelector(`[data-stat="rank0"][data-stat-key="${key}"]`);
+          const rank30 = document.querySelector(`[data-stat="rank30"][data-stat-key="${key}"]`);
+          if (rank0 && frame.rank0Stats?.[key] !== undefined) rank0.value = frame.rank0Stats[key];
+          if (rank30 && frame.stats?.[key] !== undefined) rank30.value = frame.stats[key];
+        });
+        (frame.abilities || []).forEach((item) => {
+          const card = addBuilderCard(byId("builder-abilities"), "ability", item);
+          card.dataset.originalData = JSON.stringify(item);
+        });
+        (frame.notes || []).forEach((item) => {
+          const card = addBuilderCard(byId("builder-notes"), "note", {
+            label: item.label ?? item.name ?? "",
+            text: item.text ?? "",
+          });
+          card.dataset.originalData = JSON.stringify(item);
+        });
+        (frame.customSections || []).forEach((item) => {
+          const card = addBuilderCard(byId("builder-custom-sections"), "section", item);
+          card.dataset.originalData = JSON.stringify(item);
+        });
+      }
+
+      function showBuilderView(frameToEdit = null) {
+        builderEditId = frameToEdit?.id || null;
+        resetBuilderForm();
+        if (frameToEdit) populateBuilderFromFrame(frameToEdit);
+        restoreBuilderDraft();
+        byId("builder-screen-wrap").hidden = false;
+        byId("weapon-builder-wrap").hidden = true;
         byId("home-screen-wrap").hidden = true;
         byId("details-view").hidden = true;
-        byId("builder-screen-wrap").hidden = false;
-        byId("frame-kicker").textContent = "FRAME WORKSHOP";
-        byId("frame-name").textContent = "CREATE A WARFRAME";
-        byId("frame-description").textContent =
-          "Used as a way to easily create new frame concepts and just copy & pasting them into the code";
-        byId("masthead-index").hidden = true;
+        byId("weapon-details-view").hidden = true;
+        byId("deep-detail-view").hidden = true;
+        byId("frame-kicker").textContent = frameToEdit ? "FRAME WORKSHOP · EDITING" : "FRAME WORKSHOP";
+        byId("frame-name").textContent = frameToEdit ? `EDIT ${frameToEdit.name}` : "CREATE A WARFRAME";
+        byId("frame-description").textContent = frameToEdit
+          ? "Edit this frame’s existing information. Export the replacement object and paste it over the matching entry in the warframes list."
+          : "Create a new frame concept, then export its object for the warframes list.";
+        byId("builder-title").textContent = frameToEdit ? `EDIT ${frameToEdit.name}` : "CREATE A WARFRAME";
+        byId("builder-mode-label").textContent = frameToEdit ? "EDITING EXISTING FRAME" : "CREATING A NEW FRAME";
+        byId("builder-context-title").textContent = frameToEdit ? frameToEdit.name : "New Warframe concept";
+        byId("builder-context-help").textContent = frameToEdit
+          ? "This is a draft of the selected frame. It saves locally; the directory changes only after you export and replace its object in the source code."
+          : "This is a new-frame draft. It saves locally; the directory changes only after you export and add its object to the source code.";
+        byId("builder-cancel").textContent = frameToEdit ? `CANCEL · BACK TO ${frameToEdit.name.toUpperCase()}` : "CANCEL · BACK TO ALL FRAMES";
+        byId("builder-back-bottom").textContent = byId("builder-cancel").textContent;
+        byId("export-frame").textContent = frameToEdit ? "EXPORT UPDATED FRAME CODE" : "EXPORT FRAME CODE";
         byId("export-panel").hidden = true;
         byId("builder-status").textContent = "";
-        document.title = "Create a Warframe — Warframe Concept Directory";
+        byId("masthead-index").hidden = true;
+        document.title = `${frameToEdit ? `Edit ${frameToEdit.name}` : "Create a Warframe"} — Warframe Concept Directory`;
+        updateBuilderPreview();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
       function showBuilderHome() {
+        const returnId = builderEditId;
+        builderEditId = null;
         byId("builder-screen-wrap").hidden = true;
-        showHomeView();
+        if (returnId && warframes.some((frame) => frame.id === returnId)) {
+          selectFrame(returnId);
+          showDetailsView();
+        } else {
+          showHomeView();
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
 
@@ -2069,15 +2786,188 @@
           .replace(/>/g, "\\u003e")
           .replace(/\u2028/g, "\\u2028")
           .replace(/\u2029/g, "\\u2029");
-        const code = `${serialized},`;
+        const code = builderEditId ? serialized : `${serialized},`;
         byId("export-output").value = code;
         byId("export-panel").hidden = false;
-        byId("builder-status").textContent =
-          "Ready to copy. Paste this object inside the warframes array, before its closing ];";
+        byId("export-panel").querySelector("h3").textContent = builderEditId ? "Replacement warframe object" : "Exported warframe list item";
+        byId("export-panel").querySelector(".builder-section__hint").textContent = builderEditId
+          ? "Copy this object and replace the complete matching frame object inside const warframes = [ ... ];. The existing ID is preserved."
+          : "Copy this object into const warframes = [ ... ]; before its closing ];. The trailing comma is included.";
+        byId("builder-status").textContent = builderEditId
+          ? "Ready to copy. Replace the existing object with this complete updated object."
+          : "Ready to copy. Paste this object inside the warframes array, before its closing ];";
         byId("export-panel").scrollIntoView({
           behavior: "smooth",
           block: "nearest",
         });
+      }
+
+      const weaponDraftKey = "warframe-concept-weapon-draft-v1";
+      const weaponNumericKeys = ["baseDamage", "criticalChance", "criticalMultiplier", "statusChance", "masteryRank", "fireRate", "multishot", "magazine", "reload", "ammoMax", "ammoPickup", "projectileSpeed", "accuracy", "punchThrough", "range", "normalDamage", "heavyDamage", "slamDamage", "slideDamage", "attackSpeed", "sweepRadius", "comboDuration", "followThrough", "blockAngle"];
+      function weaponField(key) {
+        return Array.from(document.querySelectorAll(`[data-weapon-key="${key}"]`)).find((field) => !field.closest("[hidden]")) || null;
+      }
+      function getWeaponValue(key) { return weaponField(key)?.value.trim() || ""; }
+      function collectWeapon() {
+        const existingWeapon = editingWeaponId ? weapons.find((item) => item.id === editingWeaponId) : null;
+        const name = getWeaponValue("name");
+        const idBase = slugify(name || "new-weapon") || "new-weapon";
+        let id = editingWeaponId || idBase;
+        let suffix = 2;
+        while (!editingWeaponId && weapons.some((item) => item.id === id)) id = `${idBase}-${suffix++}`;
+        const weapon = existingWeapon ? { ...existingWeapon } : {};
+        weapon.id = id;
+        weapon.name = name || "Untitled Weapon";
+        weapon.category = getWeaponValue("category") || "primary";
+        const textKeys = ["epithet", "weaponType", "description", "damageProfile", "trigger", "alternateFire", "stance", "passiveName", "passiveDescription", "notes", "noise", "tileColorA", "tileColorB"];
+        textKeys.forEach((key) => {
+          const value = getWeaponValue(key);
+          if (value) weapon[key] = value;
+          else delete weapon[key];
+        });
+        const meleeOnly = new Set(["normalDamage", "heavyDamage", "slamDamage", "slideDamage", "attackSpeed", "sweepRadius", "comboDuration", "followThrough", "blockAngle"]);
+        const rangedOnly = new Set(["baseDamage", "fireRate", "multishot", "magazine", "reload", "ammoMax", "ammoPickup", "projectileSpeed", "accuracy", "punchThrough"]);
+        weaponNumericKeys.forEach((key) => {
+          if ((weapon.category === "melee" && rangedOnly.has(key)) || (weapon.category !== "melee" && meleeOnly.has(key))) {
+            delete weapon[key];
+            return;
+          }
+          const value = getWeaponValue(key);
+          if (value !== "") weapon[key] = Number(value);
+          else delete weapon[key];
+        });
+        delete weapon.tileColors;
+        if (weapon.tileColorA && weapon.tileColorB) weapon.tileColors = [weapon.tileColorA, weapon.tileColorB];
+        return weapon;
+      }
+      function updateWeaponCategoryFields() {
+        const category = byId("weapon-category").value;
+        const melee = category === "melee";
+        byId("weapon-ranged-fields").hidden = melee;
+        byId("weapon-melee-fields").hidden = !melee;
+        byId("weapon-base-damage-field").hidden = melee;
+        const typeLabel = byId("weapon-type").previousElementSibling;
+        typeLabel.textContent = category === "primary" ? "Primary weapon class" : category === "secondary" ? "Secondary weapon class" : "Melee weapon type";
+        byId("weapon-type").placeholder = category === "primary" ? "Rifle, shotgun, bow, launcher, speargun…" : category === "secondary" ? "Pistol, dual pistols, thrown, beam, shotgun sidearm…" : "Sword, polearm, glaive, staff, heavy blade…";
+        const speedLabel = byId("weapon-melee-speed").previousElementSibling;
+        if (speedLabel) speedLabel.textContent = "Attack speed (attacks/sec)";
+        updateWeaponPreview();
+      }
+      function weaponStatEntries(weapon) {
+        const common = [["Critical chance", "criticalChance", "%"], ["Critical multiplier", "criticalMultiplier", "×"], ["Status chance", "statusChance", "%"], ["Mastery requirement", "masteryRank"], ["Noise", "noise"]];
+        const ranged = [["Fire rate", "fireRate", " / sec"], ["Multishot", "multishot"], ["Magazine", "magazine"], ["Reload", "reload", " s"], ["Ammo max", "ammoMax"], ["Ammo pickup", "ammoPickup"], ["Projectile speed", "projectileSpeed"], ["Accuracy", "accuracy"], ["Punch-through", "punchThrough", " m"], ["Range", "range", " m"]];
+        const melee = [["Normal attack", "normalDamage"], ["Heavy attack", "heavyDamage"], ["Slam attack", "slamDamage"], ["Slide attack", "slideDamage"], ["Attack speed", "attackSpeed"], ["Reach", "range", " m"], ["Sweep radius", "sweepRadius", " m"], ["Combo duration", "comboDuration", " s"], ["Follow-through", "followThrough"], ["Block angle", "blockAngle", "°"]];
+        const entries = [...(weapon.category === "melee" ? common : [["Base damage", "baseDamage"], ...common]), ...(weapon.category === "melee" ? melee : ranged)];
+        return entries.filter(([, key]) => weapon[key] !== undefined && weapon[key] !== "").map(([label, key, suffix = ""]) => [label, `${weapon[key]}${suffix}`]);
+      }
+      function updateWeaponPreview() {
+        if (!byId("weapon-preview")) return;
+        const weapon = collectWeapon();
+        const entries = weaponStatEntries(weapon);
+        byId("weapon-preview").innerHTML = `<span class="weapon-preview-card__type">${escapeHtml(weapon.category)}${weapon.weaponType ? ` · ${escapeHtml(weapon.weaponType)}` : ""}</span><h3>${escapeHtml(weapon.name)}</h3><p>${escapeHtml(weapon.description || "Your concept description will appear here.")}</p><div class="weapon-preview-card__stats">${entries.length ? entries.map(([label, value]) => `<span><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</span>`).join("") : `<span>Add stats to preview the weapon details.</span>`}</div>${weapon.damageProfile ? `<p><strong>Damage profile:</strong> ${escapeHtml(weapon.damageProfile)}</p>` : ""}`;
+      }
+      function saveWeaponDraft() {
+        try {
+          const fields = Array.from(byId("weapon-builder-form").querySelectorAll("[data-weapon-key]"));
+          const values = Object.fromEntries(fields.map((field) => [field.id, field.value]));
+          localStorage.setItem(editingWeaponId ? `${weaponDraftKey}:${editingWeaponId}` : weaponDraftKey, JSON.stringify({ values }));
+          byId("weapon-draft-status").textContent = `Draft saved in this browser · ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+        } catch { byId("weapon-draft-status").textContent = "Draft could not be saved in this browser"; }
+        updateWeaponPreview();
+      }
+      function restoreWeaponDraft() {
+        try {
+          const storageKey = editingWeaponId ? `${weaponDraftKey}:${editingWeaponId}` : weaponDraftKey;
+          const draft = JSON.parse(localStorage.getItem(storageKey) || "null");
+          if (!draft) { byId("weapon-draft-status").textContent = editingWeaponId ? "Loaded current weapon data · changes save locally" : "No saved draft yet · changes save locally"; return; }
+          Object.entries(draft.values || {}).forEach(([id, value]) => { if (byId(id)) byId(id).value = value; });
+          byId("weapon-draft-status").textContent = "Saved weapon draft restored from this browser";
+        } catch {}
+      }
+      function showWeaponBuilder(existing = null) {
+        editingWeaponId = existing?.id || null;
+        byId("weapon-builder-form").reset();
+        byId("weapon-export-panel").hidden = true;
+        if (existing) {
+          Array.from(byId("weapon-builder-form").querySelectorAll("[data-weapon-key]")).forEach((field) => {
+            const key = field.dataset.weaponKey;
+            const tileColors = existing.tileColors || [];
+            const value = key === "tileColorA" ? tileColors[0] ?? existing[key] : key === "tileColorB" ? tileColors[1] ?? existing[key] : existing[key];
+            if (value !== undefined) field.value = value;
+          });
+        }
+        updateWeaponCategoryFields();
+        restoreWeaponDraft();
+        updateWeaponCategoryFields();
+        byId("weapon-builder-wrap").hidden = false;
+        byId("builder-screen-wrap").hidden = true;
+        byId("home-screen-wrap").hidden = true;
+        byId("details-view").hidden = true;
+        byId("weapon-details-view").hidden = true;
+        byId("deep-detail-view").hidden = true;
+        byId("weapon-builder-title").textContent = existing ? `EDIT ${existing.name}` : "CREATE A WEAPON";
+        byId("weapon-builder-mode").textContent = existing ? "EDITING EXISTING WEAPON" : "CREATING A NEW WEAPON";
+        byId("weapon-builder-context-title").textContent = existing?.name || "New weapon concept";
+        byId("weapon-builder-context-help").textContent = existing ? "Edit this weapon and export a replacement object for the weapons array." : "Your draft saves in this browser. Export and add its object to the weapons list to include it in the directory.";
+        byId("weapon-builder-cancel").textContent = existing ? `CANCEL · BACK TO ${existing.name.toUpperCase()}` : "CANCEL · BACK TO DIRECTORY";
+        byId("weapon-builder-back").textContent = byId("weapon-builder-cancel").textContent;
+        byId("export-weapon").textContent = existing ? "EXPORT UPDATED WEAPON CODE" : "EXPORT WEAPON CODE";
+        document.title = `${existing ? `Edit ${existing.name}` : "Create a Weapon"} — Warframe Concept Directory`;
+        updateWeaponPreview();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function closeWeaponBuilder() {
+        const id = editingWeaponId;
+        editingWeaponId = null;
+        byId("weapon-builder-wrap").hidden = true;
+        if (id && weapons.some((item) => item.id === id)) selectWeapon(id);
+        else showHomeView();
+      }
+      function exportWeaponCode() {
+        const colorA = getWeaponValue("tileColorA");
+        const colorB = getWeaponValue("tileColorB");
+        if ((colorA || colorB) && (!/^#[0-9a-f]{6}$/i.test(colorA) || !/^#[0-9a-f]{6}$/i.test(colorB))) {
+          byId("weapon-export-panel").hidden = true;
+          byId("weapon-builder-status").textContent = "Enter both tile colors as six-digit hex values, or leave both blank.";
+          return;
+        }
+        const weapon = collectWeapon();
+        const serialized = JSON.stringify(weapon, null, 2).replace(/</g, "\\u003c").replace(/>/g, "\\u003e").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+        byId("weapon-export-output").value = editingWeaponId ? serialized : `${serialized},`;
+        byId("weapon-export-panel").hidden = false;
+        byId("weapon-export-panel").querySelector("h3").textContent = editingWeaponId ? "Replacement weapon object" : "Exported weapon list item";
+        byId("weapon-builder-status").textContent = editingWeaponId ? "Ready to copy. Replace the matching object in the weapons array." : "Ready to copy. Add this object to const weapons = [ ... ]; in the source page.";
+        byId("weapon-export-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      async function copyWeaponCode() {
+        const output = byId("weapon-export-output"); output.focus(); output.select();
+        try { await navigator.clipboard.writeText(output.value); byId("weapon-builder-status").textContent = "Weapon code copied to clipboard."; }
+        catch { byId("weapon-builder-status").textContent = "Clipboard unavailable; code is selected so you can copy it manually."; }
+      }
+      function selectWeapon(id, updateUrl = true) {
+        const weapon = weapons.find((item) => item.id === id);
+        if (!weapon) return;
+        currentWeaponId = weapon.id;
+        byId("home-screen-wrap").hidden = true;
+        byId("details-view").hidden = true;
+        byId("deep-detail-view").hidden = true;
+        byId("builder-screen-wrap").hidden = true;
+        byId("weapon-builder-wrap").hidden = true;
+        byId("weapon-details-view").hidden = false;
+        byId("frame-kicker").textContent = `${(weapon.category || "WEAPON").toUpperCase()} CONCEPT`;
+        byId("frame-name").textContent = weapon.name.toUpperCase();
+        byId("frame-description").textContent = weapon.description || "Weapon concept details.";
+        byId("masthead-index").hidden = true;
+        document.title = `${weapon.name} — ${weapon.category} Weapon Concept`;
+        byId("weapon-detail-name").textContent = weapon.name;
+        byId("weapon-detail-subtitle").textContent = [weapon.epithet, weapon.category, weapon.weaponType].filter(Boolean).join(" · ");
+        byId("weapon-detail-description").textContent = weapon.description || "";
+        const stats = weaponStatEntries(weapon);
+        byId("weapon-detail-stats").innerHTML = stats.map(([label, value]) => `<div class="weapon-detail-stat"><small>${escapeHtml(label)}</small><strong>${escapeHtml(value)}</strong></div>`).join("");
+        [["weapon-detail-damage-section", "weapon-detail-damage", weapon.damageProfile], ["weapon-detail-alt-section", "weapon-detail-alt", weapon.alternateFire], ["weapon-detail-passive-section", "weapon-detail-passive", weapon.passiveDescription || weapon.passiveName], ["weapon-detail-notes-section", "weapon-detail-notes", weapon.notes]].forEach(([sectionId, fieldId, value]) => { byId(sectionId).hidden = !value; byId(fieldId).textContent = value || ""; });
+        byId("weapon-detail-passive-name").textContent = weapon.passiveName || "UNIQUE MECHANIC";
+        document.querySelectorAll("[data-weapon-id]").forEach((tile) => tile.setAttribute("aria-pressed", String(tile.dataset.weaponId === weapon.id)));
+        if (updateUrl) { try { history.replaceState({}, "", `?weapon=${encodeURIComponent(weapon.id)}`); } catch {} }
       }
 
       async function copyBuilderCode() {
@@ -2093,9 +2983,27 @@
         }
       }
 
-      byId("open-builder").addEventListener("click", showBuilderView);
-      byId("builder-back").addEventListener("click", showBuilderHome);
+      byId("open-builder").addEventListener("click", () => showBuilderView());
+      byId("edit-frame").addEventListener("click", () => {
+        const id = new URLSearchParams(location.search).get("frame");
+        const frame = warframes.find((item) => item.id === id);
+        if (frame) showBuilderView(frame);
+      });
+      byId("deep-detail-edit").addEventListener("click", () => {
+        const id = new URLSearchParams(location.search).get("frame");
+        const frame = warframes.find((item) => item.id === id);
+        if (frame) showBuilderView(frame);
+      });
+      byId("deep-detail-back").addEventListener("click", () => {
+        const id = new URLSearchParams(location.search).get("frame");
+        const frame = warframes.find((item) => item.id === id);
+        if (frame) {
+          history.replaceState({}, "", `?frame=${encodeURIComponent(frame.id)}`);
+          showFrameOverview(frame, false);
+        }
+      });
       byId("builder-back-bottom").addEventListener("click", showBuilderHome);
+      byId("builder-cancel").addEventListener("click", showBuilderHome);
       byId("add-ability").addEventListener("click", () => {
         addBuilderCard(byId("builder-abilities"), "ability");
         saveBuilderDraft();
@@ -2104,9 +3012,41 @@
         addBuilderCard(byId("builder-custom-sections"), "section");
         saveBuilderDraft();
       });
-      byId("builder-form").addEventListener("input", saveBuilderDraft);
-      byId("builder-form").addEventListener("change", saveBuilderDraft);
+      byId("add-note").addEventListener("click", () => {
+        addBuilderCard(byId("builder-notes"), "note");
+        saveBuilderDraft();
+      });
+      byId("builder-form").addEventListener("input", (event) => {
+        const card = event.target.closest(".builder-card");
+        if (card) updateBuilderCardHeading(card);
+        saveBuilderDraft();
+      });
+      byId("builder-form").addEventListener("change", (event) => {
+        if (event.target.matches('[data-card-field="type"]')) updateSectionCardMode(event.target.closest(".builder-card"));
+        saveBuilderDraft();
+      });
+      byId("builder-preview-route").addEventListener("change", updateBuilderPreview);
+      byId("builder-page-preview").addEventListener("click", (event) => {
+        const target = event.target.closest("[data-preview-route]");
+        if (!target) return;
+        event.preventDefault();
+        byId("builder-preview-route").value = target.dataset.previewRoute;
+        updateBuilderPreview();
+      });
+      byId("builder-page-preview").addEventListener("keydown", (event) => {
+        if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-preview-route]")) {
+          event.preventDefault();
+          byId("builder-preview-route").value = event.target.dataset.previewRoute;
+          updateBuilderPreview();
+        }
+      });
       byId("builder-form").addEventListener("click", (event) => {
+        const duplicate = event.target.closest("[data-duplicate-card]");
+        if (duplicate) {
+          duplicateBuilderCard(duplicate.closest(".builder-card"));
+          saveBuilderDraft();
+          return;
+        }
         const remove = event.target.closest("[data-remove-card]");
         if (remove) {
           remove.closest(".builder-card").remove();
@@ -2138,6 +3078,7 @@
 
         document.title = `Warframe: ${frame.name} — Warframe Concept`;
         byId("frame-name").textContent = frame.name.toUpperCase();
+        byId("edit-frame").textContent = `EDIT ${frame.name.toUpperCase()}`;
         byId("frame-description").textContent = frame.description || "";
         byId("masthead-index").hidden = false;
         byId("frame-index").textContent = String(
@@ -2183,22 +3124,26 @@
         byId("home-screen").hidden = true;
         byId("details-view").hidden = false;
         byId("builder-screen-wrap").hidden = true;
+        byId("weapon-builder-wrap").hidden = true;
+        byId("weapon-details-view").hidden = true;
       }
 
-      function showHomeView() {
-        document.title = "Warframe Concept Directory";
+      function showHomeView(updateUrl = true) {
+        document.title = currentCatalog === "weapons" ? "Weapon Concept Directory" : "Warframe Concept Directory";
         byId("details-view").hidden = true;
+        byId("weapon-details-view").hidden = true;
+        byId("deep-detail-view").hidden = true;
         byId("builder-screen-wrap").hidden = true;
+        byId("weapon-builder-wrap").hidden = true;
         byId("home-screen-wrap").hidden = false;
         byId("home-screen").hidden = false;
-        byId("frame-kicker").textContent = "WARFRAME CONCEPTS";
-        byId("frame-name").textContent = "ALL WARFRAMES";
-        byId("frame-description").textContent =
-          "Select a frame concept below to view its abilities, stats, and design notes.";
+        byId("frame-kicker").textContent = currentCatalog === "weapons" ? "WEAPON CONCEPTS" : "WARFRAME CONCEPTS";
+        byId("frame-name").textContent = currentCatalog === "weapons" ? "ALL WEAPONS" : "ALL WARFRAMES";
+        byId("frame-description").textContent = currentCatalog === "weapons" ? "Browse primary, secondary, and melee weapon concepts." : "Select a frame concept below to view its abilities, stats, and design notes.";
         byId("masthead-index").hidden = true;
-        try {
-          history.replaceState({}, "", `${location.pathname}${location.hash}`);
-        } catch {}
+        if (updateUrl) {
+          try { history.replaceState({}, "", `${location.pathname}${location.hash}`); } catch {}
+        }
       }
 
       function frameTileMarkup(frame, index) {
@@ -2229,24 +3174,82 @@
 
       function renderFrameList(elementId, onSelect) {
         const list = byId(elementId);
-        list.innerHTML = warframes.map(frameTileMarkup).join("");
+        list.innerHTML = catalogMarkup();
+        applyCatalogFilterToList(list);
         list.addEventListener("click", (event) => {
+          const start = event.target.closest("[data-start-weapon]");
+          if (start) { showWeaponBuilder(); return; }
           const tile = event.target.closest("[data-frame-id]");
           if (tile) onSelect(tile.dataset.frameId);
+          const weaponTile = event.target.closest("[data-weapon-id]");
+          if (weaponTile) selectWeapon(weaponTile.dataset.weaponId);
         });
       }
 
-      function addMissingRoleOptions() {
-        const filter = byId("role-filter");
-        const existing = new Set(
-          Array.from(filter.options, (option) => option.value)
-        );
-        const roles = new Set(warframes.flatMap((frame) => frame.roles));
-        roles.forEach((role) => {
-          if (!existing.has(role)) {
-            filter.add(new Option(role, role));
-          }
+      function weaponTileMarkup(weapon, index) {
+        const safeHex = (value, fallback) => /^#[0-9a-f]{6}$/i.test(value || "") ? value : fallback;
+        const colors = weapon.tileColors || [weapon.tileColorA, weapon.tileColorB];
+        const typeLabel = `${weapon.category || "weapon"}${weapon.weaponType ? ` · ${weapon.weaponType}` : ""}`;
+        return `<button class="frame-tile" type="button" data-weapon-id="${escapeHtml(weapon.id)}" data-category="${escapeHtml(weapon.category || "")}" aria-pressed="false"><span class="frame-tile__art" style="background:linear-gradient(130deg, ${safeHex(colors[0], "#55452d")}, ${safeHex(colors[1], "#191b23")} 76%)" aria-hidden="true"><span>${escapeHtml((weapon.name || "W").slice(0,1))}</span><small>${String(index+1).padStart(2,"0")}</small></span><span class="frame-tile__body"><strong>${escapeHtml(weapon.name || "Untitled Weapon")}</strong><small>${escapeHtml(weapon.epithet || "")}</small><span class="frame-tile__roles">${escapeHtml(typeLabel)}</span></span></button>`;
+      }
+      function catalogMarkup() {
+        if (currentCatalog === "frames") {
+          return warframes.map(frameTileMarkup).join("") || `<div class="catalog-empty"><strong>No Warframe concepts found.</strong></div>`;
+        }
+        return weapons.map(weaponTileMarkup).join("") || `<div class="catalog-empty"><strong>No weapon concepts added yet.</strong>Use the Concept Workshop to build a primary, secondary, or melee weapon. Export the object and add it to the <code>weapons</code> array in the source page.<button class="builder-small-button" type="button" data-start-weapon>CREATE A WEAPON</button></div>`;
+      }
+      function applyCatalogFilterToList(list) {
+        list.querySelectorAll("[data-frame-id]").forEach((tile) => {
+          const roles = (tile.dataset.roles || "").split("|").filter(Boolean);
+          tile.hidden = currentCatalogFilter !== "all" && !roles.includes(currentCatalogFilter);
         });
+        list.querySelectorAll("[data-weapon-id]").forEach((tile) => {
+          tile.hidden = currentCatalogFilter !== "all" && tile.dataset.category !== currentCatalogFilter;
+        });
+      }
+      function renderAllCatalogLists() {
+        ["home-frame-list", "frame-list"].forEach((id) => {
+          const list = byId(id);
+          if (!list) return;
+          list.innerHTML = catalogMarkup();
+          applyCatalogFilterToList(list);
+        });
+      }
+      function updateCatalogFilterOptions() {
+        const values = currentCatalog === "frames"
+          ? [...new Set(warframes.flatMap((frame) => frame.roles || []))].sort().map((role) => [role, role])
+          : [["primary", "Primary"], ["secondary", "Secondary"], ["melee", "Melee"]];
+        const options = [["all", currentCatalog === "frames" ? "All Roles" : "All Weapon Types"], ...values];
+        ["home-catalog-filter", "role-filter"].forEach((id) => {
+          const select = byId(id); const previous = currentCatalogFilter;
+          select.innerHTML = options.map(([value, label]) => `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`).join("");
+          select.value = options.some(([value]) => value === previous) ? previous : "all";
+        });
+        currentCatalogFilter = byId("home-catalog-filter").value;
+      }
+      function setCatalogMode(mode) {
+        currentCatalog = mode === "weapons" ? "weapons" : "frames";
+        currentCatalogFilter = "all";
+        ["home-catalog-mode", "type-filter"].forEach((id) => { if (byId(id)) byId(id).value = currentCatalog; });
+        const weaponsMode = currentCatalog === "weapons";
+        byId("home-kicker").textContent = weaponsMode ? "WEAPON CONCEPTS" : "WARFRAME CONCEPTS";
+        byId("home-title").textContent = weaponsMode ? "SELECT A WEAPON" : "SELECT A WARFRAME";
+        byId("home-description").textContent = weaponsMode ? "Choose a weapon concept to inspect its stats and mechanics." : "Select a concept to explore its abilities, stats, and notes.";
+        byId("directory-title").textContent = weaponsMode ? "WEAPONS" : "WARFRAMES";
+        updateCatalogFilterOptions();
+        renderAllCatalogLists();
+        const selectedFrame = new URLSearchParams(location.search).has("frame");
+        const selectedWeapon = new URLSearchParams(location.search).has("weapon");
+        if (!selectedFrame && !selectedWeapon) {
+          byId("frame-kicker").textContent = weaponsMode ? "WEAPON CONCEPTS" : "WARFRAME CONCEPTS";
+          byId("frame-name").textContent = weaponsMode ? "ALL WEAPONS" : "ALL WARFRAMES";
+          byId("frame-description").textContent = weaponsMode ? "Browse primary, secondary, and melee weapon concepts." : "Select a frame concept below to view its abilities, stats, and design notes.";
+        }
+      }
+      function setCatalogFilter(value) {
+        currentCatalogFilter = value || "all";
+        ["home-catalog-filter", "role-filter"].forEach((id) => { if (byId(id)) byId(id).value = currentCatalogFilter; });
+        document.querySelectorAll("#home-frame-list, #frame-list").forEach(applyCatalogFilterToList);
       }
 
       renderFrameList("home-frame-list", (id) => {
@@ -2264,24 +3267,48 @@
       });
 
       byId("home-button").addEventListener("click", showHomeView);
-      byId("role-filter").addEventListener("change", (event) => {
-        const role = event.target.value;
-        byId("frame-list")
-          .querySelectorAll(".frame-tile")
-          .forEach((tile) => {
-            tile.hidden =
-              role !== "all" && !tile.dataset.roles.split("|").includes(role);
-          });
+      byId("weapon-home-button").addEventListener("click", showHomeView);
+      byId("edit-weapon").addEventListener("click", () => {
+        const weapon = weapons.find((item) => item.id === currentWeaponId);
+        if (weapon) showWeaponBuilder(weapon);
       });
-
-      addMissingRoleOptions();
-      const requestedFrame = new URLSearchParams(location.search).get("frame");
-      if (warframes.some((frame) => frame.id === requestedFrame)) {
-        selectFrame(requestedFrame, false);
-        showDetailsView();
-      } else {
-        showHomeView();
-      }
+      byId("open-builder").addEventListener("click", () => {
+        byId("workshop-menu").open = false;
+        showBuilderView();
+      });
+      byId("open-weapon-builder").addEventListener("click", () => {
+        byId("workshop-menu").open = false;
+        setCatalogMode("weapons");
+        showWeaponBuilder();
+      });
+      byId("weapon-builder-cancel").addEventListener("click", closeWeaponBuilder);
+      byId("weapon-builder-back").addEventListener("click", closeWeaponBuilder);
+      byId("weapon-category").addEventListener("change", () => {
+        updateWeaponCategoryFields();
+        saveWeaponDraft();
+      });
+      byId("weapon-builder-form").addEventListener("input", saveWeaponDraft);
+      byId("weapon-builder-form").addEventListener("change", saveWeaponDraft);
+      byId("export-weapon").addEventListener("click", exportWeaponCode);
+      byId("copy-weapon-code").addEventListener("click", copyWeaponCode);
+      byId("home-catalog-mode").addEventListener("change", (event) => setCatalogMode(event.target.value));
+      byId("type-filter").addEventListener("change", (event) => setCatalogMode(event.target.value));
+      byId("home-catalog-filter").addEventListener("change", (event) => setCatalogFilter(event.target.value));
+      byId("role-filter").addEventListener("change", (event) => setCatalogFilter(event.target.value));
+      byId("details-view").addEventListener("click", (event) => {
+        const link = event.target.closest("[data-deep-link]");
+        if (!link) return;
+        event.preventDefault();
+        renderDeepDetail(
+          warframes.find((frame) => frame.id === new URLSearchParams(location.search).get("frame")),
+          link.dataset.deepLink,
+          Number(link.dataset.itemIndex),
+          true
+        );
+      });
+      window.addEventListener("popstate", () => renderFromLocation(false));
+      setCatalogMode("frames");
+      renderFromLocation(false);
     </script>
   </body>
 </html>
