@@ -354,6 +354,12 @@ export const warframes = [
           "Holding the aim will cause Zhulong to float in place"
         ]
       }
-    ]
+    ],
+    "tileColors": [
+      "#bf9b24",
+      "#191b23"
+    ],
+    "description": "N/A",
+    "tip": "N/A"
   }
 ];
