@@ -311,7 +311,7 @@ export const warframes = [
   },
   {
     "id": "zhulong",
-    "name": "Zhulong",
+    "name": "Zhulonghdjsjfn",
     "epithet": "Chinese Dragon",
     "complexity": 2,
     "roles": [
