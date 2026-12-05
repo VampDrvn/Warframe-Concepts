@@ -365,10 +365,11 @@ export const warframes = [
   {
     "id": "kitsune",
     "name": "Kitsune",
-    "epithet": "Chinese Dragon",
+    "epithet": "Fox Spirit",
     "complexity": 2,
     "roles": [
-      "Damage"
+      "Survival",
+      "Support"
     ],
     "rank0Stats": {
       "health": 550,
@@ -383,14 +384,7 @@ export const warframes = [
       "energy": 325
     },
     "passive": {
-      "name": "WIP",
-      "description": "Heat procs have a small chance to spread to nearby enemies. chance scales with the amount of heat procs that are on an enemy."
-    },
-    "abilities": [
-      {
-        "name": "Firecracker",
-        "description": "Zhulong tosses out three bundles of firecrackers, bouncing along the floor detonating with each bounce. Each detonation deals blast damage, staggering enemies, and applies a heat proc."
-      }
-    ]
+      "description": "Allies within affinity range gain 50% of Kitsunes healing"
+    }
   }
 ];
