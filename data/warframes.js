@@ -361,5 +361,36 @@ export const warframes = [
     ],
     "description": "N/A",
     "tip": "N/A"
+  },
+  {
+    "id": "kitsune",
+    "name": "Kitsune",
+    "epithet": "Chinese Dragon",
+    "complexity": 2,
+    "roles": [
+      "Damage"
+    ],
+    "rank0Stats": {
+      "health": 550,
+      "shield": 125,
+      "armor": 300,
+      "energy": 225
+    },
+    "stats": {
+      "health": 650,
+      "shield": 225,
+      "armor": 300,
+      "energy": 325
+    },
+    "passive": {
+      "name": "WIP",
+      "description": "Heat procs have a small chance to spread to nearby enemies. chance scales with the amount of heat procs that are on an enemy."
+    },
+    "abilities": [
+      {
+        "name": "Firecracker",
+        "description": "Zhulong tosses out three bundles of firecrackers, bouncing along the floor detonating with each bounce. Each detonation deals blast damage, staggering enemies, and applies a heat proc."
+      }
+    ]
   }
 ];
